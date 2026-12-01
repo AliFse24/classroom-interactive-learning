@@ -1,0 +1,330 @@
+{
+  "schemaVersion": "1.0",
+  "id": "social-session-1-check",
+  "title": "ارزشیابی جلسهٔ اول | زمینه‌ها و نمونه‌های پیشرفت",
+  "subject": "مطالعات اجتماعی",
+  "grade": 6,
+  "language": "fa",
+  "direction": "rtl",
+  "productType": "assessment",
+  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "theme": {
+    "appearance": "light",
+    "palette": "history"
+  },
+  "metadata": {
+    "schoolYear": "1405-1406",
+    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
+    "contentVersion": "0.1.0",
+    "reviewStatus": "teacher-review"
+  },
+  "objectives": [
+    {
+      "id": "SOC-OBJ01",
+      "statement": "ظهور اسلام از عربستان، هجرت پیامبر از مکه به مدینه و گسترش بعدی را مطابق متن بازگو کند.",
+      "domain": "conceptual",
+      "importance": "medium"
+    },
+    {
+      "id": "SOC-OBJ02",
+      "statement": "دو زمینهٔ شکوفایی علوم و فنون در متن را توضیح دهد.",
+      "domain": "conceptual",
+      "importance": "medium"
+    },
+    {
+      "id": "SOC-OBJ03",
+      "statement": "نمونه‌های مهندسی جزری و کاربرد چرخاب را با حوزهٔ مهندسی مرتبط کند.",
+      "domain": "conceptual",
+      "importance": "medium"
+    },
+    {
+      "id": "SOC-OBJ04",
+      "statement": "رازی، ابن‌سینا و جابر بن حیان را با حوزه‌ها و دستاوردهای ذکرشده تطبیق دهد.",
+      "domain": "conceptual",
+      "importance": "medium"
+    }
+  ],
+  "assessment": {
+    "id": "social-session-1-check-check",
+    "version": "0.1.0",
+    "subject": "مطالعات اجتماعی",
+    "title": "ارزشیابی جلسهٔ اول | زمینه‌ها و نمونه‌های پیشرفت",
+    "skills": [
+      {
+        "id": "soc-history",
+        "title": "ظهور و گسترش اسلام",
+        "nextStep": "مسیر ظهور اسلام و هجرت پیامبر را مرور کن."
+      },
+      {
+        "id": "soc-flourish",
+        "title": "زمینه‌های شکوفایی علوم",
+        "nextStep": "دو زمینهٔ بیان‌شده در متن را با هم مقایسه کن."
+      },
+      {
+        "id": "soc-engineering",
+        "title": "مهندسی و فناوری",
+        "nextStep": "نام مهندس و کاربرد دستگاه‌ها را بازبینی کن."
+      },
+      {
+        "id": "soc-science-fields",
+        "title": "حوزه‌های علمی",
+        "nextStep": "دانشمند و دستاورد ذکرشده در کتاب را تطبیق بده."
+      }
+    ],
+    "questions": [
+      {
+        "id": "H1-Q01",
+        "type": "singleChoice",
+        "prompt": "اسلام طبق متن کتاب از کدام سرزمین طلوع کرد؟",
+        "options": [
+          {
+            "text": "عربستان",
+            "value": "0"
+          },
+          {
+            "text": "ایران",
+            "value": "1"
+          },
+          {
+            "text": "هند",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-history",
+        "objectiveIds": [
+          "SOC-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ متن عربستان را ذکر می‌کند.",
+        "feedbackIncorrect": "پاراگراف آغازین صفحهٔ ۶۰ را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q02",
+        "type": "singleChoice",
+        "prompt": "پیامبر پس از هجرت از مکه به کجا حکومت اسلامی تشکیل دادند؟",
+        "options": [
+          {
+            "text": "بصره",
+            "value": "0"
+          },
+          {
+            "text": "مدینه",
+            "value": "1"
+          },
+          {
+            "text": "بغداد",
+            "value": "2"
+          }
+        ],
+        "answer": "1",
+        "skillId": "soc-history",
+        "objectiveIds": [
+          "SOC-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ پس از هجرت به مدینه حکومت تشکیل شد.",
+        "feedbackIncorrect": "عبارت مربوط به هجرت را در صفحهٔ ۶۰ پیدا کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q03",
+        "type": "singleChoice",
+        "prompt": "کدام گزینه دو زمینهٔ شکوفایی علوم و فنون را مطابق متن بیان می‌کند؟",
+        "options": [
+          {
+            "text": "اهمیت تفکر و علم؛ استفاده و گسترش دانش گذشته",
+            "value": "0"
+          },
+          {
+            "text": "افزایش جمعیت؛ ساخت راه‌آهن",
+            "value": "1"
+          },
+          {
+            "text": "گسترش ورزش؛ افزایش تجارت دریایی",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-flourish",
+        "objectiveIds": [
+          "SOC-OBJ02"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ هر دو زمینه را تشخیص دادی.",
+        "feedbackIncorrect": "پاراگراف شکوفایی علوم و فنون را بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q04",
+        "type": "singleChoice",
+        "prompt": "متن صفحهٔ ۶۱ کدام مورد را از زمینه‌های پیشرفت علمی معرفی می‌کند؟",
+        "options": [
+          {
+            "text": "استفاده از دانش و فنون به‌جامانده از گذشته و گسترش آن‌ها",
+            "value": "0"
+          },
+          {
+            "text": "کنار گذاشتن همهٔ دانش‌های پیشین",
+            "value": "1"
+          },
+          {
+            "text": "محدود شدن آموختن علم",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-flourish",
+        "objectiveIds": [
+          "SOC-OBJ02"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ متن به استفاده و گسترش دانش گذشته اشاره دارد.",
+        "feedbackIncorrect": "دوباره به دو زمینهٔ متن نگاه کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q05",
+        "type": "singleChoice",
+        "prompt": "اسماعیل جزری در کدام حوزه معرفی شده است؟",
+        "options": [
+          {
+            "text": "مهندسی",
+            "value": "0"
+          },
+          {
+            "text": "پزشکی",
+            "value": "1"
+          },
+          {
+            "text": "نجوم",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-engineering",
+        "objectiveIds": [
+          "SOC-OBJ03"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ جزری در بخش مهندسی معرفی شده است.",
+        "feedbackIncorrect": "بخش مهندسی صفحهٔ ۶۲ را بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q06",
+        "type": "singleChoice",
+        "prompt": "چرخاب برای چه کاری به کار می‌رفت؟",
+        "options": [
+          {
+            "text": "آب‌کشی و آبیاری",
+            "value": "0"
+          },
+          {
+            "text": "اندازه‌گیری حرکت سیارات",
+            "value": "1"
+          },
+          {
+            "text": "تهیهٔ دارو",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-engineering",
+        "objectiveIds": [
+          "SOC-OBJ03"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ چرخاب وسیلهٔ آب‌کشی و آبیاری بود.",
+        "feedbackIncorrect": "توضیح چرخاب در صفحهٔ ۶۲ را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q07",
+        "type": "singleChoice",
+        "prompt": "نام کتاب پزشکی ابوعلی سینا در متن چیست؟",
+        "options": [
+          {
+            "text": "قانون",
+            "value": "0"
+          },
+          {
+            "text": "الحاوی",
+            "value": "1"
+          },
+          {
+            "text": "زیج",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-science-fields",
+        "objectiveIds": [
+          "SOC-OBJ04"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ کتاب پزشکی او «قانون» نام دارد.",
+        "feedbackIncorrect": "بخش پزشکی صفحهٔ ۶۳ را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H1-Q08",
+        "type": "singleChoice",
+        "prompt": "کدام دانشمند در متن به نوشتن ده‌ها کتاب دربارهٔ شیمی پیوند داده شده است؟",
+        "options": [
+          {
+            "text": "جابر بن حیان",
+            "value": "0"
+          },
+          {
+            "text": "ابوریحان بیرونی",
+            "value": "1"
+          },
+          {
+            "text": "اسماعیل جزری",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-science-fields",
+        "objectiveIds": [
+          "SOC-OBJ04"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ متن این دستاورد را به جابر بن حیان نسبت می‌دهد.",
+        "feedbackIncorrect": "بخش شیمی صفحهٔ ۶۳ را بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳",
+        "evidenceWeight": 1
+      }
+    ],
+    "rules": {
+      "minEvidence": 2,
+      "masteryRatio": 0.8,
+      "developingRatio": 0.4
+    }
+  }
+}
