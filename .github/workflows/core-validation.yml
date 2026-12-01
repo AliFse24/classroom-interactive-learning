@@ -12,8 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
-    container:
-      image: mcr.microsoft.com/playwright:v1.56.1-noble
     env:
       PW_BROWSER: ${{ matrix.browser }}
     steps:
@@ -42,5 +40,7 @@ jobs:
           node scripts/audit-output.mjs dist/demo-assessment.html
       - name: Install test dependencies
         run: npm install --no-audit --no-fund
+      - name: Install selected browser
+        run: npx playwright install $PW_BROWSER
       - name: Run offline browser regression tests
         run: npm run test:e2e
