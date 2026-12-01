@@ -1,0 +1,258 @@
+{
+  "schemaVersion": "1.0",
+  "id": "science-session-2-check",
+  "title": "ارزشیابی جلسهٔ دوم | پیامدها و ایمنی",
+  "subject": "علوم تجربی",
+  "grade": 6,
+  "language": "fa",
+  "direction": "rtl",
+  "productType": "assessment",
+  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "theme": {
+    "appearance": "light",
+    "palette": "science-earth"
+  },
+  "metadata": {
+    "schoolYear": "1405-1406",
+    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
+    "contentVersion": "0.1.0",
+    "reviewStatus": "teacher-review"
+  },
+  "objectives": [
+    {
+      "id": "SCI-OBJ04",
+      "statement": "پیامدهای زمین‌لرزه را در دسته‌های بهداشتی، ساختمانی و اجتماعی طبقه‌بندی کند.",
+      "domain": "classification",
+      "importance": "medium"
+    },
+    {
+      "id": "SCI-OBJ05",
+      "statement": "دلیل مطرح‌شده در کتاب برای خسارت بیشتر در محل شکستگی‌ها را بیان کند.",
+      "domain": "reasoning",
+      "importance": "medium"
+    },
+    {
+      "id": "SCI-OBJ06",
+      "statement": "اقدام‌های نمونه را در سه بازهٔ قبل، هنگام و بعد از زمین‌لرزه قرار دهد.",
+      "domain": "application",
+      "importance": "high"
+    },
+    {
+      "id": "SCI-OBJ07",
+      "statement": "دستور پرسش‌های جمع‌آوری اطلاعات را تشخیص دهد و دادهٔ پژوهشی را همراه منبع ثبت کند.",
+      "domain": "research",
+      "importance": "medium"
+    }
+  ],
+  "assessment": {
+    "id": "science-session-2-check-check",
+    "version": "0.1.0",
+    "subject": "علوم تجربی",
+    "title": "ارزشیابی جلسهٔ دوم | پیامدها و ایمنی",
+    "skills": [
+      {
+        "id": "sci-observation",
+        "title": "خواندن گزارش و مشاهده",
+        "nextStep": "میان گزارش متن کتاب و نتیجهٔ راستی‌آزمایی‌شده تفاوت بگذار."
+      },
+      {
+        "id": "sci-impact",
+        "title": "دسته‌بندی پیامدها",
+        "nextStep": "پیامدهای بهداشتی، ساختمانی و اجتماعی را از هم تشخیص بده."
+      },
+      {
+        "id": "sci-risk-safety",
+        "title": "شکستگی و رفتار ایمن",
+        "nextStep": "دلیل خسارت بیشتر در محل شکستگی و زمان اقدام‌های ایمنی را بازبینی کن."
+      }
+    ],
+    "questions": [
+      {
+        "id": "S2-Q01",
+        "type": "trueFalse",
+        "prompt": "طبق کادر «شگفتی‌های آفرینش»، متن کتاب از زمین‌لرزه‌های خفیفی سخن می‌گوید که لرزه‌نگارها ثبت می‌کنند اما مردم آن‌ها را حس نمی‌کنند.",
+        "options": [
+          {
+            "text": "درست",
+            "value": "true"
+          },
+          {
+            "text": "نادرست",
+            "value": "false"
+          }
+        ],
+        "answer": "true",
+        "skillId": "sci-observation",
+        "objectiveIds": [
+          "SCI-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ این گزاره را به‌عنوان گزارش متن کتاب تشخیص دادی.",
+        "feedbackIncorrect": "دقت کن سؤال دربارهٔ گفتهٔ کتاب است، نه راستی‌آزمایی مستقل.",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S2-Q02",
+        "type": "singleChoice",
+        "prompt": "وسیله‌ای که در متن برای ثبت زمین‌لرزه‌های خفیف نام برده شده چیست؟",
+        "options": [
+          {
+            "text": "دماسنج",
+            "value": "0"
+          },
+          {
+            "text": "لرزه‌نگار",
+            "value": "1"
+          },
+          {
+            "text": "قطب‌نما",
+            "value": "2"
+          }
+        ],
+        "answer": "1",
+        "skillId": "sci-observation",
+        "objectiveIds": [
+          "SCI-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ متن از لرزه‌نگار نام می‌برد.",
+        "feedbackIncorrect": "کادر شگفتی‌های آفرینش را دوباره بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S2-Q03",
+        "type": "singleChoice",
+        "prompt": "پیامدهای زمین‌لرزه در جدول کتاب در کدام سه دسته قرار گرفته‌اند؟",
+        "options": [
+          {
+            "text": "بهداشتی، ساختمانی، اجتماعی",
+            "value": "0"
+          },
+          {
+            "text": "اقتصادی، ورزشی، هنری",
+            "value": "1"
+          },
+          {
+            "text": "طبیعی، تاریخی، جغرافیایی",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "sci-impact",
+        "objectiveIds": [
+          "SCI-OBJ04"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ این سه عنوان، دسته‌های جدول‌اند.",
+        "feedbackIncorrect": "عنوان ستون‌های جدول را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S2-Q04",
+        "type": "singleChoice",
+        "prompt": "کدام مورد در دستهٔ پیامدهای اجتماعی قرار می‌گیرد؟",
+        "options": [
+          {
+            "text": "آلودگی آب‌ها",
+            "value": "0"
+          },
+          {
+            "text": "ریزش آوار",
+            "value": "1"
+          },
+          {
+            "text": "بیکاری",
+            "value": "2"
+          }
+        ],
+        "answer": "2",
+        "skillId": "sci-impact",
+        "objectiveIds": [
+          "SCI-OBJ04"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ بیکاری در ستون اجتماعی آمده است.",
+        "feedbackIncorrect": "نمونه‌های هر ستون را با هم مقایسه کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S2-Q05",
+        "type": "singleChoice",
+        "prompt": "طبق توضیح کتاب، چرا در محل شکستگی‌ها خسارت بیشتری ایجاد می‌شود؟",
+        "options": [
+          {
+            "text": "سنگ‌ها در آن محل‌ها راحت‌تر جابه‌جا می‌شوند",
+            "value": "0"
+          },
+          {
+            "text": "آن محل‌ها همیشه نزدیک دریا هستند",
+            "value": "1"
+          },
+          {
+            "text": "امواج لرزه‌ای در آن محل‌ها از بین می‌روند",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "sci-risk-safety",
+        "objectiveIds": [
+          "SCI-OBJ05"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ دلیل کتاب جابه‌جایی آسان‌تر سنگ‌هاست.",
+        "feedbackIncorrect": "توضیح زیر مسئلهٔ فوتبالیست را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، فکر کنید",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S2-Q06",
+        "type": "singleChoice",
+        "prompt": "«پناه‌گیری مناسب» در کدام بازه از جدول اقدامات قرار دارد؟",
+        "options": [
+          {
+            "text": "پیش از وقوع",
+            "value": "0"
+          },
+          {
+            "text": "هنگام وقوع",
+            "value": "1"
+          },
+          {
+            "text": "پس از وقوع",
+            "value": "2"
+          }
+        ],
+        "answer": "1",
+        "skillId": "sci-risk-safety",
+        "objectiveIds": [
+          "SCI-OBJ06"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ پناه‌گیری مناسب در ستون هنگام وقوع است.",
+        "feedbackIncorrect": "جدول سه‌ستونی صفحهٔ ۲۵ را بررسی کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، گفت‌وگو",
+        "evidenceWeight": 1
+      }
+    ],
+    "rules": {
+      "minEvidence": 2,
+      "masteryRatio": 0.8,
+      "developingRatio": 0.4
+    }
+  }
+}
