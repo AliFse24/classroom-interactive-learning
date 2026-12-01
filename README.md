@@ -20,7 +20,7 @@
 ## وضعیت
 - [x] مرحلهٔ ۱: ممیزی ایستای محراب و نور
 - [x] مرحلهٔ ۲: تدوین و تصویب استانداردها
-- [ ] مرحلهٔ ۳: معماری نهایی هسته
+- [x] مرحلهٔ ۳: تدوین معماری هسته (مستندات نسخهٔ ۱.۰؛ هنوز نیازمند اعتبارسنجی در پیاده‌سازی)
 - [ ] مرحلهٔ ۴: پیاده‌سازی هسته
 - [ ] مرحلهٔ ۵: آزمون و تثبیت هسته
 - [ ] مرحلهٔ ۶: آموزش تعاملی هر درس
@@ -33,8 +33,10 @@
 - [راهنمای مستندات](documentation/README.md)
 - [گزارش مرحلهٔ اول](documentation/reports/PHASE-01-REFERENCE-AUDIT.md)
 - [گزارش مرحلهٔ دوم](documentation/reports/PHASE-02-STANDARDS-DRAFT.md)
+- [گزارش مرحلهٔ سوم](documentation/reports/PHASE-03-CORE-ARCHITECTURE.md)
 - [استانداردها](documentation/standards/)
 - [معماری مرجع](documentation/architecture/REFERENCE-ARCHITECTURE.md)
+- [معماری هسته](documentation/architecture/CORE-ARCHITECTURE.md)
 - [تصمیم‌های معماری](documentation/decisions/)
 - [تاریخچهٔ تغییرات](documentation/CHANGELOG.md)
 
