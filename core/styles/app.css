@@ -4,3 +4,26 @@
 .question-feedback{border-top:1px solid var(--border);padding:12px 0}.question-feedback .feedback{margin-top:8px}.question-feedback .muted{margin-top:8px}
 
 .question.missing-answer{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+
+.diagram{margin:18px 0;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2);overflow:hidden}
+.diagram svg{display:block;width:100%;height:auto;max-height:300px}
+.diagram-node{fill:var(--surface);stroke:var(--primary);stroke-width:2}
+.diagram-label{font-family:var(--font-ui);font-size:23px;fill:var(--text);font-weight:700}
+.diagram-note{font-family:var(--font-ui);font-size:18px;fill:var(--muted)}
+.diagram-arrow{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.egg-shell{fill:#D8A85C;stroke:#8A5B16;stroke-width:3}
+.egg-white{fill:#FFFDF5;stroke:#B9A47C;stroke-width:2}
+.egg-yolk{fill:#E5B34C;stroke:#9C6B1E;stroke-width:2}
+.diagram-caption{color:var(--muted);font-size:14px;margin-top:8px}
+.timeline-block{margin:18px 0}
+.timeline-rows{display:grid;gap:9px}
+.timeline-row{display:grid;grid-template-columns:minmax(105px,145px) minmax(100px,1fr) minmax(130px,1.3fr);align-items:center;gap:10px;width:100%;text-align:right;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);cursor:pointer}
+.timeline-row[aria-pressed=true]{border-color:var(--primary);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--primary)}
+.timeline-time,.timeline-label{font-size:14px;font-weight:700}
+.timeline-rail{height:9px;border-radius:20px;background:var(--surface-2);position:relative;overflow:hidden;direction:ltr}
+.timeline-bar{position:absolute;top:0;bottom:0;border-radius:20px;background:var(--primary)}
+.timeline-detail{margin-top:12px;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.timeline-detail h3{margin:0 0 6px}
+.timeline-detail p{margin:6px 0}
+.timeline-source{font-size:13px;color:var(--muted)}
+@media(max-width:600px){.timeline-row{grid-template-columns:1fr;gap:6px}.timeline-rail{height:7px}.diagram-label{font-size:21px}}
