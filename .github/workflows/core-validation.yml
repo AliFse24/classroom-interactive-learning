@@ -1,0 +1,29 @@
+name: Validate ClassroomYar core
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: node --check core/runtime.js && node --check scripts/build-html.mjs && node --check scripts/validate-content.mjs && node --check scripts/audit-output.mjs
+      - name: Validate demo content
+        run: |
+          node scripts/validate-content.mjs lessons/demo/learning.json
+          node scripts/validate-content.mjs lessons/demo/assessment.json
+      - name: Build standalone HTML files
+        run: |
+          node scripts/build-html.mjs lessons/demo/learning.json dist/demo-learning.html
+          node scripts/build-html.mjs lessons/demo/assessment.json dist/demo-assessment.html
+      - name: Audit standalone HTML
+        run: |
+          node scripts/audit-output.mjs dist/demo-learning.html
+          node scripts/audit-output.mjs dist/demo-assessment.html
