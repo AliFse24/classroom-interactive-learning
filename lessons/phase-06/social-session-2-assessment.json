@@ -1,0 +1,285 @@
+{
+  "schemaVersion": "1.0",
+  "id": "social-session-2-check",
+  "title": "ارزشیابی جلسهٔ دوم | دانشمندان و خط زمان",
+  "subject": "مطالعات اجتماعی",
+  "grade": 6,
+  "language": "fa",
+  "direction": "rtl",
+  "productType": "assessment",
+  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "theme": {
+    "appearance": "light",
+    "palette": "history"
+  },
+  "metadata": {
+    "schoolYear": "1405-1406",
+    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
+    "contentVersion": "0.1.0",
+    "reviewStatus": "teacher-review"
+  },
+  "objectives": [
+    {
+      "id": "SOC-OBJ05",
+      "statement": "حوزه‌های مهارت و موضوع‌های نجومی ابوریحان بیرونی را از متن استخراج کند.",
+      "domain": "conceptual",
+      "importance": "medium"
+    },
+    {
+      "id": "SOC-OBJ06",
+      "statement": "با شواهد صفحهٔ ۶۴ توضیح دهد چرا بیرونی و ابن‌سینا نمونه‌هایی از دانشمندان چنددانشی‌اند.",
+      "domain": "conceptual",
+      "importance": "medium"
+    },
+    {
+      "id": "SOC-OBJ07",
+      "statement": "بازه‌های زندگی دانشمندان و رویدادها را با قاعدهٔ قرن و نیمهٔ قرن روی خط زمان قرار دهد.",
+      "domain": "conceptual",
+      "importance": "medium"
+    },
+    {
+      "id": "SOC-OBJ08",
+      "statement": "تشخیص دهد کدام پرسش‌ها پاسخ صریح در صفحات دارند و کدام نیازمند پژوهش بیرونی‌اند.",
+      "domain": "conceptual",
+      "importance": "medium"
+    }
+  ],
+  "assessment": {
+    "id": "social-session-2-check-check",
+    "version": "0.1.0",
+    "subject": "مطالعات اجتماعی",
+    "title": "ارزشیابی جلسهٔ دوم | دانشمندان و خط زمان",
+    "skills": [
+      {
+        "id": "soc-biruni",
+        "title": "حوزه‌های دانشمندان",
+        "nextStep": "چند حوزهٔ علمی و شواهد متن را کنار هم قرار بده."
+      },
+      {
+        "id": "soc-timeline",
+        "title": "خط زمان و قرن‌ها",
+        "nextStep": "بازه‌های سال را به قرن و نیمهٔ قرن تبدیل کن."
+      },
+      {
+        "id": "soc-sources",
+        "title": "مرز شواهد و پژوهش",
+        "nextStep": "پاسخ صریح کتاب را از پرسش نیازمند پژوهش جدا کن."
+      }
+    ],
+    "questions": [
+      {
+        "id": "H2-Q01",
+        "type": "singleChoice",
+        "prompt": "کدام گزینه حوزه‌های مهارت ابوریحان بیرونی را مطابق متن نشان می‌دهد؟",
+        "options": [
+          {
+            "text": "فلسفه، ریاضیات، تاریخ، جغرافیا و ستاره‌شناسی",
+            "value": "0"
+          },
+          {
+            "text": "فقط پزشکی و مهندسی",
+            "value": "1"
+          },
+          {
+            "text": "فقط موسیقی و معماری",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-biruni",
+        "objectiveIds": [
+          "SOC-OBJ05",
+          "SOC-OBJ06"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ چند حوزهٔ ذکرشده را تشخیص دادی.",
+        "feedbackIncorrect": "معرفی بیرونی در صفحهٔ ۶۴ را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H2-Q02",
+        "type": "singleChoice",
+        "prompt": "کتاب‌های بیرونی دربارهٔ کدام موضوع‌ها بوده‌اند؟",
+        "options": [
+          {
+            "text": "تقویم، محاسبهٔ سال و ماه، حرکت ماه و سیارات و فاصلهٔ آن‌ها",
+            "value": "0"
+          },
+          {
+            "text": "ساخت ابزار موسیقی",
+            "value": "1"
+          },
+          {
+            "text": "تاریخ جنگ‌های معاصر",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-biruni",
+        "objectiveIds": [
+          "SOC-OBJ05"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ این موضوع‌ها در متن آمده‌اند.",
+        "feedbackIncorrect": "جمله‌های پایانی بخش ستاره‌شناسی را بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H2-Q03",
+        "type": "singleChoice",
+        "prompt": "چرا بیرونی در فعالیت ۲ نمونه‌ای از دانشمند چنددانشی است؟",
+        "options": [
+          {
+            "text": "زیرا در چند حوزه مانند فلسفه، ریاضیات، تاریخ، جغرافیا و نجوم مهارت داشت",
+            "value": "0"
+          },
+          {
+            "text": "زیرا فقط یک کتاب نوشته بود",
+            "value": "1"
+          },
+          {
+            "text": "زیرا تنها در مهندسی فعالیت می‌کرد",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-biruni",
+        "objectiveIds": [
+          "SOC-OBJ06"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ چند حوزهٔ مهارت او را به مفهوم حکیم پیوند دادی.",
+        "feedbackIncorrect": "به چند حوزهٔ نام‌برده‌شده در متن توجه کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H2-Q04",
+        "type": "singleChoice",
+        "prompt": "زکریای رازی از ۲۵۱ تا ۳۱۳ هجری زندگی کرده است. این بازه از کدام نیمهٔ قرن تا کدام نیمه امتداد دارد؟",
+        "options": [
+          {
+            "text": "نیمهٔ اول قرن سوم تا نیمهٔ دوم قرن سوم",
+            "value": "0"
+          },
+          {
+            "text": "نیمهٔ دوم قرن سوم تا نیمهٔ اول قرن چهارم",
+            "value": "1"
+          },
+          {
+            "text": "نیمهٔ دوم قرن چهارم تا نیمهٔ اول قرن پنجم",
+            "value": "2"
+          }
+        ],
+        "answer": "1",
+        "skillId": "soc-timeline",
+        "objectiveIds": [
+          "SOC-OBJ07"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ سال‌های ۲۵۱ تا ۳۰۰ نیمهٔ دوم قرن سوم و ۳۰۱ تا ۳۱۳ نیمهٔ اول قرن چهارم‌اند.",
+        "feedbackIncorrect": "سال ۳۰۰ پایان قرن سوم و ۳۰۱ آغاز قرن چهارم است.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H2-Q05",
+        "type": "singleChoice",
+        "prompt": "بازهٔ زندگی خیام از ۴۲۹ تا ۵۱۷ هجری، کدام بخش‌های زمانی را دربرمی‌گیرد؟",
+        "options": [
+          {
+            "text": "نیمهٔ اول قرن پنجم، نیمهٔ دوم قرن پنجم و نیمهٔ اول قرن ششم",
+            "value": "0"
+          },
+          {
+            "text": "فقط نیمهٔ اول قرن پنجم",
+            "value": "1"
+          },
+          {
+            "text": "نیمهٔ دوم قرن پنجم و نیمهٔ دوم قرن ششم",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "soc-timeline",
+        "objectiveIds": [
+          "SOC-OBJ07"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ این بازه از نیمهٔ اول قرن پنجم تا نیمهٔ اول قرن ششم امتداد دارد.",
+        "feedbackIncorrect": "بازه را به سه بخش ۴۲۹–۴۵۰، ۴۵۱–۵۰۰ و ۵۰۱–۵۱۷ تقسیم کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H2-Q06",
+        "type": "trueFalse",
+        "prompt": "علت نوشتن کتاب‌ها به زبان عربی در صفحات موجود به‌طور صریح توضیح داده شده است.",
+        "options": [
+          {
+            "text": "درست",
+            "value": "true"
+          },
+          {
+            "text": "نادرست",
+            "value": "false"
+          }
+        ],
+        "answer": "false",
+        "skillId": "soc-sources",
+        "objectiveIds": [
+          "SOC-OBJ08"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ صفحات فقط پرسش را مطرح می‌کنند و علت را توضیح نمی‌دهند.",
+        "feedbackIncorrect": "میان پرسش فعالیت و پاسخ صریح متن تفاوت بگذار.",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "H2-Q07",
+        "type": "trueFalse",
+        "prompt": "فعالیت ۳ دربارهٔ یک حکیم مسلمان، به گردآوری اطلاعات و استفاده از منبع بیرونی نیاز دارد.",
+        "options": [
+          {
+            "text": "درست",
+            "value": "true"
+          },
+          {
+            "text": "نادرست",
+            "value": "false"
+          }
+        ],
+        "answer": "true",
+        "skillId": "soc-sources",
+        "objectiveIds": [
+          "SOC-OBJ08"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ این فعالیت پژوهشی است و پاسخ آماده در صفحات ندارد.",
+        "feedbackIncorrect": "به دستور فعالیت ۳ و فیلدهای فرم توجه کن.",
+        "difficulty": "easy",
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۳",
+        "evidenceWeight": 1
+      }
+    ],
+    "rules": {
+      "minEvidence": 2,
+      "masteryRatio": 0.8,
+      "developingRatio": 0.4
+    }
+  }
+}
