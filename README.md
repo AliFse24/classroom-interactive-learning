@@ -12,31 +12,42 @@
 - پاسخ‌ها در نسخهٔ پایه محلی‌اند و به سرور ارسال نمی‌شوند.
 - مخزن «محراب و نور» فقط مرجع تحلیل است و نباید تغییر کند.
 
-## وضعیت
+## وضعیت پروژه
 - [x] مرحلهٔ ۱: ممیزی مرجع
 - [x] مرحلهٔ ۲: استانداردها
 - [x] مرحلهٔ ۳: معماری
-- [ ] مرحلهٔ ۴: پیاده‌سازی اولیهٔ هسته؛ نسخهٔ ۰.۱.۰ ثبت شده، آزمون‌ها باقی است.
-- [ ] مرحلهٔ ۵: آزمون و تثبیت
-- [ ] مرحلهٔ ۶: آموزش تعاملی درس‌ها
-- [ ] مرحلهٔ ۷: ارزشیابی و کارنامه
-- [ ] مرحلهٔ ۸: کنترل کیفیت
+- [x] مرحلهٔ ۴: پیاده‌سازی هستهٔ ۰.۱.۱
+- [x] مرحلهٔ ۵: آزمون خودکار Chromium و Firefox؛ ۱۰ سناریو موفق
+- [ ] مرحلهٔ ۶: تولید آموزش تعاملی درس‌ها؛ مرحلهٔ بعد
+- [ ] مرحلهٔ ۷: ارزشیابی و کارنامهٔ هم‌راستا با محتوای واقعی
+- [ ] مرحلهٔ ۸: کنترل کیفیت علمی، آموزشی و فنی
 - [ ] مرحلهٔ ۹: انتشار و توسعه
+
+تکمیل مراحل ۴ و ۵ به معنی تأیید محتوای واقعی یا پایان آزمون انسانی/دستگاه واقعی نیست. محدودیت‌های باز در [گزارش مرحلهٔ پنجم](documentation/reports/PHASE-05-TEST-AND-STABILIZATION.md) ثبت شده‌اند.
 
 ## شروع سریع
 نیاز توسعه: Node.js 20 یا جدیدتر. دانش‌آموز برای اجرای HTML نهایی به Node.js نیاز ندارد.
 
 ```bash
-node scripts/validate-content.mjs lessons/demo/learning.json
-node scripts/build-html.mjs lessons/demo/learning.json dist/demo-learning.html
-node scripts/audit-output.mjs dist/demo-learning.html
+npm install
+npm run validate:demo
+npm run build:demo
+npm run audit:demo
 ```
 
-برای نمونهٔ ارزشیابی، ورودی را به `lessons/demo/assessment.json` و خروجی را به `dist/demo-assessment.html` تغییر دهید.
+برای اجرای آزمون مرورگر، ابتدا مرورگر Playwright را نصب کنید؛ نمونه برای Chromium:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+فرمان `npm run verify` اعتبارسنجی، ساخت، ممیزی و آزمون مرورگر پیش‌فرض را اجرا می‌کند. خروجی‌ها در پوشهٔ `dist` ساخته می‌شوند؛ فایل تحویلی به دانش‌آموز یک HTML مستقل است.
 
 ## مستندات
 - [نقشهٔ راه](documentation/PROJECT-ROADMAP.md)
-- [گزارش مرحلهٔ چهارم](documentation/reports/PHASE-04-IMPLEMENTATION.md)
+- [گزارش مرحلهٔ چهارم: پیاده‌سازی](documentation/reports/PHASE-04-IMPLEMENTATION.md)
+- [گزارش مرحلهٔ پنجم: آزمون و تثبیت](documentation/reports/PHASE-05-TEST-AND-STABILIZATION.md)
 - [استانداردها](documentation/standards/)
-- [معماری](documentation/architecture/)
+- [معماری و قراردادهای داده](documentation/architecture/)
 - [تاریخچهٔ تغییرات](documentation/CHANGELOG.md)
