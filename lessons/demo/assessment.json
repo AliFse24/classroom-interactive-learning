@@ -127,6 +127,11 @@
         "feedbackIncorrect": "قاعدهٔ افزایشی دنباله را دوباره بررسی کن.",
         "misconception": "ممکن است اختلاف ثابت را با خود عدد بعدی اشتباه گرفته باشی."
       }
-    ]
+    ],
+    "rules": {
+      "minEvidence": 2,
+      "masteryRatio": 0.8,
+      "developingRatio": 0.4
+    }
   }
 }
