@@ -7,16 +7,14 @@
   "language": "fa",
   "direction": "rtl",
   "productType": "assessment",
-  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "description": "ارزشیابی جلسهٔ دوم؛ پیامدهای زمین‌لرزه و اقدام‌های ایمنی.",
   "theme": {
     "appearance": "light",
     "palette": "science-earth"
   },
   "metadata": {
     "schoolYear": "1405-1406",
-    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
-    "contentVersion": "0.1.0",
-    "reviewStatus": "teacher-review"
+    "contentVersion": "1.0.0"
   },
   "objectives": [
     {
@@ -33,7 +31,7 @@
     },
     {
       "id": "SCI-OBJ05",
-      "statement": "دلیل مطرح‌شده در کتاب برای خسارت بیشتر در محل شکستگی‌ها را بیان کند.",
+      "statement": "دلیل خسارت بیشتر در محل شکستگی‌ها را بیان کند.",
       "domain": "reasoning",
       "importance": "medium"
     },
@@ -45,21 +43,21 @@
     },
     {
       "id": "SCI-OBJ08",
-      "statement": "در حد گزارش متن کتاب، تفاوت زمین‌لرزه‌های خفیف ثبت‌شده و زمین‌لرزه‌های محسوس را بیان کند.",
+      "statement": "تفاوت زمین‌لرزه‌های خفیف ثبت‌شده و زمین‌لرزه‌های محسوس را بیان کند.",
       "domain": "source-literacy",
       "importance": "medium"
     }
   ],
   "assessment": {
     "id": "science-session-2-check-check",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "subject": "علوم تجربی",
     "title": "ارزشیابی جلسهٔ دوم | پیامدها و ایمنی",
     "skills": [
       {
         "id": "sci-observation",
         "title": "خواندن گزارش و مشاهده",
-        "nextStep": "میان گزارش متن کتاب و نتیجهٔ راستی‌آزمایی‌شده تفاوت بگذار."
+        "nextStep": "میان یک گزارهٔ آموزشی و نتیجهٔ راستی‌آزمایی‌شده تفاوت بگذار."
       },
       {
         "id": "sci-impact",
@@ -76,7 +74,7 @@
       {
         "id": "S2-Q01",
         "type": "trueFalse",
-        "prompt": "طبق کادر «شگفتی‌های آفرینش»، متن کتاب از زمین‌لرزه‌های خفیفی سخن می‌گوید که لرزه‌نگارها ثبت می‌کنند اما مردم آن‌ها را حس نمی‌کنند.",
+        "prompt": "برخی زمین‌لرزه‌ها آن‌قدر خفیف‌اند که مردم آن‌ها را احساس نمی‌کنند، اما لرزه‌نگارها آن‌ها را ثبت می‌کنند.",
         "options": [
           {
             "text": "درست",
@@ -93,11 +91,11 @@
           "SCI-OBJ08"
         ],
         "points": 1,
-        "feedbackCorrect": "درست؛ این گزاره را به‌عنوان گزارش متن کتاب تشخیص دادی.",
-        "feedbackIncorrect": "دقت کن سؤال دربارهٔ گفتهٔ کتاب است، نه راستی‌آزمایی مستقل.",
+        "feedbackCorrect": "درست؛ تفاوت زمین‌لرزه‌های ثبت‌شده و محسوس را تشخیص دادی.",
+        "feedbackIncorrect": "به تفاوت زمین‌لرزه‌های ثبت‌شده و زمین‌لرزه‌های محسوس توجه کن.",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش"
       },
       {
         "id": "S2-Q02",
@@ -127,13 +125,13 @@
         "feedbackIncorrect": "کادر شگفتی‌های آفرینش را دوباره بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش"
       },
       {
         "id": "S2-Q03",
         "type": "singleChoice",
-        "prompt": "پیامدهای زمین‌لرزه در جدول کتاب در کدام سه دسته قرار گرفته‌اند؟",
+        "prompt": "پیامدهای زمین‌لرزه در کدام سه دسته قرار می‌گیرند؟",
         "options": [
           {
             "text": "بهداشتی، ساختمانی، اجتماعی",
@@ -158,8 +156,8 @@
         "feedbackIncorrect": "عنوان ستون‌های جدول را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی"
       },
       {
         "id": "S2-Q04",
@@ -189,13 +187,13 @@
         "feedbackIncorrect": "نمونه‌های هر ستون را با هم مقایسه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی"
       },
       {
         "id": "S2-Q05",
         "type": "singleChoice",
-        "prompt": "طبق توضیح کتاب، چرا در محل شکستگی‌ها خسارت بیشتری ایجاد می‌شود؟",
+        "prompt": "چرا در محل شکستگی‌ها خسارت بیشتری ایجاد می‌شود؟",
         "options": [
           {
             "text": "سنگ‌ها در آن محل‌ها راحت‌تر جابه‌جا می‌شوند",
@@ -216,12 +214,12 @@
           "SCI-OBJ05"
         ],
         "points": 1,
-        "feedbackCorrect": "درست؛ دلیل کتاب جابه‌جایی آسان‌تر سنگ‌هاست.",
+        "feedbackCorrect": "درست؛ سنگ‌ها در محل شکستگی‌ها آسان‌تر جابه‌جا می‌شوند.",
         "feedbackIncorrect": "توضیح زیر مسئلهٔ فوتبالیست را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، فکر کنید",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، فکر کنید"
       },
       {
         "id": "S2-Q06",
@@ -248,11 +246,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ پناه‌گیری مناسب در ستون هنگام وقوع است.",
-        "feedbackIncorrect": "جدول سه‌ستونی صفحهٔ ۲۵ را بررسی کن.",
+        "feedbackIncorrect": "دسته‌بندی اقدام‌های ایمنی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، گفت‌وگو",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، گفت‌وگو"
       }
     ],
     "rules": {

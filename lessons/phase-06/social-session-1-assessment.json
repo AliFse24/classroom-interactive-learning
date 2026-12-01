@@ -7,16 +7,14 @@
   "language": "fa",
   "direction": "rtl",
   "productType": "assessment",
-  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "description": "ارزشیابی جلسهٔ اول؛ زمینه‌های شکوفایی علوم و فنون و نمونه‌هایی از دستاوردها.",
   "theme": {
     "appearance": "light",
     "palette": "history"
   },
   "metadata": {
     "schoolYear": "1405-1406",
-    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
-    "contentVersion": "0.1.0",
-    "reviewStatus": "teacher-review"
+    "contentVersion": "1.0.0"
   },
   "objectives": [
     {
@@ -46,7 +44,7 @@
   ],
   "assessment": {
     "id": "social-session-1-check-check",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "subject": "مطالعات اجتماعی",
     "title": "ارزشیابی جلسهٔ اول | زمینه‌ها و نمونه‌های پیشرفت",
     "skills": [
@@ -68,14 +66,14 @@
       {
         "id": "soc-science-fields",
         "title": "حوزه‌های علمی",
-        "nextStep": "دانشمند و دستاورد ذکرشده در کتاب را تطبیق بده."
+        "nextStep": "نام دانشمند را با دستاورد علمی او تطبیق بده."
       }
     ],
     "questions": [
       {
         "id": "H1-Q01",
         "type": "singleChoice",
-        "prompt": "اسلام طبق متن کتاب از کدام سرزمین طلوع کرد؟",
+        "prompt": "اسلام از کدام سرزمین طلوع کرد؟",
         "options": [
           {
             "text": "عربستان",
@@ -97,11 +95,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ متن عربستان را ذکر می‌کند.",
-        "feedbackIncorrect": "پاراگراف آغازین صفحهٔ ۶۰ را مرور کن.",
+        "feedbackIncorrect": "سرزمین آغاز ظهور اسلام را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰"
       },
       {
         "id": "H1-Q02",
@@ -128,11 +126,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ پس از هجرت به مدینه حکومت تشکیل شد.",
-        "feedbackIncorrect": "عبارت مربوط به هجرت را در صفحهٔ ۶۰ پیدا کن.",
+        "feedbackIncorrect": "مسیر هجرت پیامبر از مکه به مدینه را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰"
       },
       {
         "id": "H1-Q03",
@@ -162,13 +160,13 @@
         "feedbackIncorrect": "پاراگراف شکوفایی علوم و فنون را بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱"
       },
       {
         "id": "H1-Q04",
         "type": "singleChoice",
-        "prompt": "متن صفحهٔ ۶۱ کدام مورد را از زمینه‌های پیشرفت علمی معرفی می‌کند؟",
+        "prompt": "کدام مورد یکی از زمینه‌های پیشرفت علمی است؟",
         "options": [
           {
             "text": "استفاده از دانش و فنون به‌جامانده از گذشته و گسترش آن‌ها",
@@ -193,8 +191,8 @@
         "feedbackIncorrect": "دوباره به دو زمینهٔ متن نگاه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱"
       },
       {
         "id": "H1-Q05",
@@ -221,11 +219,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ جزری در بخش مهندسی معرفی شده است.",
-        "feedbackIncorrect": "بخش مهندسی صفحهٔ ۶۲ را بخوان.",
+        "feedbackIncorrect": "نمونه‌های مهندسی و دستگاه‌های آبی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲"
       },
       {
         "id": "H1-Q06",
@@ -252,11 +250,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ چرخاب وسیلهٔ آب‌کشی و آبیاری بود.",
-        "feedbackIncorrect": "توضیح چرخاب در صفحهٔ ۶۲ را مرور کن.",
+        "feedbackIncorrect": "کاربرد چرخاب را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲"
       },
       {
         "id": "H1-Q07",
@@ -283,11 +281,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ کتاب پزشکی او «قانون» نام دارد.",
-        "feedbackIncorrect": "بخش پزشکی صفحهٔ ۶۳ را مرور کن.",
+        "feedbackIncorrect": "دستاوردهای پزشکی معرفی‌شده را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳"
       },
       {
         "id": "H1-Q08",
@@ -314,11 +312,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ متن این دستاورد را به جابر بن حیان نسبت می‌دهد.",
-        "feedbackIncorrect": "بخش شیمی صفحهٔ ۶۳ را بخوان.",
+        "feedbackIncorrect": "دانشمند مرتبط با شیمی را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳"
       }
     ],
     "rules": {

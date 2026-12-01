@@ -7,16 +7,14 @@
   "language": "fa",
   "direction": "rtl",
   "productType": "assessment",
-  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "description": "ارزشیابی جلسهٔ دوم؛ دانشمندان، حوزه‌های علمی و خواندن خط زمان.",
   "theme": {
     "appearance": "light",
     "palette": "history"
   },
   "metadata": {
     "schoolYear": "1405-1406",
-    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
-    "contentVersion": "0.1.0",
-    "reviewStatus": "teacher-review"
+    "contentVersion": "1.0.0"
   },
   "objectives": [
     {
@@ -27,7 +25,7 @@
     },
     {
       "id": "SOC-OBJ06",
-      "statement": "با شواهد صفحهٔ ۶۴ توضیح دهد چرا بیرونی و ابن‌سینا نمونه‌هایی از دانشمندان چنددانشی‌اند.",
+      "statement": "توضیح دهد چرا بیرونی و ابن‌سینا نمونه‌هایی از دانشمندان چنددانشی‌اند.",
       "domain": "conceptual",
       "importance": "medium"
     },
@@ -46,7 +44,7 @@
   ],
   "assessment": {
     "id": "social-session-2-check-check",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "subject": "مطالعات اجتماعی",
     "title": "ارزشیابی جلسهٔ دوم | دانشمندان و خط زمان",
     "skills": [
@@ -63,7 +61,7 @@
       {
         "id": "soc-sources",
         "title": "مرز شواهد و پژوهش",
-        "nextStep": "پاسخ صریح کتاب را از پرسش نیازمند پژوهش جدا کن."
+        "nextStep": "پاسخ روشن و مستند را از پرسشی که به پژوهش بیشتر نیاز دارد جدا کن."
       }
     ],
     "questions": [
@@ -93,11 +91,11 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ چند حوزهٔ ذکرشده را تشخیص دادی.",
-        "feedbackIncorrect": "معرفی بیرونی در صفحهٔ ۶۴ را مرور کن.",
+        "feedbackIncorrect": "حوزه‌های علمی و مهارت‌های بیرونی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴"
       },
       {
         "id": "H2-Q02",
@@ -127,8 +125,8 @@
         "feedbackIncorrect": "جمله‌های پایانی بخش ستاره‌شناسی را بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴"
       },
       {
         "id": "H2-Q03",
@@ -158,8 +156,8 @@
         "feedbackIncorrect": "به چند حوزهٔ نام‌برده‌شده در متن توجه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲"
       },
       {
         "id": "H2-Q04",
@@ -189,8 +187,8 @@
         "feedbackIncorrect": "سال ۳۰۰ پایان قرن سوم و ۳۰۱ آغاز قرن چهارم است.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴"
       },
       {
         "id": "H2-Q05",
@@ -220,8 +218,8 @@
         "feedbackIncorrect": "بازه را به سه بخش ۴۲۹–۴۵۰، ۴۵۱–۵۰۰ و ۵۰۱–۵۱۷ تقسیم کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴"
       },
       {
         "id": "H2-Q06",
@@ -246,8 +244,8 @@
         "feedbackCorrect": "درست؛ صفحات فقط پرسش را مطرح می‌کنند و علت را توضیح نمی‌دهند.",
         "feedbackIncorrect": "میان پرسش فعالیت و پاسخ صریح متن تفاوت بگذار.",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲"
       },
       {
         "id": "H2-Q07",
@@ -272,8 +270,8 @@
         "feedbackCorrect": "درست؛ این فعالیت پژوهشی است و پاسخ آماده در صفحات ندارد.",
         "feedbackIncorrect": "به دستور فعالیت ۳ و فیلدهای فرم توجه کن.",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۳",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۳"
       }
     ],
     "rules": {

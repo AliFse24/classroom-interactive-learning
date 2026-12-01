@@ -119,6 +119,7 @@ test.describe("Standalone assessment HTML", () => {
   });
 });
 
+const phase6IndexFile = pathToFileURL(path.resolve("products/phase-06/index.html")).href;
 const phase6ScienceFile = pathToFileURL(path.resolve("dist/phase-06/science-earth-pulse.html")).href;
 const phase6SocialFile = pathToFileURL(path.resolve("dist/phase-06/social-islamic-science.html")).href;
 const phase6AssessmentFiles = [
@@ -132,11 +133,24 @@ const phase6AssessmentFiles = [
 }));
 
 test.describe("Phase 6 standalone products", () => {
+  test("landing page presents both subjects and all learning and assessment links", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(phase6IndexFile);
+    await expect(page.getByRole("heading", { name: "هر درس، یک تجربهٔ یادگیری" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "زمین پویا" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "پیشرفت علوم و فنون در دورهٔ اسلامی" })).toBeVisible();
+    await expect(page.locator(".resource")).toHaveCount(6);
+    await expect(page.locator("body")).not.toContainText("بازبینی معلم");
+    await context.close();
+  });
+
   test("science lesson connects to the previous lesson and runs the fault simulation offline", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6ScienceFile);
     await expect(page.locator("#product-title")).toHaveText("زمین پویا | زمین‌لرزه، امواج و آمادگی");
+    await expect(page.locator("body")).not.toContainText("منبع:");
     await page.getByRole("button", { name: "پیوند با درس قبل | سفر به اعماق زمین" }).click();
     await expect(page.locator(".diagram-earth-layers svg")).toBeVisible();
     await page.getByRole("button", { name: "آزمایش مجازی | از نیرو تا موج" }).click();
@@ -149,7 +163,7 @@ test.describe("Phase 6 standalone products", () => {
     await context.close();
   });
 
-  test("social studies timeline is interactive and source-labelled offline", async ({ browser }) => {
+  test("social studies timeline is interactive without editorial source labels offline", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6SocialFile);
@@ -158,7 +172,8 @@ test.describe("Phase 6 standalone products", () => {
     await expect(page.locator(".timeline-row")).toHaveCount(7);
     await page.getByRole("button", { name: /زندگی خیام/ }).click();
     await expect(page.locator(".timeline-detail")).toContainText("۴۲۹ تا ۴۵۰");
-    await expect(page.locator(".timeline-detail")).toContainText("چاپی ۶۵");
+    await expect(page.locator(".timeline-detail")).not.toContainText("چاپی ۶۵");
+    await expect(page.locator(".timeline-source")).toHaveCount(0);
     const finalRail = await page.locator(".timeline-row").last().locator(".timeline-rail").boundingBox();
     const finalBar = await page.locator(".timeline-row").last().locator(".timeline-bar").boundingBox();
     expect(finalBar.x + finalBar.width).toBeLessThanOrEqual(finalRail.x + finalRail.width + 1);
@@ -200,6 +215,7 @@ test.describe("Phase 6 standalone products", () => {
       await page.getByRole("button", { name: "ثبت پاسخ‌ها و صدور کارنامه" }).click();
       await expect(page.locator("#report-panel")).toBeVisible();
       await expect(page.locator("#report-content")).toContainText("دانش‌آموز آزمون فنی");
+      await expect(page.locator("#report-content")).not.toContainText("منبع:");
     }
     await context.close();
   });
@@ -250,7 +266,7 @@ test.describe("Phase 6 standalone products", () => {
     await context.close();
   });
 
-  test("social studies century activity contains seven source-grounded dates", async ({ browser }) => {
+  test("social studies century activity contains seven historical dates", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6SocialFile);
