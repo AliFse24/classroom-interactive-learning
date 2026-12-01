@@ -129,14 +129,20 @@ const phase6AssessmentFiles = [
 }));
 
 test.describe("Phase 6 standalone products", () => {
-  test("science lesson renders both diagrams offline", async ({ browser }) => {
+  test("science lesson connects to the previous lesson and runs the fault simulation offline", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6ScienceFile);
     await expect(page.locator("#product-title")).toHaveText("زمین پویا | زمین‌لرزه، امواج و آمادگی");
-    await expect(page.locator(".diagram svg")).toHaveCount(2);
-    await page.getByRole("button", { name: "شکستگی مواد و امواج لرزه‌ای" }).click();
-    await expect(page.locator(".diagram svg").last()).toBeVisible();
+    await page.getByRole("button", { name: "پیوند با درس قبل | سفر به اعماق زمین" }).click();
+    await expect(page.locator(".diagram-earth-layers svg")).toBeVisible();
+    await page.getByRole("button", { name: "آزمایش مجازی | از نیرو تا موج" }).click();
+    await expect(page.locator(".simulation-fault svg")).toBeVisible();
+    for (let i = 0; i < 7; i++) await page.getByRole("button", { name: "افزایش نیرو" }).click();
+    await expect(page.getByRole("button", { name: "رهاسازی ناگهانی" })).toBeEnabled();
+    await page.getByRole("button", { name: "رهاسازی ناگهانی" }).click();
+    await expect(page.locator(".wave-pulse")).toHaveCount(3);
+    await expect(page.locator(".simulation-status")).toContainText("شکست و لغزش");
     await context.close();
   });
 
@@ -153,6 +159,28 @@ test.describe("Phase 6 standalone products", () => {
     const finalRail = await page.locator(".timeline-row").last().locator(".timeline-rail").boundingBox();
     const finalBar = await page.locator(".timeline-row").last().locator(".timeline-bar").boundingBox();
     expect(finalBar.x + finalBar.width).toBeLessThanOrEqual(finalRail.x + finalRail.width + 1);
+    await context.close();
+  });
+
+
+
+  test("incorrect science answer is marked red and shows the correct answer", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    const file = pathToFileURL(path.resolve("dist/phase-06/science-session-1-assessment.html")).href;
+    await page.goto(file);
+    await page.locator("#student-name").fill("آزمون بازخورد");
+    await page.locator("#assessment-start").click();
+    const data = JSON.parse(fs.readFileSync(path.resolve("lessons/phase-06/science-session-1-assessment.json"), "utf8"));
+    for (const q of data.assessment.questions) {
+      const value = q.id === "S1-Q04" ? "1" : String(q.answer);
+      await page.locator('input[type="radio"][name="' + q.id + '"][value="' + value + '"]').check();
+    }
+    await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
+    await expect(page.locator(".question-feedback.is-incorrect")).toHaveCount(1);
+    await expect(page.locator(".answer-wrong")).toContainText("پیش‌بینی آب‌وهوای روزانه");
+    await expect(page.locator(".answer-key")).toContainText("شناخت ویژگی لایه‌های درونی زمین");
+    await expect(page.locator(".feedback-bad")).toBeVisible();
     await context.close();
   });
 
