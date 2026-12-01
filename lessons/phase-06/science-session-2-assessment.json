@@ -20,6 +20,12 @@
   },
   "objectives": [
     {
+      "id": "SCI-OBJ01",
+      "statement": "زمین‌لرزه را پدیده‌ای طبیعی معرفی کند و رابطهٔ آن با آزاد شدن انرژی درونی زمین را مطابق متن بازگو کند.",
+      "domain": "conceptual",
+      "importance": "high"
+    },
+    {
       "id": "SCI-OBJ04",
       "statement": "پیامدهای زمین‌لرزه را در دسته‌های بهداشتی، ساختمانی و اجتماعی طبقه‌بندی کند.",
       "domain": "classification",
@@ -36,12 +42,6 @@
       "statement": "اقدام‌های نمونه را در سه بازهٔ قبل، هنگام و بعد از زمین‌لرزه قرار دهد.",
       "domain": "application",
       "importance": "high"
-    },
-    {
-      "id": "SCI-OBJ07",
-      "statement": "دستور پرسش‌های جمع‌آوری اطلاعات را تشخیص دهد و دادهٔ پژوهشی را همراه منبع ثبت کند.",
-      "domain": "research",
-      "importance": "medium"
     }
   ],
   "assessment": {
