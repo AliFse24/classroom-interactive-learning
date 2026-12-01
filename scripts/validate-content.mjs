@@ -85,6 +85,10 @@ if (data.productType === "assessment") {
   (Array.isArray(assessment?.questions) ? assessment.questions : []).forEach((question) => {
     unique(question.id, "شناسهٔ سؤال");
     requireValue(Boolean(question.prompt && question.skillId), "متن یا مهارت سؤال خالی است: " + question.id);
+    requireValue(Array.isArray(question.objectiveIds) && question.objectiveIds.length > 0, "سؤال باید دست‌کم به یک هدف متصل باشد: " + question.id);
+    requireValue(typeof question.sourceRef === "string" && question.sourceRef.trim().length > 0, "منبع سؤال ثبت نشده است: " + question.id);
+    requireValue(["easy", "medium", "hard"].includes(question.difficulty), "سطح دشواری سؤال نامعتبر است: " + question.id);
+    requireValue(question.evidenceWeight === undefined || (Number.isFinite(Number(question.evidenceWeight)) && Number(question.evidenceWeight) > 0), "وزن شواهد سؤال نامعتبر است: " + question.id);
     requireValue(skillIds.has(question.skillId), "سؤال به مهارت تعریف‌نشده ارجاع می‌دهد: " + question.id);
     requireValue(["singleChoice", "trueFalse", "numeric", "shortText"].includes(question.type), "نوع سؤال پشتیبانی نمی‌شود: " + question.id);
     requireValue(question.answer !== undefined || question.type === "shortText", "کلید سؤال وجود ندارد: " + question.id);
