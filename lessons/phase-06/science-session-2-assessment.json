@@ -94,7 +94,8 @@
         "feedbackCorrect": "درست؛ تفاوت زمین‌لرزه‌های ثبت‌شده و محسوس را تشخیص دادی.",
         "feedbackIncorrect": "به تفاوت زمین‌لرزه‌های ثبت‌شده و زمین‌لرزه‌های محسوس توجه کن.",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش"
       },
       {
         "id": "S2-Q02",
@@ -124,7 +125,8 @@
         "feedbackIncorrect": "کادر شگفتی‌های آفرینش را دوباره بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، شگفتی‌های آفرینش"
       },
       {
         "id": "S2-Q03",
@@ -154,7 +156,8 @@
         "feedbackIncorrect": "عنوان ستون‌های جدول را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی"
       },
       {
         "id": "S2-Q04",
@@ -184,7 +187,8 @@
         "feedbackIncorrect": "نمونه‌های هر ستون را با هم مقایسه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، علم و زندگی"
       },
       {
         "id": "S2-Q05",
@@ -214,7 +218,8 @@
         "feedbackIncorrect": "توضیح زیر مسئلهٔ فوتبالیست را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، فکر کنید"
       },
       {
         "id": "S2-Q06",
@@ -244,7 +249,8 @@
         "feedbackIncorrect": "دسته‌بندی اقدام‌های ایمنی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۵، چاپی ۲۵، گفت‌وگو"
       }
     ],
     "rules": {
