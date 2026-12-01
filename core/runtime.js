@@ -1,7 +1,34 @@
 (()=>{"use strict";
 const $=(s,r=document)=>r.querySelector(s),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n};
+const svgNS="http://www.w3.org/2000/svg";
+function svgEl(name,attrs={}){const n=document.createElementNS(svgNS,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n}
+function svgLabel(svg,x,y,value,cls="diagram-label"){const t=svgEl("text",{x,y,"text-anchor":"middle",class:cls});t.textContent=value;svg.append(t);return t}
+function renderDiagram(b){
+ const fig=el("figure","diagram diagram-"+b.variant),svg=svgEl("svg",{viewBox:"0 0 800 250",role:"img","aria-label":b.alt||b.caption||"نمودار آموزشی"});
+ if(b.variant==="earthquake-sequence"){
+  const labels=[["وارد شدن نیرو","به بخش شکننده"],["شکستن","سنگ‌ها"],["ایجاد و انتقال","امواج لرزه‌ای"],["تغییرات","سطح زمین"]];
+  labels.forEach((lines,i)=>{const x=8+i*200;svg.append(svgEl("rect",{x,y:68,width:176,height:112,rx:18,class:"diagram-node"}));svgLabel(svg,x+88,116,lines[0]);svgLabel(svg,x+88,148,lines[1]);if(i<3)svg.append(svgEl("path",{d:"M"+(x+180)+" 124 h14 m-6 -6 l6 6 -6 6",class:"diagram-arrow"}))});
+ }else if(b.variant==="egg-model"){
+  svg.append(svgEl("ellipse",{cx:185,cy:124,rx:142,ry:88,class:"egg-shell"}));
+  svg.append(svgEl("ellipse",{cx:185,cy:124,rx:112,ry:67,class:"egg-white"}));
+  svg.append(svgEl("circle",{cx:185,cy:124,r:42,class:"egg-yolk"}));
+  svgLabel(svg,505,78,"پوستهٔ تخم‌مرغ","diagram-label");
+  svgLabel(svg,505,116,"سفیده","diagram-label");
+  svgLabel(svg,505,154,"زرده","diagram-label");
+  svgLabel(svg,505,205,"مدل ساده برای مشاهدهٔ لایه‌ها","diagram-note");
+ }else throw Error("گونهٔ نمودار پشتیبانی‌نشده: "+b.variant);
+ fig.append(svg);if(b.caption)fig.append(el("figcaption","diagram-caption",b.caption));return fig
+}
+function renderTimeline(b){
+ const box=el("section","timeline-block"),items=b.items||[],min=Math.min(...items.map(x=>Number(x.startYear))),max=Math.max(...items.map(x=>Number(x.endYear)));
+ const intro=el("p","muted","برای دیدن توضیح هر رویداد یا بازه، آن را انتخاب کن.");box.append(intro);
+ const rows=el("div","timeline-rows");let selected=0;const detail=el("div","timeline-detail");const buttons=[];
+ function choose(i){selected=i;buttons.forEach((btn,j)=>{btn.setAttribute("aria-pressed",String(i===j))});const item=items[i];detail.replaceChildren(el("h3","",item.label),el("p","",item.detail),el("p","timeline-source",item.sourceLabel))}
+ items.forEach((item,i)=>{const row=el("button","timeline-row");row.type="button";row.setAttribute("aria-pressed","false");const time=el("span","timeline-time",item.timeLabel);const rail=el("span","timeline-rail");const bar=el("span","timeline-bar");const start=(Number(item.startYear)-min)/(max-min||1)*100;const width=Math.max(1.5,(Number(item.endYear)-Number(item.startYear))/(max-min||1)*100);bar.style.left=start+"%";bar.style.width=width+"%";rail.append(bar);row.append(time,rail,el("span","timeline-label",item.label));row.addEventListener("click",()=>choose(i));rows.append(row);buttons.push(row)});
+ box.append(rows,detail);choose(0);return box
+}
 function renderBlock(b){const w=el("section","block");w.dataset.blockId=b.id||"";
-if(b.type==="paragraph")w.append(el("p","",b.text||""));
+if(b.type==="diagram")w.append(renderDiagram(b));else if(b.type==="timeline")w.append(renderTimeline(b));else if(b.type==="paragraph")w.append(el("p","",b.text||""));
 else if(b.type==="heading"){const h=el("h"+Math.min(3,Math.max(2,Number(b.level)||2)),"",b.text||"");w.append(h)}
 else if(b.type==="callout"){const n=el("div","callout",b.text||"");n.dataset.tone=b.tone||"info";w.append(n)}
 else if(b.type==="list"||b.type==="steps"){const l=el(b.type==="steps"?"ol":"ul","step-list");(b.items||[]).forEach(x=>l.append(el("li","",x)));w.append(l)}
