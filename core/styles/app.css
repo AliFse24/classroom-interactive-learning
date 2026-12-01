@@ -128,3 +128,19 @@ body{font-size:17px;line-height:2;background:radial-gradient(circle at 8% 4%,rgb
 input[aria-invalid=true]{border:2px solid #C43D3D!important}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.report-metrics{grid-template-columns:1fr}.report-metric{display:flex;justify-content:space-between;align-items:center}.skill-table{font-size:12px}.skill-table th,.skill-table td{padding:8px}.simulation-actions .button{flex:1}.diagram{padding:10px}}
 @media print{body{background:#fff!important;color:#111!important;font-size:12pt}.app{max-width:none;padding:0}.hero,.topbar,.sidebar,.pager,.footer,#student-step,#assessment-form,#report-actions{display:none!important}#assessment-layout{max-width:none;margin:0}#report-panel{display:block!important;border:0!important;padding:0!important;box-shadow:none!important}.report-heading{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-inside:avoid}.report-metric,.question-feedback,.skill-table tr{break-inside:avoid}.question-feedback.is-incorrect,.answer-wrong,.feedback-bad,.skill-table .skill-needs td{-webkit-print-color-adjust:exact;print-color-adjust:exact}.report-section-title{break-after:avoid}.report{break-inside:auto}}
+
+.assessment-meta{display:inline-flex;flex-wrap:wrap;gap:8px 18px;padding:8px 13px;border-radius:10px;background:#EAF3F6;color:#234F60;font-weight:800;font-size:13px;margin:6px 0}
+.assessment-instructions{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
+#assessment-form>.question:first-child{margin-top:0}
+#assessment-form>.button{margin-top:8px;padding:12px 22px}
+[data-theme=dark] .simulation{background:#1A2C2B;border-color:#45635D}
+[data-theme=dark] .simulation-intro,[data-theme=dark] .simulation-label{color:#D8ECE5}
+[data-theme=dark] .simulation-figure{background:#203431;border-color:#45635D}
+[data-theme=dark] .simulation-status{background:#203A42;color:#E0F1F4}
+[data-theme=dark] .simulation-note,[data-theme=dark] .simulation-meter-text{color:#B0C2BC}
+[data-theme=dark] .diagram{background:#1B302E;border-color:#45635D}
+[data-theme=dark] .diagram-label{fill:#E8F2EE}
+[data-theme=dark] .diagram-note{fill:#C1D2CC}
+[data-theme=dark] .callout[data-tone=warning]{background:#3C2A1D;color:#F4D6B2}
+[data-theme=dark] .callout[data-tone=info]{background:#203A42;color:#D8E9EF}
+[data-theme=dark] .callout[data-tone=success]{background:#1E3B2A;color:#D5ECDD}
