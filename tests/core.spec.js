@@ -150,6 +150,9 @@ test.describe("Phase 6 standalone products", () => {
     await page.getByRole("button", { name: /زندگی خیام/ }).click();
     await expect(page.locator(".timeline-detail")).toContainText("۴۲۹ تا ۴۵۰");
     await expect(page.locator(".timeline-detail")).toContainText("چاپی ۶۵");
+    const finalRail = await page.locator(".timeline-row").last().locator(".timeline-rail").boundingBox();
+    const finalBar = await page.locator(".timeline-row").last().locator(".timeline-bar").boundingBox();
+    expect(finalBar.x + finalBar.width).toBeLessThanOrEqual(finalRail.x + finalRail.width + 1);
     await context.close();
   });
 
