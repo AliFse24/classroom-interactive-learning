@@ -53,10 +53,26 @@ if (data.productType === "learning") {
     requireValue(Array.isArray(page.blocks), "فهرست بلوک‌های صفحه معتبر نیست: " + page.id);
     (Array.isArray(page.blocks) ? page.blocks : []).forEach((block) => {
       unique(block.id, "شناسهٔ بلوک");
-      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
+      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck", "diagram", "timeline"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
       if (["paragraph", "heading", "callout"].includes(block.type)) requireValue(typeof block.text === "string", "متن بلوک خالی/نامعتبر است: " + block.id);
       if (["list", "steps"].includes(block.type)) requireValue(Array.isArray(block.items) && block.items.length > 0, "فهرست آیتم‌ها خالی/نامعتبر است: " + block.id);
       if (block.type === "reveal") requireValue(typeof block.content === "string" && block.content.length > 0, "محتوای بخش نمایان‌شونده خالی است: " + block.id);
+      if (block.type === "diagram") {
+        requireValue(["earthquake-sequence", "egg-model"].includes(block.variant), "گونهٔ نمودار پشتیبانی نمی‌شود: " + block.id);
+        requireValue(typeof block.alt === "string" && block.alt.trim().length > 0, "متن جایگزین نمودار الزامی است: " + block.id);
+        if (block.caption !== undefined) requireValue(typeof block.caption === "string", "زیرنویس نمودار نامعتبر است: " + block.id);
+      }
+      if (block.type === "timeline") {
+        requireValue(Array.isArray(block.items) && block.items.length >= 2, "رویدادهای خط زمان ناقص است: " + block.id);
+        (Array.isArray(block.items) ? block.items : []).forEach((item) => {
+          unique(item.id, "شناسهٔ رویداد");
+          requireValue(typeof item.label === "string" && item.label.trim().length > 0, "عنوان رویداد خالی است: " + block.id);
+          requireValue(typeof item.timeLabel === "string" && item.timeLabel.trim().length > 0, "برچسب زمان خالی است: " + block.id);
+          requireValue(typeof item.detail === "string" && item.detail.trim().length > 0, "توضیح رویداد خالی است: " + block.id);
+          requireValue(typeof item.sourceLabel === "string" && item.sourceLabel.trim().length > 0, "منبع رویداد ثبت نشده است: " + block.id);
+          requireValue(Number.isFinite(Number(item.startYear)) && Number.isFinite(Number(item.endYear)) && Number(item.endYear) >= Number(item.startYear), "بازهٔ زمانی نامعتبر است: " + block.id);
+        });
+      }
       if (block.type === "quickCheck") {
         requireValue(Array.isArray(block.options) && block.options.length >= 2, "گزینه‌های پرسش کوتاه ناقص است: " + block.id);
         requireValue(Number.isInteger(block.answerIndex) && block.answerIndex >= 0 && block.answerIndex < (block.options || []).length, "پاسخ درست پرسش کوتاه خارج از محدوده است: " + block.id);
