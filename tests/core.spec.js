@@ -27,7 +27,7 @@ test.describe("Standalone learning HTML", () => {
     await expect(page.locator(".progress-track")).toHaveAttribute("aria-valuenow", "100");
     await page.locator('input[name="quick-q1"][value="0"]').check();
     await page.getByRole("button", { name: "بررسی پاسخ" }).click();
-    await expect(page.locator(".feedback")).toContainText("دوباره بررسی کن");
+    await expect(page.getByRole("button", { name: "دوباره بررسی کن" })).toBeVisible();
     await expect(page.locator('input[name="quick-q1"][value="1"]')).toBeEnabled();
     await page.locator('input[name="quick-q1"][value="1"]').check();
     await page.getByRole("button", { name: "دوباره بررسی کن" }).click();
