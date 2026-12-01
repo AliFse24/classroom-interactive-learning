@@ -7,16 +7,14 @@
   "language": "fa",
   "direction": "rtl",
   "productType": "assessment",
-  "description": "ارزشیابی کوتاه جلسهٔ اول؛ شامل بازیابی پیش‌نیازهای درس «سفر به اعماق زمین» و مفاهیم پایهٔ زمین‌لرزه.",
+  "description": "ارزشیابی جلسهٔ اول؛ مفاهیم پایهٔ زمین‌لرزه و پیوند آن با آموخته‌های پیشین.",
   "theme": {
     "appearance": "light",
     "palette": "science-earth"
   },
   "metadata": {
     "schoolYear": "1405-1406",
-    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
-    "contentVersion": "0.1.0",
-    "reviewStatus": "teacher-review"
+    "contentVersion": "1.0.0"
   },
   "objectives": [
     {
@@ -40,7 +38,7 @@
   ],
   "assessment": {
     "id": "science-session-1-check-check",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "subject": "علوم تجربی",
     "title": "ارزشیابی جلسهٔ اول | زمین‌لرزه و امواج",
     "skills": [
@@ -64,7 +62,7 @@
       {
         "id": "S1-Q01",
         "type": "singleChoice",
-        "prompt": "زمین‌لرزه طبق متن درس چه نوع پدیده‌ای است؟",
+        "prompt": "زمین‌لرزه چه نوع پدیده‌ای است؟",
         "options": [
           {
             "text": "پدیده‌ای طبیعی",
@@ -89,7 +87,6 @@
         "feedbackIncorrect": "جملهٔ آغازین متن صفحهٔ ۲۲ را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، متن اصلی",
         "evidenceWeight": 1
       },
       {
@@ -116,11 +113,10 @@
           "SCI-OBJ01"
         ],
         "points": 1,
-        "feedbackCorrect": "درست؛ عبارت کتاب «انرژی درونی زمین» است.",
-        "feedbackIncorrect": "پاراگراف نخست صفحهٔ ۲۲ را بخوان.",
+        "feedbackCorrect": "درست؛ وقوع زمین‌لرزه با آزاد شدن انرژی درونی زمین ارتباط دارد.",
+        "feedbackIncorrect": "ارتباط زمین‌لرزه و انرژی درونی زمین را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، متن اصلی",
         "evidenceWeight": 1
       },
       {
@@ -146,7 +142,6 @@
         "feedbackCorrect": "درست؛ این همان رابطه‌ای است که در درس قبل آموختی.",
         "feedbackIncorrect": "به شکل لایه‌های زمین و توضیح سنگ‌کره و خمیرکره در درس قبل برگرد.",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، درس چهارم «سفر به اعماق زمین»، نسخهٔ رسمی بررسی‌شده، چاپ ۱۳۹۱",
         "evidenceWeight": 1,
         "misconception": "ممکن است جای سنگ‌کره و خمیرکره را با هم جابه‌جا کرده باشی."
       },
@@ -178,7 +173,6 @@
         "feedbackIncorrect": "به یادآوری درس «سفر به اعماق زمین» برگرد و نقش امواج لرزه‌ای را مرور کن.",
         "misconception": "ممکن است نقش امواج لرزه‌ای در شناخت درون زمین را با کاربرد ابزارهای هواشناسی اشتباه گرفته باشی.",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، درس چهارم «سفر به اعماق زمین»، نسخهٔ رسمی بررسی‌شده، چاپ ۱۳۹۱",
         "evidenceWeight": 1
       },
       {
@@ -209,7 +203,6 @@
         "feedbackIncorrect": "به جملهٔ مربوط به وارد شدن نیرو توجه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، متن اصلی",
         "evidenceWeight": 1
       },
       {
@@ -237,10 +230,9 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ انرژی به صورت امواج لرزه‌ای منتقل می‌شود.",
-        "feedbackIncorrect": "زنجیرهٔ علت و معلولی صفحهٔ ۲۴ را مرور کن.",
+        "feedbackIncorrect": "مراحل ایجاد شکستگی و انتشار امواج لرزه‌ای را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، متن اصلی",
         "evidenceWeight": 1
       }
     ],
