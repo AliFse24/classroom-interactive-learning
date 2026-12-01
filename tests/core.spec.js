@@ -223,7 +223,7 @@ test.describe("Phase 6 standalone products", () => {
     await page.getByRole("button", { name: "پیامدهای زمین‌لرزه" }).click();
     const classify = page.locator('[data-block-id="sci-effects-classify-activity"]');
     const pairs = [
-      ["آلودگی آب‌ها","بهداشتی"],["شیوع بیماری‌های واگیر","بهداشتی"],
+      ["آلودگی آب‌ها","اجتماعی"],["شیوع بیماری‌های واگیر","بهداشتی"],
       ["ریزش آوار","ساختمانی"],["شکستن سد","ساختمانی"],
       ["از دست دادن عزیزان","اجتماعی"],["بیکاری","اجتماعی"]
     ];
@@ -232,12 +232,21 @@ test.describe("Phase 6 standalone products", () => {
       await classify.getByRole("button", { name: category, exact: true }).click();
     }
     await classify.getByRole("button", { name: "بررسی پاسخ" }).click();
+    await expect(classify.locator(".activity-item.is-incorrect")).toHaveCount(1);
+    await classify.getByRole("button", { name: /آلودگی آب‌ها/ }).click();
+    await classify.getByRole("button", { name: "بهداشتی", exact: true }).click();
+    await classify.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(classify.locator(".activity-item.is-correct")).toHaveCount(6);
 
     await page.getByRole("button", { name: "شکستگی مواد و امواج لرزه‌ای" }).click();
     const sequence = page.locator('[data-block-id="sci-waves-order-activity"]');
     await sequence.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(sequence.locator(".activity-sequence-row.is-incorrect")).toHaveCount(4);
+    await sequence.locator(".activity-sequence-row").filter({ hasText: "وارد شدن نیرو به بخش شکننده" }).getByRole("button", { name: "انتقال وارد شدن نیرو به بخش شکننده به بالا" }).click();
+    await sequence.locator(".activity-sequence-row").filter({ hasText: "شکستن سنگ‌ها یا بخش‌هایی از سنگ‌کره" }).getByRole("button", { name: "انتقال شکستن سنگ‌ها یا بخش‌هایی از سنگ‌کره به بالا" }).click();
+    await sequence.locator(".activity-sequence-row").filter({ hasText: "شکستن سنگ‌ها یا بخش‌هایی از سنگ‌کره" }).getByRole("button", { name: "انتقال شکستن سنگ‌ها یا بخش‌هایی از سنگ‌کره به بالا" }).click();
+    await sequence.getByRole("button", { name: "بررسی پاسخ" }).click();
+    await expect(sequence.locator(".activity-sequence-row.is-correct")).toHaveCount(4);
     await context.close();
   });
 
