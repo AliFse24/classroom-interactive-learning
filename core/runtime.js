@@ -117,6 +117,8 @@ function grade(a,answers){const rules=a.rules||{},minEvidence=Number(rules.minEv
 const skills=a.skills.map(s=>{const rows=evidence.filter(e=>e.skillId===s.id&&e.answered),correct=rows.filter(e=>e.correct).length,totalWeight=rows.reduce((n,e)=>n+e.evidenceWeight,0),correctWeight=rows.filter(e=>e.correct).reduce((n,e)=>n+e.evidenceWeight,0);let status="شواهد کافی نیست";if(rows.length>=minEvidence&&totalWeight>0){const ratio=correctWeight/totalWeight;status=ratio>=masteryRatio?"مسلط در این آزمون":ratio>=developingRatio?"در حال پیشرفت":"نیازمند تمرین"}return{...s,status,answered:rows.length,correct}});return{evidence,skills,earned:evidence.reduce((n,e)=>n+e.pointsEarned,0),possible:evidence.reduce((n,e)=>n+e.pointsPossible,0)}}
 function renderAssessment(data){
  const a=data.assessment,form=$("#assessment-form"),questions=$("#assessment-questions");
+ $("#assessment-meta").textContent="تعداد پرسش‌ها: "+new Intl.NumberFormat("fa-IR").format(a.questions.length)+" | زمان پیشنهادی: "+new Intl.NumberFormat("fa-IR").format(a.durationMinutes||10)+" دقیقه";
+ $("#assessment-instructions").textContent=a.instructions||"همهٔ پرسش‌ها را با دقت پاسخ بده. پاسخ‌ها فقط روی همین دستگاه بررسی می‌شوند.";
  questions.replaceChildren();
  a.questions.forEach((q,i)=>{
   const field=document.createElement("fieldset");field.className="question";field.dataset.questionId=q.id;
