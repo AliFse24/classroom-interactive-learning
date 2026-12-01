@@ -1,29 +1,23 @@
 # تاریخچهٔ تغییرات کلاس‌یار
 
-تمام تغییرات مستنداتی و فنی مهم پروژه به‌ترتیب زمانی در این فایل ثبت می‌شوند. گزارش تفصیلی هر مرحله در پوشهٔ \`reports/\` قرار می‌گیرد.
+## ۱۴۰۵/۰۹/۱۰ — مرحلهٔ ۱
+- ممیزی ایستای مخزن محراب و نور و ثبت یافته‌ها.
+- ثبت ADR-001: مرجع فقط برای تحلیل است؛ هسته مستقل ساخته می‌شود.
+- گزارش: [PHASE-01-REFERENCE-AUDIT.md](reports/PHASE-01-REFERENCE-AUDIT.md)
 
-## ۱۴۰۵/۰۹/۱۰
+## ۱۴۰۵/۰۹/۱۰ — مرحلهٔ ۲، پیش‌نویس ۰.۱
+- تدوین اصل «هستهٔ ثابت + پوستهٔ موضوعی».
+- ایجاد پنج سند استاندارد طراحی، فنی، آموزشی، ارزشیابی و QA.
+- ثبت ADR-002 برای مرز هسته و پوسته.
+- ایجاد گزارش مرحلهٔ دوم و به‌روزرسانی README، راهنمای مستندات و نقشهٔ راه.
+- اسناد هنوز در انتظار تأیید مالک‌اند.
 
-### مرحلهٔ ۱ — ممیزی پروژهٔ مرجع
-- دسترسی مخزن \`AliFse24/mehrab-noor-public\` تأیید شد.
-- درخت فایل‌های شاخهٔ \`main\` بررسی شد.
-- فایل‌های اصلی HTML، CSS، JavaScript، داده‌ها، فونت و مجوزها بررسی شدند.
-- معماری ماژولار، الگوی طراحی، واکنش‌گرایی، امنیت، دسترس‌پذیری و محدودیت‌های اجرا مستند شدند.
-- تصمیم معماری ADR-001 ثبت شد: محراب و نور مرجع تحلیل است و هستهٔ کلاس‌یار مستقل خواهد بود.
-- ساختار اولیهٔ مستندات پروژه ایجاد شد.
-- گزارش تفصیلی: [PHASE-01-REFERENCE-AUDIT.md](reports/PHASE-01-REFERENCE-AUDIT.md)
-
-### فایل‌های ایجاد/به‌روزرسانی‌شده
-- \`README.md\` — بازنویسی معرفی و وضعیت پروژه
-- \`documentation/README.md\` — راهنمای مستندات
-- \`documentation/PROJECT-ROADMAP.md\` — نقشهٔ راه ۹ مرحله‌ای
-- \`documentation/reports/PHASE-01-REFERENCE-AUDIT.md\` — گزارش ممیزی
-- \`documentation/architecture/REFERENCE-ARCHITECTURE.md\` — نقشهٔ معماری مرجع و پیشنهاد اولیه
-- \`documentation/decisions/ADR-001-REFERENCE-VS-CORE.md\` — تصمیم تفکیک مرجع و هسته
-- \`documentation/CHANGELOG.md\` — ثبت این تغییرات
-
-### محدودیت‌ها
-- آزمون مرورگر و موبایل در این مرحله اجرا نشده است.
-- همهٔ فایل‌های صوتی شنیده و تطبیق داده نشده‌اند.
-- همهٔ تصاویر به‌صورت بصری بازبینی نشده‌اند.
-- مجوز مستقل Amiri Quran و دارایی‌های رسانه‌ای نیازمند بررسی جداگانه است.
+### فایل‌های مرحلهٔ دوم
+- documentation/standards/DESIGN-SYSTEM.md
+- documentation/standards/TECHNICAL-STANDARDS.md
+- documentation/standards/PEDAGOGICAL-STANDARDS.md
+- documentation/standards/ASSESSMENT-AND-REPORT-STANDARDS.md
+- documentation/standards/QUALITY-ACCESSIBILITY-AND-RELEASE.md
+- documentation/reports/PHASE-02-STANDARDS-DRAFT.md
+- documentation/decisions/ADR-002-DESIGN-SYSTEM-BOUNDARIES.md
+- README.md، documentation/README.md، documentation/PROJECT-ROADMAP.md و documentation/CHANGELOG.md
