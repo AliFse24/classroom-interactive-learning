@@ -69,7 +69,10 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست است؛ هر بار ۲ واحد اضافه می‌شود.",
-        "feedbackIncorrect": "اختلاف دو عدد پیاپی را بررسی کن."
+        "feedbackIncorrect": "اختلاف دو عدد پیاپی را بررسی کن.",
+        "difficulty": "easy",
+        "sourceRef": "lessons/demo/assessment.json",
+        "evidenceWeight": 1
       },
       {
         "id": "q2",
@@ -97,7 +100,10 @@
         "points": 1,
         "feedbackCorrect": "درست است؛ اختلاف ثابت ۵ است.",
         "feedbackIncorrect": "فاصلهٔ عددها را مقایسه کن.",
-        "misconception": "ممکن است به‌جای مقایسهٔ فاصلهٔ عددها، فقط به یکی از عددها توجه کرده باشی."
+        "misconception": "ممکن است به‌جای مقایسهٔ فاصلهٔ عددها، فقط به یکی از عددها توجه کرده باشی.",
+        "difficulty": "easy",
+        "sourceRef": "lessons/demo/assessment.json",
+        "evidenceWeight": 1
       },
       {
         "id": "q3",
@@ -112,7 +118,10 @@
         "points": 1,
         "feedbackCorrect": "درست است؛ هر بار ۴ واحد اضافه می‌شود.",
         "feedbackIncorrect": "اختلاف دو جملهٔ پیاپی را دوباره بررسی کن.",
-        "misconception": "ممکن است به‌جای افزودن ۴، عدد قبلی را در ۴ ضرب کرده باشی."
+        "misconception": "ممکن است به‌جای افزودن ۴، عدد قبلی را در ۴ ضرب کرده باشی.",
+        "difficulty": "easy",
+        "sourceRef": "lessons/demo/assessment.json",
+        "evidenceWeight": 1
       },
       {
         "id": "q4",
@@ -127,7 +136,10 @@
         "points": 1,
         "feedbackCorrect": "درست است؛ اختلاف ثابت ۳ است.",
         "feedbackIncorrect": "قاعدهٔ افزایشی دنباله را دوباره بررسی کن.",
-        "misconception": "ممکن است اختلاف ثابت را با خود عدد بعدی اشتباه گرفته باشی."
+        "misconception": "ممکن است اختلاف ثابت را با خود عدد بعدی اشتباه گرفته باشی.",
+        "difficulty": "easy",
+        "sourceRef": "lessons/demo/assessment.json",
+        "evidenceWeight": 1
       }
     ],
     "rules": {
