@@ -83,8 +83,8 @@
           "SCI-OBJ01"
         ],
         "points": 1,
-        "feedbackCorrect": "درست؛ کتاب آن را پدیده‌ای طبیعی معرفی می‌کند.",
-        "feedbackIncorrect": "جملهٔ آغازین متن صفحهٔ ۲۲ را مرور کن.",
+        "feedbackCorrect": "درست؛ زمین‌لرزه پدیده‌ای طبیعی است.",
+        "feedbackIncorrect": "تعریف زمین‌لرزه و نوع این پدیده را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
         "evidenceWeight": 1
