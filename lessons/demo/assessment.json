@@ -1,1 +1,131 @@
-{"schemaVersion":"1.0","id":"demo-assessment-core","title":"الگوهای عددی","subject":"نمونهٔ آموزشی","grade":6,"language":"fa","direction":"rtl","productType":"assessment","description":"آزمون ساختگی برای بررسی تصحیح محلی و تولید کارنامه؛ برای استفادهٔ واقعی آموزشی نیست.","theme":{"appearance":"light","palette":"neutral"},"metadata":{"schoolYear":"1405-1406","source":"نمونهٔ ساختگی","contentVersion":"0.1.0","reviewStatus":"demo"},"objectives":[{"id":"obj-pattern","statement":"قاعدهٔ الگوی افزایشی را تشخیص دهد.","domain":"conceptual","importance":"medium"}],"assessment":{"id":"demo-pattern-check","version":"0.1.0","subject":"نمونهٔ آموزشی","title":"الگوهای عددی","skills":[{"id":"pattern-rule","title":"تشخیص قاعدهٔ الگو"}],"questions":[{"id":"q1","type":"singleChoice","prompt":"در دنبالهٔ ۲، ۴، ۶، ۸ عدد بعدی چیست؟","options":[{"text":"۹","value":"9"},{"text":"۱۰","value":"10"},{"text":"۱۲","value":"12"}],"answer":"10","skillId":"pattern-rule","objectiveIds":["obj-pattern"],"points":1,"feedbackCorrect":"درست است؛ هر بار ۲ واحد اضافه می‌شود.","feedbackIncorrect":"اختلاف دو عدد پیاپی را بررسی کن."},{"id":"q2","type":"singleChoice","prompt":"قاعدهٔ دنبالهٔ ۵، ۱۰، ۱۵، ۲۰ چیست؟","options":[{"text":"افزودن ۲","value":"2"},{"text":"افزودن ۵","value":"5"},{"text":"افزودن ۱۰","value":"10"}],"answer":"5","skillId":"pattern-rule","objectiveIds":["obj-pattern"],"points":1,"feedbackCorrect":"درست است؛ اختلاف ثابت ۵ است.","feedbackIncorrect":"فاصلهٔ عددها را مقایسه کن."}]}}
+{
+  "schemaVersion": "1.0",
+  "id": "demo-assessment-core",
+  "title": "الگوهای عددی",
+  "subject": "نمونهٔ آموزشی",
+  "grade": 6,
+  "language": "fa",
+  "direction": "rtl",
+  "productType": "assessment",
+  "description": "آزمون ساختگی برای بررسی تصحیح محلی و تولید کارنامه؛ برای استفادهٔ واقعی آموزشی نیست.",
+  "theme": {
+    "appearance": "light",
+    "palette": "neutral"
+  },
+  "metadata": {
+    "schoolYear": "1405-1406",
+    "source": "نمونهٔ ساختگی",
+    "contentVersion": "0.1.0",
+    "reviewStatus": "demo"
+  },
+  "objectives": [
+    {
+      "id": "obj-pattern",
+      "statement": "قاعدهٔ الگوی افزایشی را تشخیص دهد.",
+      "domain": "conceptual",
+      "importance": "medium"
+    }
+  ],
+  "assessment": {
+    "id": "demo-pattern-check",
+    "version": "0.1.0",
+    "subject": "نمونهٔ آموزشی",
+    "title": "الگوهای عددی",
+    "skills": [
+      {
+        "id": "pattern-rule",
+        "title": "تشخیص قاعدهٔ الگو"
+      },
+      {
+        "id": "pattern-next-value",
+        "title": "محاسبهٔ جملهٔ بعد"
+      }
+    ],
+    "questions": [
+      {
+        "id": "q1",
+        "type": "singleChoice",
+        "prompt": "در دنبالهٔ ۲، ۴، ۶، ۸ عدد بعدی چیست؟",
+        "options": [
+          {
+            "text": "۹",
+            "value": "9"
+          },
+          {
+            "text": "۱۰",
+            "value": "10"
+          },
+          {
+            "text": "۱۲",
+            "value": "12"
+          }
+        ],
+        "answer": "10",
+        "skillId": "pattern-rule",
+        "objectiveIds": [
+          "obj-pattern"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست است؛ هر بار ۲ واحد اضافه می‌شود.",
+        "feedbackIncorrect": "اختلاف دو عدد پیاپی را بررسی کن."
+      },
+      {
+        "id": "q2",
+        "type": "singleChoice",
+        "prompt": "قاعدهٔ دنبالهٔ ۵، ۱۰، ۱۵، ۲۰ چیست؟",
+        "options": [
+          {
+            "text": "افزودن ۲",
+            "value": "2"
+          },
+          {
+            "text": "افزودن ۵",
+            "value": "5"
+          },
+          {
+            "text": "افزودن ۱۰",
+            "value": "10"
+          }
+        ],
+        "answer": "5",
+        "skillId": "pattern-rule",
+        "objectiveIds": [
+          "obj-pattern"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست است؛ اختلاف ثابت ۵ است.",
+        "feedbackIncorrect": "فاصلهٔ عددها را مقایسه کن."
+      },
+      {
+        "id": "q3",
+        "type": "numeric",
+        "prompt": "در دنبالهٔ ۴، ۸، ۱۲، ۱۶ عدد بعدی چیست؟",
+        "answer": 20,
+        "tolerance": 0,
+        "skillId": "pattern-next-value",
+        "objectiveIds": [
+          "obj-pattern"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست است؛ هر بار ۴ واحد اضافه می‌شود.",
+        "feedbackIncorrect": "اختلاف دو جملهٔ پیاپی را دوباره بررسی کن.",
+        "misconception": "ممکن است به‌جای افزودن ۴، عدد قبلی را در ۴ ضرب کرده باشی."
+      },
+      {
+        "id": "q4",
+        "type": "numeric",
+        "prompt": "در دنبالهٔ ۳، ۶، ۹، ۱۲ عدد بعدی چیست؟",
+        "answer": 15,
+        "tolerance": 0,
+        "skillId": "pattern-next-value",
+        "objectiveIds": [
+          "obj-pattern"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست است؛ اختلاف ثابت ۳ است.",
+        "feedbackIncorrect": "قاعدهٔ افزایشی دنباله را دوباره بررسی کن.",
+        "misconception": "ممکن است اختلاف ثابت را با خود عدد بعدی اشتباه گرفته باشی."
+      }
+    ]
+  }
+}
