@@ -81,12 +81,14 @@ test.describe("Standalone assessment HTML", () => {
     await page.locator('input[name="q2"][value="2"]').check();
     await page.locator('input[name="q3"]').fill("۲۰");
     await page.locator('input[name="q4"]').fill("١٥");
+    await page.locator('input[name="q5"][value="true"]').check();
+    await page.locator('input[name="q6"]').fill("دو");
     await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
 
     await expect(page.locator("#report-panel")).toBeVisible();
     await expect(page.locator("#report-panel")).toBeFocused();
     await expect(page.locator("#report-content")).toContainText("دانش‌آموز نمونه");
-    await expect(page.locator("#report-content")).toContainText("پاسخ درست: 3 از 4");
+    await expect(page.locator("#report-content")).toContainText("پاسخ درست: 5 از 6");
     await expect(page.locator("#report-content")).toContainText("بازخورد پاسخ‌ها");
     await expect(page.locator("#report-content")).toContainText("نقاط قوت مشاهده‌شده");
     await expect(page.locator("#report-content")).toContainText("مهارت‌های نیازمند پیگیری");
@@ -105,8 +107,8 @@ test.describe("Standalone assessment HTML", () => {
     await page.locator("#student-name").fill("آزمون ناقص");
     await page.locator("#assessment-start").click();
     await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
-    await expect(page.locator("#assessment-message")).toContainText("۴ سؤال");
-    await expect(page.locator("#assessment-message")).toContainText("۱، ۲، ۳، ۴");
+    await expect(page.locator("#assessment-message")).toContainText("۶ سؤال");
+    await expect(page.locator("#assessment-message")).toContainText("۱، ۲، ۳، ۴، ۵، ۶");
     await expect(page.locator("#assessment-questions fieldset").first()).toHaveClass(/missing-answer/);
     await expect(page.locator("#report-panel")).toBeHidden();
     await context.close();
