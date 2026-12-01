@@ -8,6 +8,14 @@ on:
 jobs:
   validate:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    env:
+      PW_BROWSER: ${{ matrix.browser }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,9 +40,7 @@ jobs:
         run: |
           node scripts/audit-output.mjs dist/demo-learning.html
           node scripts/audit-output.mjs dist/demo-assessment.html
-      - name: Install browser test dependencies
-        run: |
-          npm install --no-audit --no-fund
-          npx playwright install --with-deps chromium
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
       - name: Run offline browser regression tests
         run: npm run test:e2e
