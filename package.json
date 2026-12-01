@@ -1,0 +1,12 @@
+{
+  "name": "classroom-yar-core",
+  "private": true,
+  "version": "0.1.1",
+  "description": "Browser regression tests for the standalone ClassroomYar core",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
