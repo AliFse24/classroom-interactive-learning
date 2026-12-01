@@ -36,6 +36,28 @@ function renderDiagram(b){
  }else if(b.variant==="safety-stages"){
   const cards=[{x:12,c:"#E3EEF5",s:"#426E8C",title:"پیش از وقوع",a:"مقاوم‌سازی",b:"مانور"},{x:278,c:"#FFF0D7",s:"#B77728",title:"هنگام وقوع",a:"حفظ خونسردی",b:"پناه‌گیری"},{x:544,c:"#E2F0E8",s:"#397653",title:"پس از وقوع",a:"کمک به مصدومان",b:"پیگیری هشدارها"}];
   cards.forEach((c,i)=>{svg.append(svgEl("rect",{x:c.x,y:26,width:244,height:224,rx:22,fill:c.c,stroke:c.s,"stroke-width":3}));svg.append(svgEl("circle",{cx:c.x+122,cy:88,r:34,fill:c.s,opacity:.15,stroke:c.s,"stroke-width":3}));svgLabel(svg,c.x+122,98,i===0?"⌂":i===1?"↓":"＋","diagram-icon");svgLabel(svg,c.x+122,158,c.title);svgLabel(svg,c.x+122,196,c.a,"diagram-note");svgLabel(svg,c.x+122,224,c.b,"diagram-note")});
+ }else if(b.variant==="waterwheel"){
+  svg.append(svgEl("rect",{x:10,y:215,width:780,height:112,rx:14,fill:"#A9D6DF"}));
+  [0,1,2,3,4].forEach(i=>svg.append(svgEl("path",{d:"M"+(20+i*155)+" 252 q35 -16 70 0 t70 0",fill:"none",stroke:"#4A9CB1","stroke-width":4,opacity:.8})));
+  svg.append(svgEl("circle",{cx:365,cy:172,r:94,fill:"#D9B27B",stroke:"#805B35","stroke-width":9}));
+  svg.append(svgEl("circle",{cx:365,cy:172,r:16,fill:"#805B35"}));
+  for(let i=0;i<12;i++){const a=i*Math.PI/6,x1=365+Math.cos(a)*20,y1=172+Math.sin(a)*20,x2=365+Math.cos(a)*88,y2=172+Math.sin(a)*88;svg.append(svgEl("path",{d:"M"+x1+" "+y1+" L"+x2+" "+y2,stroke:"#805B35","stroke-width":9,"stroke-linecap":"round"}))}
+  svg.append(svgEl("path",{d:"M40 118 Q160 72 260 105 L260 215 L40 215 Z",fill:"#E7D6B8",stroke:"#92734E","stroke-width":3}));
+  svg.append(svgEl("path",{d:"M60 116 L150 45 L240 116",fill:"#B97948",stroke:"#815332","stroke-width":5}));
+  svg.append(svgEl("path",{d:"M480 204 L770 204 L770 215 L480 215 Z",fill:"#5B9368"}));
+  svgLabel(svg,365,45,"چرخاب یا چرخ آب‌کشی","diagram-label");svgLabel(svg,365,310,"رودخانه","diagram-note");svgLabel(svg,150,185,"مسیر انتقال آب","diagram-note");
+ }else if(b.variant==="knowledge-fields"){
+  const cards=[{x:10,c:"#E5F0F6",s:"#39718C",t:"پزشکی",a:"رازی و ابن‌سینا",i:"✚"},{x:210,c:"#F7EBDD",s:"#A56B35",t:"شیمی",a:"جابر بن حیان",i:"⚗"},{x:410,c:"#E9F2E8",s:"#527B50",t:"ریاضیات",a:"خوارزمی و خیام",i:"∑"},{x:610,c:"#EEE9F6",s:"#735B94",t:"ستاره‌شناسی",a:"ابوریحان بیرونی",i:"✦"}];
+  cards.forEach(c=>{svg.append(svgEl("rect",{x:c.x,y:35,width:180,height:205,rx:20,fill:c.c,stroke:c.s,"stroke-width":3}));svg.append(svgEl("circle",{cx:c.x+90,cy:92,r:35,fill:c.s}));svgLabel(svg,c.x+90,105,c.i,"diagram-icon");svgLabel(svg,c.x+90,165,c.t);svgLabel(svg,c.x+90,205,c.a,"diagram-note")});
+ }else if(b.variant==="astronomy-observation"){
+  svg.append(svgEl("rect",{x:12,y:18,width:776,height:310,rx:20,fill:"#182D4A"}));
+  [[90,70],[170,110],[270,55],[490,75],[600,45],[710,112],[545,170]].forEach(([x,y])=>svg.append(svgEl("path",{d:"M"+x+" "+(y-9)+" v18 M"+(x-9)+" "+y+" h18",stroke:"#F4D88D","stroke-width":3,"stroke-linecap":"round"})));
+  svg.append(svgEl("circle",{cx:400,cy:142,r:78,fill:"none",stroke:"#D9B36B","stroke-width":8}));
+  svg.append(svgEl("circle",{cx:400,cy:142,r:54,fill:"none",stroke:"#D9B36B","stroke-width":3}));
+  svg.append(svgEl("path",{d:"M400 64 V220 M322 142 H478 M345 87 L455 197 M455 87 L345 197",stroke:"#D9B36B","stroke-width":2,opacity:.8}));
+  svg.append(svgEl("path",{d:"M315 245 L485 245 L520 310 L280 310 Z",fill:"#C28A4D",stroke:"#F0D8A5","stroke-width":3}));
+  svg.append(svgEl("path",{d:"M340 242 L400 200 L460 242",fill:"none",stroke:"#F0D8A5","stroke-width":8,"stroke-linecap":"round"}));
+  svgLabel(svg,400,288,"رصد و بررسی آسمان","diagram-label");
  }else throw Error("گونهٔ نمودار پشتیبانی‌نشده: "+b.variant);
  fig.append(svg);if(b.caption)fig.append(el("figcaption","diagram-caption",b.caption));return fig
 }
