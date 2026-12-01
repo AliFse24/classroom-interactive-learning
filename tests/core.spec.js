@@ -25,8 +25,12 @@ test.describe("Standalone learning HTML", () => {
     await page.getByRole("button", { name: "ادامه" }).click();
     await expect(page.locator("#progress-label")).toHaveText("2 از 2");
     await expect(page.locator(".progress-track")).toHaveAttribute("aria-valuenow", "100");
-    await page.locator('input[name="quick-q1"][value="1"]').check();
+    await page.locator('input[name="quick-q1"][value="0"]').check();
     await page.getByRole("button", { name: "بررسی پاسخ" }).click();
+    await expect(page.locator(".feedback")).toContainText("دوباره بررسی کن");
+    await expect(page.locator('input[name="quick-q1"][value="1"]')).toBeEnabled();
+    await page.locator('input[name="quick-q1"][value="1"]').check();
+    await page.getByRole("button", { name: "دوباره بررسی کن" }).click();
     await expect(page.locator(".feedback")).toContainText("درست است");
     await expect(page.locator(".diagram svg")).toBeVisible();
     await expect(page.locator(".timeline-row")).toHaveCount(2);
@@ -197,6 +201,56 @@ test.describe("Phase 6 standalone products", () => {
       await expect(page.locator("#report-panel")).toBeVisible();
       await expect(page.locator("#report-content")).toContainText("دانش‌آموز آزمون فنی");
     }
+    await context.close();
+  });
+
+
+  test("science learning activities allow prediction retries, classification correction and sequencing", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(phase6ScienceFile);
+
+    await page.getByRole("button", { name: "آزمایش مجازی | از نیرو تا موج" }).click();
+    const prediction = page.locator('[data-block-id="sci-simulation-prediction"]');
+    await prediction.locator('input[value="1"]').check();
+    await prediction.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await expect(prediction.locator(".activity-feedback")).toContainText("دوباره فکر کن");
+    await expect(prediction.locator('input[value="0"]')).toBeEnabled();
+    await prediction.locator('input[value="0"]').check();
+    await prediction.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await expect(prediction.locator(".activity-feedback")).toContainText("پیش‌بینی درست است");
+
+    await page.getByRole("button", { name: "پیامدهای زمین‌لرزه" }).click();
+    const classify = page.locator('[data-block-id="sci-effects-classify-activity"]');
+    const pairs = [
+      ["آلودگی آب‌ها","بهداشتی"],["شیوع بیماری‌های واگیر","بهداشتی"],
+      ["ریزش آوار","ساختمانی"],["شکستن سد","ساختمانی"],
+      ["از دست دادن عزیزان","اجتماعی"],["بیکاری","اجتماعی"]
+    ];
+    for (const [item,category] of pairs) {
+      await classify.getByRole("button", { name: new RegExp(item) }).click();
+      await classify.getByRole("button", { name: category, exact: true }).click();
+    }
+    await classify.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await expect(classify.locator(".activity-item.is-correct")).toHaveCount(6);
+
+    await page.getByRole("button", { name: "شکستگی مواد و امواج لرزه‌ای" }).click();
+    const sequence = page.locator('[data-block-id="sci-waves-order-activity"]');
+    await sequence.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await expect(sequence.locator(".activity-sequence-row.is-incorrect")).toHaveCount(4);
+    await context.close();
+  });
+
+  test("social studies century activity contains seven source-grounded dates", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(phase6SocialFile);
+    await page.getByRole("button", { name: "خط زمان | رویدادها و زندگی دانشمندان" }).click();
+    const activity = page.locator('[data-block-id="soc-century-classify-activity"]');
+    await expect(activity.locator(".activity-item")).toHaveCount(7);
+    await expect(activity.locator(".activity-category")).toHaveCount(7);
+    await expect(activity).toContainText("سال ۱۳۲ هجری");
+    await expect(activity).toContainText("سال ۶۱۶ هجری");
     await context.close();
   });
 
