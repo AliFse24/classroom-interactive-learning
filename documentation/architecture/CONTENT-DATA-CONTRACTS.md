@@ -33,10 +33,12 @@
 - `steps`: فهرست مرحله‌ای
 - `reveal`: محتوای پنهان‌شونده با کنترل دسترس‌پذیر
 - `quickCheck`: پرسش چندگزینه‌ای کوتاه با بازخورد فوری
+- `diagram`: نمودار برداری امن با گونه‌های ازپیش‌تعریف‌شدهٔ `earthquake-sequence` و `egg-model`؛ داده اجازهٔ تزریق SVG یا HTML دلخواه ندارد.
+- `timeline`: خط زمان تعاملی با بازه‌های عددی، انتخاب رویداد، توضیح و ارجاع منبع.
 
 شناسهٔ صفحه و بلوک باید یکتا باشد. بلوک ناشناخته در مرحلهٔ build خطا می‌دهد؛ renderer آن را بی‌صدا حذف نمی‌کند. متن ورودی خام HTML محسوب نمی‌شود و با DOM API و `textContent` درج می‌شود.
 
-بلوک‌های `image`، `diagram`، `equation`، `example`، `vocabulary`، `activity`، `simulation` و `sourceNote` در معماری توسعهٔ آتی تعریف شده‌اند، اما هنوز در renderer نسخهٔ ۰.۱.۱ پیاده‌سازی نشده‌اند. تا زمان افزودن renderer و آزمون اختصاصی، استفاده از آن‌ها مجاز نیست.
+بلوک‌های `image`، `equation`، `example`، `vocabulary`، `activity`، `simulation` و `sourceNote` همچنان در معماری توسعهٔ آتی‌اند و در این مرحله پیاده‌سازی نشده‌اند. تا زمان افزودن renderer و آزمون اختصاصی، استفاده از آن‌ها مجاز نیست.
 
 ## ۵. فعالیت‌ها
 هر فعالیت دارای id، type، objectiveIds، instruction، placement و completionRule است. placement یکی از in-class، independent-practice یا homework است. برای فعالیت‌های تعاملی، interactionKey باید به یکی از کنترل‌کننده‌های ثبت‌شده در هسته اشاره کند. مقدار ناشناخته خطای build است. کد سفارشی در JSON یا دادهٔ درس ممنوع است.
