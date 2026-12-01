@@ -217,7 +217,7 @@ test.describe("Phase 6 standalone products", () => {
     await expect(prediction.locator(".activity-feedback")).toContainText("دوباره فکر کن");
     await expect(prediction.locator('input[value="0"]')).toBeEnabled();
     await prediction.locator('input[value="0"]').check();
-    await prediction.getByRole("button", { name: "دوباره بررسی کن" }).click();
+    await prediction.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(prediction.locator(".activity-feedback")).toContainText("پیش‌بینی درست است");
 
     await page.getByRole("button", { name: "پیامدهای زمین‌لرزه" }).click();
