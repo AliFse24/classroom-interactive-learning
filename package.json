@@ -1,8 +1,8 @@
 {
   "name": "classroom-yar-core",
   "private": true,
-  "version": "0.1.1",
-  "description": "Browser regression tests for the standalone ClassroomYar core",
+  "version": "0.2.0",
+  "description": "ClassroomYar interactive learning core and phase 6 products",
   "scripts": {
     "validate:demo": "node scripts/validate-content.mjs lessons/demo/learning.json && node scripts/validate-content.mjs lessons/demo/assessment.json",
     "build:demo": "node scripts/build-html.mjs lessons/demo/learning.json dist/demo-learning.html && node scripts/build-html.mjs lessons/demo/assessment.json dist/demo-assessment.html",
