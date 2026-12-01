@@ -295,7 +295,7 @@ function renderActivity(b){
  if(b.intro)box.append(el("p","activity-intro muted",b.intro));
  const feedback=el("p","activity-feedback","");feedback.setAttribute("aria-live","polite");feedback.hidden=true;
  const actions=el("div","activity-actions");
- const check=el("button","button primary","تحقق من پاسخ");check.type="button";
+ const check=el("button","button primary","بررسی پاسخ");check.type="button";
  const reset=el("button","button","شروع دوباره");reset.type="button";
  actions.append(check,reset);
  if(b.mode==="predict"){
