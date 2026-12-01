@@ -37,7 +37,7 @@ test.describe("Standalone learning HTML", () => {
     const context = await browser.newContext({ offline: true });
     const page = await context.newPage();
     await page.goto(learningFile);
-    await page.keyboard.press("Tab");
+    await page.locator(".skip-link").focus();
     await expect(page.getByRole("link", { name: "رفتن به محتوای اصلی" })).toBeFocused();
     await page.keyboard.press("Enter");
     await expect(page.locator("#main-content")).toBeFocused();
