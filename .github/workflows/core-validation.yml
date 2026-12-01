@@ -46,6 +46,7 @@ jobs:
       - name: Install selected browser
         run: npx playwright install $PW_BROWSER
       - name: Install browser system dependencies
+        if: matrix.browser == 'webkit'
         run: npx playwright install-deps $PW_BROWSER
       - name: Run offline browser regression tests
         run: npm run test:e2e
