@@ -88,6 +88,8 @@ test.describe("Standalone assessment HTML", () => {
     await expect(page.locator("#report-content")).toContainText("دانش‌آموز نمونه");
     await expect(page.locator("#report-content")).toContainText("پاسخ درست: 3 از 4");
     await expect(page.locator("#report-content")).toContainText("بازخورد پاسخ‌ها");
+    await expect(page.locator("#report-content")).toContainText("نقاط قوت مشاهده‌شده");
+    await expect(page.locator("#report-content")).toContainText("مهارت‌های نیازمند پیگیری");
     await expect(page.locator("#report-content")).toContainText("ممکن است");
     await expect(page.locator("#report-content")).toContainText("پاسخ ثبت‌شده:");
     await page.emulateMedia({ media: "print" });
