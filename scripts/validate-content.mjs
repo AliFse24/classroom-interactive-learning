@@ -58,7 +58,7 @@ if (data.productType === "learning") {
       if (["list", "steps"].includes(block.type)) requireValue(Array.isArray(block.items) && block.items.length > 0, "فهرست آیتم‌ها خالی/نامعتبر است: " + block.id);
       if (block.type === "reveal") requireValue(typeof block.content === "string" && block.content.length > 0, "محتوای بخش نمایان‌شونده خالی است: " + block.id);
       if (block.type === "diagram") {
-        requireValue(["earthquake-sequence", "egg-model", "earth-layers", "fault-cross-section", "impact-categories", "safety-stages"].includes(block.variant), "گونهٔ نمودار پشتیبانی نمی‌شود: " + block.id);
+        requireValue(["earthquake-sequence", "egg-model", "earth-layers", "fault-cross-section", "impact-categories", "safety-stages", "waterwheel", "knowledge-fields", "astronomy-observation"].includes(block.variant), "گونهٔ نمودار پشتیبانی نمی‌شود: " + block.id);
         requireValue(typeof block.alt === "string" && block.alt.trim().length > 0, "متن جایگزین نمودار الزامی است: " + block.id);
         if (block.caption !== undefined) requireValue(typeof block.caption === "string", "زیرنویس نمودار نامعتبر است: " + block.id);
       }
