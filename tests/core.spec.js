@@ -74,7 +74,7 @@ test.describe("Standalone assessment HTML", () => {
     await openHtml(page, assessmentFile);
 
     await page.locator("#assessment-start").click();
-    await expect(page.locator("#student-error")).toContainText("نام دانش‌آموز");
+    await expect(page.locator("#student-error")).toContainText("نام و نام خانوادگی");
     await page.locator("#student-name").fill("دانش‌آموز نمونه");
     await page.locator("#assessment-start").click();
 
