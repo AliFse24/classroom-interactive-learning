@@ -1,1 +1,100 @@
-import fs from "node:fs";const file=process.argv[2];if(!file){console.error("Usage: node scripts/validate-content.mjs <content.json>");process.exit(2)}const d=JSON.parse(fs.readFileSync(file,"utf8")),e=[];const need=(v,m)=>{if(!v)e.push(m)};need(d.schemaVersion==="1.0","schemaVersion باید 1.0 باشد.");need(Boolean(d.id&&d.title&&d.subject),"شناسه، عنوان و درس الزامی است.");need(["learning","assessment"].includes(d.productType),"productType نامعتبر است.");need(d.language==="fa"&&d.direction==="rtl","زبان/جهت باید fa/rtl باشد.");const ids=new Set();const unique=(id)=>{need(Boolean(id),"شناسه خالی است.");if(id){need(!ids.has(id),"شناسه تکراری: "+id);ids.add(id)}};(d.objectives||[]).forEach(x=>unique(x.id));if(d.productType==="learning"){need(Array.isArray(d.pages)&&d.pages.length>0,"صفحه‌ای تعریف نشده.");(d.pages||[]).forEach(p=>{unique(p.id);need(Boolean(p.title),"عنوان صفحه خالی است.");(p.blocks||[]).forEach(b=>{unique(b.id);need(["paragraph","heading","callout","list","steps","reveal","quickCheck"].includes(b.type),"نوع بلوک نامعتبر: "+b.type);if(b.type==="quickCheck")need(Array.isArray(b.options)&&b.options.length>=2&&Number.isInteger(b.answerIndex),"ساختار quickCheck ناقص است.")})})}if(d.productType==="assessment"){const a=d.assessment;need(Boolean(a&&a.questions?.length),"سؤال تعریف نشده.");need(Boolean(a?.skills?.length),"مهارت تعریف نشده.");(a?.questions||[]).forEach(q=>{unique(q.id);need(Boolean(q.prompt&&q.skillId),"متن یا مهارت سؤال خالی است.");need(["singleChoice","trueFalse","numeric","shortText"].includes(q.type),"نوع سؤال پشتیبانی نمی‌شود.");need(q.answer!==undefined||q.type==="shortText","کلید سؤال وجود ندارد.");need(Boolean(q.feedbackCorrect&&q.feedbackIncorrect),"بازخورد سؤال ناقص است.")})}if(e.length){console.error("اعتبارسنجی ناموفق:",e.join("\n"));process.exit(1)}console.log("محتوا معتبر است:",d.id);
+import fs from "node:fs";
+
+const file = process.argv[2];
+if (!file) {
+  console.error("Usage: node scripts/validate-content.mjs <content.json>");
+  process.exit(2);
+}
+
+let data;
+try {
+  data = JSON.parse(fs.readFileSync(file, "utf8"));
+} catch (error) {
+  console.error("JSON نامعتبر است:", error.message);
+  process.exit(1);
+}
+
+const errors = [];
+const requireValue = (condition, message) => { if (!condition) errors.push(message); };
+const ids = new Set();
+const unique = (id, label = "شناسه") => {
+  requireValue(typeof id === "string" && id.trim().length > 0, label + " خالی یا نامعتبر است.");
+  if (typeof id === "string" && id.trim()) {
+    requireValue(!ids.has(id), "شناسهٔ تکراری: " + id);
+    ids.add(id);
+  }
+};
+
+requireValue(data && typeof data === "object" && !Array.isArray(data), "ریشهٔ داده باید یک شیء باشد.");
+requireValue(data.schemaVersion === "1.0", "schemaVersion باید 1.0 باشد.");
+requireValue(Boolean(data.id && data.title && data.subject), "شناسه، عنوان و درس الزامی است.");
+requireValue(["learning", "assessment"].includes(data.productType), "productType نامعتبر است.");
+requireValue(data.language === "fa" && data.direction === "rtl", "زبان/جهت باید fa/rtl باشد.");
+requireValue(["light", "dark"].includes(data.theme?.appearance || "light"), "حالت ظاهری باید light یا dark باشد.");
+
+const objectiveIds = new Set();
+(data.objectives || []).forEach((objective) => {
+  unique(objective.id, "شناسهٔ هدف");
+  objectiveIds.add(objective.id);
+  requireValue(Boolean(objective.statement), "شرح هدف یادگیری خالی است: " + objective.id);
+});
+
+if (data.productType === "learning") {
+  requireValue(Array.isArray(data.pages) && data.pages.length > 0, "صفحه‌ای تعریف نشده است.");
+  (data.pages || []).forEach((page) => {
+    unique(page.id, "شناسهٔ صفحه");
+    requireValue(Boolean(page.title), "عنوان صفحه خالی است: " + page.id);
+    requireValue(Array.isArray(page.blocks), "فهرست بلوک‌های صفحه معتبر نیست: " + page.id);
+    (page.blocks || []).forEach((block) => {
+      unique(block.id, "شناسهٔ بلوک");
+      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
+      if (["paragraph", "heading", "callout"].includes(block.type)) requireValue(typeof block.text === "string", "متن بلوک خالی/نامعتبر است: " + block.id);
+      if (["list", "steps"].includes(block.type)) requireValue(Array.isArray(block.items) && block.items.length > 0, "فهرست آیتم‌ها خالی/نامعتبر است: " + block.id);
+      if (block.type === "reveal") requireValue(typeof block.content === "string" && block.content.length > 0, "محتوای بخش نمایان‌شونده خالی است: " + block.id);
+      if (block.type === "quickCheck") {
+        requireValue(Array.isArray(block.options) && block.options.length >= 2, "گزینه‌های پرسش کوتاه ناقص است: " + block.id);
+        requireValue(Number.isInteger(block.answerIndex) && block.answerIndex >= 0 && block.answerIndex < (block.options || []).length, "پاسخ درست پرسش کوتاه خارج از محدوده است: " + block.id);
+        (block.options || []).forEach((option) => requireValue(typeof option.text === "string" && option.text.length > 0, "متن گزینه خالی است: " + block.id));
+      }
+    });
+  });
+}
+
+if (data.productType === "assessment") {
+  const assessment = data.assessment;
+  requireValue(Boolean(assessment && Array.isArray(assessment.questions) && assessment.questions.length > 0), "سؤال ارزشیابی تعریف نشده است.");
+  requireValue(Boolean(assessment && Array.isArray(assessment.skills) && assessment.skills.length > 0), "مهارت ارزشیابی تعریف نشده است.");
+  const skillIds = new Set();
+  (assessment?.skills || []).forEach((skill) => {
+    unique(skill.id, "شناسهٔ مهارت");
+    skillIds.add(skill.id);
+    requireValue(Boolean(skill.title), "عنوان مهارت خالی است: " + skill.id);
+  });
+  (assessment?.questions || []).forEach((question) => {
+    unique(question.id, "شناسهٔ سؤال");
+    requireValue(Boolean(question.prompt && question.skillId), "متن یا مهارت سؤال خالی است: " + question.id);
+    requireValue(skillIds.has(question.skillId), "سؤال به مهارت تعریف‌نشده ارجاع می‌دهد: " + question.id);
+    requireValue(["singleChoice", "trueFalse", "numeric", "shortText"].includes(question.type), "نوع سؤال پشتیبانی نمی‌شود: " + question.id);
+    requireValue(question.answer !== undefined || question.type === "shortText", "کلید سؤال وجود ندارد: " + question.id);
+    requireValue(typeof question.feedbackCorrect === "string" && question.feedbackCorrect.length > 0, "بازخورد پاسخ درست ناقص است: " + question.id);
+    requireValue(typeof question.feedbackIncorrect === "string" && question.feedbackIncorrect.length > 0, "بازخورد پاسخ نادرست ناقص است: " + question.id);
+    if (question.type === "singleChoice" || question.type === "trueFalse") {
+      requireValue(Array.isArray(question.options) && question.options.length >= 2, "گزینه‌های سؤال ناقص است: " + question.id);
+      const values = (question.options || []).map((option) => String(option.value));
+      requireValue(values.includes(String(question.answer)), "پاسخ صحیح در گزینه‌ها وجود ندارد: " + question.id);
+    }
+    if (question.type === "numeric") {
+      requireValue(Number.isFinite(Number(question.answer)), "پاسخ عددی نامعتبر است: " + question.id);
+      requireValue(question.tolerance === undefined || (Number.isFinite(Number(question.tolerance)) && Number(question.tolerance) >= 0), "دامنهٔ پذیرش عددی نامعتبر است: " + question.id);
+    }
+    if (question.type === "shortText") requireValue(Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.length > 0, "پاسخ‌های پذیرفته‌شدهٔ سؤال تشریحی کوتاه تعریف نشده‌اند: " + question.id);
+    (question.objectiveIds || []).forEach((id) => requireValue(objectiveIds.has(id), "سؤال به هدف تعریف‌نشده ارجاع می‌دهد: " + question.id + " → " + id));
+  });
+}
+
+if (errors.length) {
+  console.error("اعتبارسنجی ناموفق:");
+  errors.forEach((error) => console.error(" - " + error));
+  process.exit(1);
+}
+console.log("محتوا معتبر است:", data.id);
