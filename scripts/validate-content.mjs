@@ -70,6 +70,11 @@ if (data.productType === "assessment") {
   const assessment = data.assessment;
   requireValue(Boolean(assessment && Array.isArray(assessment.questions) && assessment.questions.length > 0), "سؤال ارزشیابی تعریف نشده است.");
   requireValue(Boolean(assessment && Array.isArray(assessment.skills) && assessment.skills.length > 0), "مهارت ارزشیابی تعریف نشده است.");
+  const rules = assessment?.rules || {};
+  if (rules.minEvidence !== undefined) requireValue(Number.isInteger(rules.minEvidence) && rules.minEvidence >= 1, "حداقل شواهد مهارت نامعتبر است.");
+  if (rules.masteryRatio !== undefined) requireValue(Number.isFinite(rules.masteryRatio) && rules.masteryRatio >= 0 && rules.masteryRatio <= 1, "آستانهٔ تسلط نامعتبر است.");
+  if (rules.developingRatio !== undefined) requireValue(Number.isFinite(rules.developingRatio) && rules.developingRatio >= 0 && rules.developingRatio <= 1, "آستانهٔ در حال پیشرفت نامعتبر است.");
+  if (rules.masteryRatio !== undefined && rules.developingRatio !== undefined) requireValue(rules.developingRatio <= rules.masteryRatio, "آستانهٔ پیشرفت نباید از آستانهٔ تسلط بیشتر باشد.");
   const skillIds = new Set();
   (Array.isArray(assessment?.skills) ? assessment.skills : []).forEach((skill) => {
     unique(skill.id, "شناسهٔ مهارت");
