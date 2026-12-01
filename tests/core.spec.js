@@ -84,7 +84,7 @@ test.describe("Standalone assessment HTML", () => {
     await page.locator('input[name="q4"]').fill("١٥");
     await page.locator('input[name="q5"][value="true"]').check();
     await page.locator('input[name="q6"]').fill("دو");
-    await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
+    await page.getByRole("button", { name: "ثبت پاسخ‌ها و صدور کارنامه" }).click();
 
     await expect(page.locator("#report-panel")).toBeVisible();
     await expect(page.locator("#report-panel")).toBeFocused();
@@ -107,7 +107,7 @@ test.describe("Standalone assessment HTML", () => {
     await page.goto(assessmentFile);
     await page.locator("#student-name").fill("آزمون ناقص");
     await page.locator("#assessment-start").click();
-    await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
+    await page.getByRole("button", { name: "ثبت پاسخ‌ها و صدور کارنامه" }).click();
     await expect(page.locator("#assessment-message")).toContainText("۶ سؤال");
     await expect(page.locator("#assessment-message")).toContainText("۱، ۲، ۳، ۴، ۵، ۶");
     await expect(page.locator("#assessment-questions fieldset").first()).toHaveClass(/missing-answer/);
@@ -176,7 +176,7 @@ test.describe("Phase 6 standalone products", () => {
       const value = q.id === "S1-Q04" ? "1" : String(q.answer);
       await page.locator('input[type="radio"][name="' + q.id + '"][value="' + value + '"]').check();
     }
-    await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
+    await page.getByRole("button", { name: "ثبت پاسخ‌ها و صدور کارنامه" }).click();
     await expect(page.locator(".question-feedback.is-incorrect")).toHaveCount(1);
     await expect(page.locator(".answer-wrong")).toContainText("پیش‌بینی آب‌وهوای روزانه");
     await expect(page.locator(".answer-key")).toContainText("شناخت ویژگی لایه‌های درونی زمین");
@@ -194,7 +194,7 @@ test.describe("Phase 6 standalone products", () => {
       for (const question of file.data.assessment.questions) {
         await page.locator('input[type="radio"][name="' + question.id + '"][value="' + question.answer + '"]').check();
       }
-      await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
+      await page.getByRole("button", { name: "ثبت پاسخ‌ها و صدور کارنامه" }).click();
       await expect(page.locator("#report-panel")).toBeVisible();
       await expect(page.locator("#report-content")).toContainText("دانش‌آموز آزمون فنی");
     }
