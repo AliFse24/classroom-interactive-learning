@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "1.0",
+  "id": "science-session-1-check",
+  "title": "ارزشیابی جلسهٔ اول | زمین‌لرزه و امواج",
+  "subject": "علوم تجربی",
+  "grade": 6,
+  "language": "fa",
+  "direction": "rtl",
+  "productType": "assessment",
+  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "theme": {
+    "appearance": "light",
+    "palette": "science-earth"
+  },
+  "metadata": {
+    "schoolYear": "1405-1406",
+    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
+    "contentVersion": "0.1.0",
+    "reviewStatus": "teacher-review"
+  },
+  "objectives": [
+    {
+      "id": "SCI-OBJ01",
+      "statement": "زمین‌لرزه را پدیده‌ای طبیعی معرفی کند و رابطهٔ آن با آزاد شدن انرژی درونی زمین را مطابق متن بازگو کند.",
+      "domain": "conceptual",
+      "importance": "high"
+    },
+    {
+      "id": "SCI-OBJ03",
+      "statement": "رابطهٔ شکست مواد شکننده، امواج لرزه‌ای و تغییرات سطح زمین را با ترتیب علت و معلولی بیان کند.",
+      "domain": "conceptual",
+      "importance": "high"
+    },
+    {
+      "id": "SCI-OBJ04",
+      "statement": "پیامدهای زمین‌لرزه را در دسته‌های بهداشتی، ساختمانی و اجتماعی طبقه‌بندی کند.",
+      "domain": "classification",
+      "importance": "medium"
+    }
+  ],
+  "assessment": {
+    "id": "science-session-1-check-check",
+    "version": "0.1.0",
+    "subject": "علوم تجربی",
+    "title": "ارزشیابی جلسهٔ اول | زمین‌لرزه و امواج",
+    "skills": [
+      {
+        "id": "sci-basics",
+        "title": "شناخت زمین‌لرزه و انرژی",
+        "nextStep": "تعریف زمین‌لرزه و ارتباط آن با انرژی درونی زمین را مرور کن."
+      },
+      {
+        "id": "sci-model",
+        "title": "درک مدل لایه‌ای",
+        "nextStep": "تفاوت مدل ساده و ساختار واقعی را با یک مثال توضیح بده."
+      },
+      {
+        "id": "sci-cause",
+        "title": "رابطهٔ علت و معلولی",
+        "nextStep": "زنجیرهٔ نیرو، شکستگی و امواج لرزه‌ای را با ترتیب بازگو کن."
+      }
+    ],
+    "questions": [
+      {
+        "id": "S1-Q01",
+        "type": "singleChoice",
+        "prompt": "زمین‌لرزه طبق متن درس چه نوع پدیده‌ای است؟",
+        "options": [
+          {
+            "text": "پدیده‌ای طبیعی",
+            "value": "0"
+          },
+          {
+            "text": "پدیده‌ای ساختهٔ انسان",
+            "value": "1"
+          },
+          {
+            "text": "پدیده‌ای مخصوص زیر دریا",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "sci-basics",
+        "objectiveIds": [
+          "SCI-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ کتاب آن را پدیده‌ای طبیعی معرفی می‌کند.",
+        "feedbackIncorrect": "جملهٔ آغازین متن صفحهٔ ۲۲ را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، متن اصلی",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S1-Q02",
+        "type": "singleChoice",
+        "prompt": "وقوع زمین‌لرزه با آزاد شدن چه چیزی مرتبط دانسته شده است؟",
+        "options": [
+          {
+            "text": "انرژی خورشید",
+            "value": "0"
+          },
+          {
+            "text": "انرژی درونی زمین",
+            "value": "1"
+          },
+          {
+            "text": "انرژی باد",
+            "value": "2"
+          }
+        ],
+        "answer": "1",
+        "skillId": "sci-basics",
+        "objectiveIds": [
+          "SCI-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ عبارت کتاب «انرژی درونی زمین» است.",
+        "feedbackIncorrect": "پاراگراف نخست صفحهٔ ۲۲ را بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، متن اصلی",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S1-Q03",
+        "type": "trueFalse",
+        "prompt": "مدل تخم‌مرغ، ساختار زمین را به‌طور کامل و دقیق و جزءبه‌جزء نشان می‌دهد.",
+        "options": [
+          {
+            "text": "درست",
+            "value": "true"
+          },
+          {
+            "text": "نادرست",
+            "value": "false"
+          }
+        ],
+        "answer": "false",
+        "skillId": "sci-model",
+        "objectiveIds": [
+          "SCI-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ این فقط یک مدل ساده برای توجه به لایه‌هاست.",
+        "feedbackIncorrect": "مدل را با خود زمین یکسان ندان.",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، بخش آزمایش کنید",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S1-Q04",
+        "type": "singleChoice",
+        "prompt": "در فعالیت تخم‌مرغ، مقطع تخم‌مرغ برای توجه به کدام ویژگی زمین به کار می‌رود؟",
+        "options": [
+          {
+            "text": "لایه‌لایه بودن",
+            "value": "0"
+          },
+          {
+            "text": "اندازهٔ دقیق هسته",
+            "value": "1"
+          },
+          {
+            "text": "سرعت حرکت قاره‌ها",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "sci-model",
+        "objectiveIds": [
+          "SCI-OBJ01"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ مقایسه دربارهٔ لایه‌لایه بودن است.",
+        "feedbackIncorrect": "هدف فعالیت را دوباره بخوان.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، بخش آزمایش کنید",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S1-Q05",
+        "type": "singleChoice",
+        "prompt": "اگر به بخش شکننده‌ای از مواد سازندهٔ زمین نیرو وارد شود، طبق متن چه رخ می‌دهد؟",
+        "options": [
+          {
+            "text": "می‌شکند",
+            "value": "0"
+          },
+          {
+            "text": "به آب تبدیل می‌شود",
+            "value": "1"
+          },
+          {
+            "text": "هیچ تغییری نمی‌کند",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "sci-cause",
+        "objectiveIds": [
+          "SCI-OBJ03"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ متن از شکستن بخش‌های شکننده سخن می‌گوید.",
+        "feedbackIncorrect": "به جملهٔ مربوط به وارد شدن نیرو توجه کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، متن اصلی",
+        "evidenceWeight": 1
+      },
+      {
+        "id": "S1-Q06",
+        "type": "singleChoice",
+        "prompt": "انرژی حاصل از شکستن سنگ‌کره به چه صورتی به سطح زمین می‌رسد؟",
+        "options": [
+          {
+            "text": "امواج لرزه‌ای",
+            "value": "0"
+          },
+          {
+            "text": "نور مرئی",
+            "value": "1"
+          },
+          {
+            "text": "جریان آب",
+            "value": "2"
+          }
+        ],
+        "answer": "0",
+        "skillId": "sci-cause",
+        "objectiveIds": [
+          "SCI-OBJ03"
+        ],
+        "points": 1,
+        "feedbackCorrect": "درست؛ انرژی به صورت امواج لرزه‌ای منتقل می‌شود.",
+        "feedbackIncorrect": "زنجیرهٔ علت و معلولی صفحهٔ ۲۴ را مرور کن.",
+        "misconception": "",
+        "difficulty": "easy",
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، متن اصلی",
+        "evidenceWeight": 1
+      }
+    ],
+    "rules": {
+      "minEvidence": 2,
+      "masteryRatio": 0.8,
+      "developingRatio": 0.4
+    }
+  }
+}
