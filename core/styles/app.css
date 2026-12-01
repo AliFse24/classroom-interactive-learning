@@ -2,3 +2,5 @@
 [data-palette=history]{--primary:#76502F;--primary-strong:#56381F;--accent:#A56A36}
 
 .question-feedback{border-top:1px solid var(--border);padding:12px 0}.question-feedback .feedback{margin-top:8px}.question-feedback .muted{margin-top:8px}
+
+.question.missing-answer{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
