@@ -9,7 +9,7 @@ module.exports = defineConfig({
   reporter: "list",
   timeout: 30000,
   use: {
-    browserName: "chromium",
+    browserName: process.env.PW_BROWSER || "chromium",
     headless: true,
     viewport: { width: 1280, height: 800 }
   }
