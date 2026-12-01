@@ -94,7 +94,8 @@
         "feedbackIncorrect": "حوزه‌های علمی و مهارت‌های بیرونی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴"
       },
       {
         "id": "H2-Q02",
@@ -124,7 +125,8 @@
         "feedbackIncorrect": "جمله‌های پایانی بخش ستاره‌شناسی را بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴"
       },
       {
         "id": "H2-Q03",
@@ -154,7 +156,8 @@
         "feedbackIncorrect": "به چند حوزهٔ نام‌برده‌شده در متن توجه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲"
       },
       {
         "id": "H2-Q04",
@@ -184,7 +187,8 @@
         "feedbackIncorrect": "سال ۳۰۰ پایان قرن سوم و ۳۰۱ آغاز قرن چهارم است.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴"
       },
       {
         "id": "H2-Q05",
@@ -214,7 +218,8 @@
         "feedbackIncorrect": "بازه را به سه بخش ۴۲۹–۴۵۰، ۴۵۱–۵۰۰ و ۵۰۱–۵۱۷ تقسیم کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۷، چاپی ۶۵، فعالیت ۴"
       },
       {
         "id": "H2-Q06",
@@ -239,7 +244,8 @@
         "feedbackCorrect": "درست؛ صفحات فقط پرسش را مطرح می‌کنند و علت را توضیح نمی‌دهند.",
         "feedbackIncorrect": "میان پرسش فعالیت و پاسخ صریح متن تفاوت بگذار.",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۲"
       },
       {
         "id": "H2-Q07",
@@ -264,7 +270,8 @@
         "feedbackCorrect": "درست؛ این فعالیت پژوهشی است و پاسخ آماده در صفحات ندارد.",
         "feedbackIncorrect": "به دستور فعالیت ۳ و فیلدهای فرم توجه کن.",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۶، چاپی ۶۴، فعالیت ۳"
       }
     ],
     "rules": {
