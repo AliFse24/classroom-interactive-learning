@@ -54,6 +54,12 @@
       "statement": "دستور پرسش‌های جمع‌آوری اطلاعات را تشخیص دهد و دادهٔ پژوهشی را همراه منبع ثبت کند.",
       "domain": "research",
       "importance": "medium"
+    },
+    {
+      "id": "SCI-OBJ08",
+      "statement": "در حد گزارش متن کتاب، تفاوت زمین‌لرزه‌های خفیف ثبت‌شده و زمین‌لرزه‌های محسوس را بیان کند.",
+      "domain": "source-literacy",
+      "importance": "medium"
     }
   ],
   "pages": [
