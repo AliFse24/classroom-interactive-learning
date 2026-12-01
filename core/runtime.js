@@ -126,11 +126,12 @@ function renderAssessment(data){
   if(q.type==="singleChoice"||q.type==="trueFalse"){
    (q.options||[]).forEach(o=>{const lab=el("label","option"),input=document.createElement("input");input.type="radio";input.name=q.id;input.value=String(o.value);lab.append(input,document.createTextNode(o.text));field.append(lab)});
   }else{const input=el("input","answer-input");input.name=q.id;input.type="text";if(q.type==="numeric")input.inputMode="decimal";input.setAttribute("aria-label",q.prompt);field.append(input)}
-  const source=el("p","question-source",q.sourceRef||"");field.append(source);questions.append(field)
+  questions.append(field)
  });
  $("#assessment-start").addEventListener("click",()=>{if(!$("#student-name").value.trim()){$("#student-error").textContent="نام و نام خانوادگی را وارد کن.";$("#student-name").focus();return}$("#student-step").hidden=true;form.hidden=false;form.querySelector("input")?.focus()});
  form.addEventListener("submit",e=>{
   e.preventDefault();
+  $("#assessment-message").textContent="";
   const answers={};
   a.questions.forEach(q=>{const selected=form.querySelector('input[type="radio"][name="'+CSS.escape(q.id)+'"]:checked'),input=form.querySelector('input:not([type="radio"])[name="'+CSS.escape(q.id)+'"]');answers[q.id]=selected?selected.value:input?.value??""});
   const missing=a.questions.filter(q=>answers[q.id]==="");
