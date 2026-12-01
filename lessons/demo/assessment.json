@@ -140,6 +140,53 @@
         "difficulty": "easy",
         "sourceRef": "lessons/demo/assessment.json",
         "evidenceWeight": 1
+      },
+      {
+        "id": "q5",
+        "type": "trueFalse",
+        "prompt": "در دنبالهٔ ۵، ۱۰، ۱۵، ۲۰ اختلاف ثابت ۵ است.",
+        "options": [
+          {
+            "text": "درست",
+            "value": "true"
+          },
+          {
+            "text": "نادرست",
+            "value": "false"
+          }
+        ],
+        "answer": "true",
+        "skillId": "pattern-rule",
+        "objectiveIds": [
+          "obj-pattern"
+        ],
+        "difficulty": "easy",
+        "sourceRef": "lessons/demo/assessment.json",
+        "evidenceWeight": 1,
+        "points": 1,
+        "feedbackCorrect": "درست است؛ فاصلهٔ همهٔ جمله‌های پیاپی ۵ است.",
+        "feedbackIncorrect": "اختلاف دو جملهٔ پیاپی را بررسی کن."
+      },
+      {
+        "id": "q6",
+        "type": "shortText",
+        "prompt": "اختلاف ثابت دنبالهٔ ۲، ۴، ۶، ۸ را با واژه بنویس.",
+        "acceptedAnswers": [
+          "دو",
+          "۲",
+          "2"
+        ],
+        "skillId": "pattern-rule",
+        "objectiveIds": [
+          "obj-pattern"
+        ],
+        "difficulty": "easy",
+        "sourceRef": "lessons/demo/assessment.json",
+        "evidenceWeight": 1,
+        "points": 1,
+        "feedbackCorrect": "درست است؛ هر بار دو واحد اضافه می‌شود.",
+        "feedbackIncorrect": "اختلاف دو جملهٔ پیاپی را محاسبه کن.",
+        "misconception": "ممکن است خود جملهٔ دنباله را با اختلاف دو جمله اشتباه گرفته باشی."
       }
     ],
     "rules": {
