@@ -42,6 +42,12 @@
       "statement": "اقدام‌های نمونه را در سه بازهٔ قبل، هنگام و بعد از زمین‌لرزه قرار دهد.",
       "domain": "application",
       "importance": "high"
+    },
+    {
+      "id": "SCI-OBJ08",
+      "statement": "در حد گزارش متن کتاب، تفاوت زمین‌لرزه‌های خفیف ثبت‌شده و زمین‌لرزه‌های محسوس را بیان کند.",
+      "domain": "source-literacy",
+      "importance": "medium"
     }
   ],
   "assessment": {
@@ -84,7 +90,7 @@
         "answer": "true",
         "skillId": "sci-observation",
         "objectiveIds": [
-          "SCI-OBJ01"
+          "SCI-OBJ08"
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ این گزاره را به‌عنوان گزارش متن کتاب تشخیص دادی.",
@@ -114,7 +120,7 @@
         "answer": "1",
         "skillId": "sci-observation",
         "objectiveIds": [
-          "SCI-OBJ01"
+          "SCI-OBJ08"
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ متن از لرزه‌نگار نام می‌برد.",
