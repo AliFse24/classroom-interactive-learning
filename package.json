@@ -4,7 +4,11 @@
   "version": "0.1.1",
   "description": "Browser regression tests for the standalone ClassroomYar core",
   "scripts": {
-    "test:e2e": "playwright test"
+    "validate:demo": "node scripts/validate-content.mjs lessons/demo/learning.json && node scripts/validate-content.mjs lessons/demo/assessment.json",
+    "build:demo": "node scripts/build-html.mjs lessons/demo/learning.json dist/demo-learning.html && node scripts/build-html.mjs lessons/demo/assessment.json dist/demo-assessment.html",
+    "audit:demo": "node scripts/audit-output.mjs dist/demo-learning.html && node scripts/audit-output.mjs dist/demo-assessment.html",
+    "test:e2e": "playwright test",
+    "verify": "npm run validate:demo && npm run build:demo && npm run audit:demo && npm run test:e2e"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1"
