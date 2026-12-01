@@ -106,6 +106,8 @@ test.describe("Standalone assessment HTML", () => {
     await page.locator("#assessment-start").click();
     await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
     await expect(page.locator("#assessment-message")).toContainText("۴ سؤال");
+    await expect(page.locator("#assessment-message")).toContainText("۱، ۲، ۳، ۴");
+    await expect(page.locator("#assessment-questions fieldset").first()).toHaveClass(/missing-answer/);
     await expect(page.locator("#report-panel")).toBeHidden();
     await context.close();
   });
