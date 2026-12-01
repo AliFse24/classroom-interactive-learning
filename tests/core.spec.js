@@ -19,6 +19,7 @@ test.describe("Standalone learning HTML", () => {
 
     await page.getByRole("button", { name: "ادامه" }).click();
     await expect(page.locator("#progress-label")).toHaveText("2 از 2");
+    await expect(page.locator(".progress-track")).toHaveAttribute("aria-valuenow", "100");
     await page.locator('input[name="quick-q1"][value="1"]').check();
     await page.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(page.locator(".feedback")).toContainText("درست است");
@@ -27,6 +28,17 @@ test.describe("Standalone learning HTML", () => {
     await expect(page.locator("#app")).toHaveAttribute("data-theme", "dark");
     await page.getByRole("button", { name: "حالت روشن" }).click();
     await expect(page.locator("#app")).toHaveAttribute("data-theme", "light");
+    await context.close();
+  });
+
+  test("supports keyboard skip navigation", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true });
+    const page = await context.newPage();
+    await page.goto(learningFile);
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "رفتن به محتوای اصلی" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(page.locator("#main-content")).toBeFocused();
     await context.close();
   });
 
@@ -65,6 +77,10 @@ test.describe("Standalone assessment HTML", () => {
     await expect(page.locator("#report-content")).toContainText("پاسخ درست: 2 از 4");
     await expect(page.locator("#report-content")).toContainText("بازخورد پاسخ‌ها");
     await expect(page.locator("#report-content")).toContainText("ممکن است");
+    await expect(page.locator("#report-content")).toContainText("پاسخ ثبت‌شده:");
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator("#report-content")).toBeVisible();
+    await expect(page.locator("#report-actions")).toBeHidden();
     await context.close();
   });
 
