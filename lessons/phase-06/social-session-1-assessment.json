@@ -7,16 +7,14 @@
   "language": "fa",
   "direction": "rtl",
   "productType": "assessment",
-  "description": "ارزشیابی مستقل ۱۰ دقیقه‌ای؛ پاسخ‌ها در همان دستگاه پردازش می‌شوند و به سرور ارسال نمی‌شوند.",
+  "description": "ارزشیابی جلسهٔ اول؛ زمینه‌های شکوفایی علوم و فنون و نمونه‌هایی از دستاوردها.",
   "theme": {
     "appearance": "light",
     "palette": "history"
   },
   "metadata": {
     "schoolYear": "1405-1406",
-    "source": "بانک اهداف و پرسش‌های تأییدشدهٔ فاز ششم",
-    "contentVersion": "0.1.0",
-    "reviewStatus": "teacher-review"
+    "contentVersion": "1.0.0"
   },
   "objectives": [
     {
@@ -46,7 +44,7 @@
   ],
   "assessment": {
     "id": "social-session-1-check-check",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "subject": "مطالعات اجتماعی",
     "title": "ارزشیابی جلسهٔ اول | زمینه‌ها و نمونه‌های پیشرفت",
     "skills": [
@@ -97,10 +95,9 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ متن عربستان را ذکر می‌کند.",
-        "feedbackIncorrect": "پاراگراف آغازین صفحهٔ ۶۰ را مرور کن.",
+        "feedbackIncorrect": "سرزمین آغاز ظهور اسلام را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰",
         "evidenceWeight": 1
       },
       {
@@ -128,10 +125,9 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ پس از هجرت به مدینه حکومت تشکیل شد.",
-        "feedbackIncorrect": "عبارت مربوط به هجرت را در صفحهٔ ۶۰ پیدا کن.",
+        "feedbackIncorrect": "مسیر هجرت پیامبر از مکه به مدینه را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰",
         "evidenceWeight": 1
       },
       {
@@ -162,13 +158,12 @@
         "feedbackIncorrect": "پاراگراف شکوفایی علوم و فنون را بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱",
         "evidenceWeight": 1
       },
       {
         "id": "H1-Q04",
         "type": "singleChoice",
-        "prompt": "متن صفحهٔ ۶۱ کدام مورد را از زمینه‌های پیشرفت علمی معرفی می‌کند؟",
+        "prompt": "کدام مورد یکی از زمینه‌های پیشرفت علمی است؟",
         "options": [
           {
             "text": "استفاده از دانش و فنون به‌جامانده از گذشته و گسترش آن‌ها",
@@ -193,7 +188,6 @@
         "feedbackIncorrect": "دوباره به دو زمینهٔ متن نگاه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱",
         "evidenceWeight": 1
       },
       {
@@ -221,10 +215,9 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ جزری در بخش مهندسی معرفی شده است.",
-        "feedbackIncorrect": "بخش مهندسی صفحهٔ ۶۲ را بخوان.",
+        "feedbackIncorrect": "نمونه‌های مهندسی و دستگاه‌های آبی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲",
         "evidenceWeight": 1
       },
       {
@@ -252,16 +245,15 @@
         ],
         "points": 1,
         "feedbackCorrect": "درست؛ چرخاب وسیلهٔ آب‌کشی و آبیاری بود.",
-        "feedbackIncorrect": "توضیح چرخاب در صفحهٔ ۶۲ را مرور کن.",
+        "feedbackIncorrect": "کاربرد چرخاب را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲",
         "evidenceWeight": 1
       },
       {
         "id": "H1-Q07",
         "type": "singleChoice",
-        "prompt": "نام کتاب پزشکی ابوعلی سینا در متن چیست؟",
+        "prompt": "نام اثر پزشکی ابوعلی سینا چیست؟",
         "options": [
           {
             "text": "قانون",
@@ -282,17 +274,16 @@
           "SOC-OBJ04"
         ],
         "points": 1,
-        "feedbackCorrect": "درست؛ کتاب پزشکی او «قانون» نام دارد.",
-        "feedbackIncorrect": "بخش پزشکی صفحهٔ ۶۳ را مرور کن.",
+        "feedbackCorrect": "درست؛ اثر پزشکی ابوعلی سینا «قانون» نام دارد.",
+        "feedbackIncorrect": "دستاوردهای پزشکی معرفی‌شده را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳",
         "evidenceWeight": 1
       },
       {
         "id": "H1-Q08",
         "type": "singleChoice",
-        "prompt": "کدام دانشمند در متن به نوشتن ده‌ها کتاب دربارهٔ شیمی پیوند داده شده است؟",
+        "prompt": "کدام دانشمند با نوشتن ده‌ها اثر دربارهٔ شیمی شناخته می‌شود؟",
         "options": [
           {
             "text": "جابر بن حیان",
@@ -313,11 +304,10 @@
           "SOC-OBJ04"
         ],
         "points": 1,
-        "feedbackCorrect": "درست؛ متن این دستاورد را به جابر بن حیان نسبت می‌دهد.",
-        "feedbackIncorrect": "بخش شیمی صفحهٔ ۶۳ را بخوان.",
+        "feedbackCorrect": "درست؛ این دستاورد به جابر بن حیان نسبت داده می‌شود.",
+        "feedbackIncorrect": "دانشمند مرتبط با شیمی را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳",
         "evidenceWeight": 1
       }
     ],
