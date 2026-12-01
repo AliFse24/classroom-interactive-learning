@@ -53,14 +53,20 @@ if (data.productType === "learning") {
     requireValue(Array.isArray(page.blocks), "فهرست بلوک‌های صفحه معتبر نیست: " + page.id);
     (Array.isArray(page.blocks) ? page.blocks : []).forEach((block) => {
       unique(block.id, "شناسهٔ بلوک");
-      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck", "diagram", "timeline"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
+      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck", "diagram", "timeline", "simulation"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
       if (["paragraph", "heading", "callout"].includes(block.type)) requireValue(typeof block.text === "string", "متن بلوک خالی/نامعتبر است: " + block.id);
       if (["list", "steps"].includes(block.type)) requireValue(Array.isArray(block.items) && block.items.length > 0, "فهرست آیتم‌ها خالی/نامعتبر است: " + block.id);
       if (block.type === "reveal") requireValue(typeof block.content === "string" && block.content.length > 0, "محتوای بخش نمایان‌شونده خالی است: " + block.id);
       if (block.type === "diagram") {
-        requireValue(["earthquake-sequence", "egg-model"].includes(block.variant), "گونهٔ نمودار پشتیبانی نمی‌شود: " + block.id);
+        requireValue(["earthquake-sequence", "egg-model", "earth-layers", "fault-cross-section", "impact-categories", "safety-stages"].includes(block.variant), "گونهٔ نمودار پشتیبانی نمی‌شود: " + block.id);
         requireValue(typeof block.alt === "string" && block.alt.trim().length > 0, "متن جایگزین نمودار الزامی است: " + block.id);
         if (block.caption !== undefined) requireValue(typeof block.caption === "string", "زیرنویس نمودار نامعتبر است: " + block.id);
+      }
+      if (block.type === "simulation") {
+        requireValue(block.variant === "fault-release", "گونهٔ شبیه‌سازی پشتیبانی نمی‌شود: " + block.id);
+        requireValue(typeof block.intro === "string" && block.intro.trim().length > 0, "مقدمهٔ شبیه‌سازی الزامی است: " + block.id);
+        requireValue(typeof block.alt === "string" && block.alt.trim().length > 0, "متن جایگزین شبیه‌سازی الزامی است: " + block.id);
+        requireValue(typeof block.caveat === "string" && block.caveat.trim().length > 0, "محدودیت مدل شبیه‌سازی باید مشخص شود: " + block.id);
       }
       if (block.type === "timeline") {
         requireValue(Array.isArray(block.items) && block.items.length >= 2, "رویدادهای خط زمان ناقص است: " + block.id);
