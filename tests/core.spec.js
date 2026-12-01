@@ -1,15 +1,24 @@
 const { test, expect } = require("@playwright/test");
 const path = require("node:path");
-const { pathToFileURL } = require("node:url");
+const fs = require("node:fs");
+const { pathToFileURL, fileURLToPath } = require("node:url");
 
 const learningFile = pathToFileURL(path.resolve("dist/demo-learning.html")).href;
 const assessmentFile = pathToFileURL(path.resolve("dist/demo-assessment.html")).href;
+
+async function openHtml(page, fileUrl) {
+  if (process.env.PW_BROWSER === "webkit") {
+    await page.setContent(fs.readFileSync(fileURLToPath(fileUrl), "utf8"), { waitUntil: "load" });
+  } else {
+    await page.goto(fileUrl);
+  }
+}
 
 test.describe("Standalone learning HTML", () => {
   test("runs offline, supports navigation, reveal, quick check and theme toggle", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
-    await page.goto(learningFile);
+    await openHtml(page, learningFile);
 
     await expect(page.locator("#product-title")).toHaveText("کاوش در الگوها");
     await expect(page.locator("#progress-label")).toHaveText("1 از 2");
@@ -61,7 +70,7 @@ test.describe("Standalone assessment HTML", () => {
   test("validates identity, grades Persian numerals and creates a diagnostic report offline", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
-    await page.goto(assessmentFile);
+    await openHtml(page, assessmentFile);
 
     await page.locator("#assessment-start").click();
     await expect(page.locator("#student-error")).toContainText("نام دانش‌آموز");
