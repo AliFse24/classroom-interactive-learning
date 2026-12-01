@@ -119,6 +119,7 @@ test.describe("Standalone assessment HTML", () => {
   });
 });
 
+const phase6IndexFile = pathToFileURL(path.resolve("products/phase-06/index.html")).href;
 const phase6ScienceFile = pathToFileURL(path.resolve("dist/phase-06/science-earth-pulse.html")).href;
 const phase6SocialFile = pathToFileURL(path.resolve("dist/phase-06/social-islamic-science.html")).href;
 const phase6AssessmentFiles = [
@@ -132,11 +133,24 @@ const phase6AssessmentFiles = [
 }));
 
 test.describe("Phase 6 standalone products", () => {
+  test("landing page presents both subjects and all learning and assessment links", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(phase6IndexFile);
+    await expect(page.getByRole("heading", { name: "هر درس، یک تجربهٔ یادگیری" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "زمین پویا" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "پیشرفت علوم و فنون در دورهٔ اسلامی" })).toBeVisible();
+    await expect(page.locator(".resource")).toHaveCount(6);
+    await expect(page.locator("body")).not.toContainText("بازبینی معلم");
+    await context.close();
+  });
+
   test("science lesson connects to the previous lesson and runs the fault simulation offline", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6ScienceFile);
     await expect(page.locator("#product-title")).toHaveText("زمین پویا | زمین‌لرزه، امواج و آمادگی");
+    await expect(page.locator("body")).not.toContainText("منبع:");
     await page.getByRole("button", { name: "پیوند با درس قبل | سفر به اعماق زمین" }).click();
     await expect(page.locator(".diagram-earth-layers svg")).toBeVisible();
     await page.getByRole("button", { name: "آزمایش مجازی | از نیرو تا موج" }).click();
