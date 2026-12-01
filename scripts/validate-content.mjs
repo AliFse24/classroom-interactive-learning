@@ -80,6 +80,7 @@ if (data.productType === "assessment") {
     unique(skill.id, "شناسهٔ مهارت");
     skillIds.add(skill.id);
     requireValue(Boolean(skill.title), "عنوان مهارت خالی است: " + skill.id);
+    if (skill.nextStep !== undefined) requireValue(typeof skill.nextStep === "string" && skill.nextStep.trim().length > 0, "گام بعدی مهارت نامعتبر است: " + skill.id);
   });
   (Array.isArray(assessment?.questions) ? assessment.questions : []).forEach((question) => {
     unique(question.id, "شناسهٔ سؤال");
