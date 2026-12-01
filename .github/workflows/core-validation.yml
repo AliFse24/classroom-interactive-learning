@@ -29,18 +29,18 @@ jobs:
           node --check scripts/validate-content.mjs
           node --check scripts/audit-output.mjs
           node --check tests/core.spec.js
-      - name: Validate demo content
+      - name: Validate demo and phase 6 content
         run: |
-          node scripts/validate-content.mjs lessons/demo/learning.json
-          node scripts/validate-content.mjs lessons/demo/assessment.json
+          npm run validate:demo
+          npm run validate:phase6
       - name: Build standalone HTML files
         run: |
-          node scripts/build-html.mjs lessons/demo/learning.json dist/demo-learning.html
-          node scripts/build-html.mjs lessons/demo/assessment.json dist/demo-assessment.html
+          npm run build:demo
+          npm run build:phase6
       - name: Audit standalone HTML
         run: |
-          node scripts/audit-output.mjs dist/demo-learning.html
-          node scripts/audit-output.mjs dist/demo-assessment.html
+          npm run audit:demo
+          npm run audit:phase6
       - name: Install test dependencies
         run: npm install --no-audit --no-fund
       - name: Install selected browser
