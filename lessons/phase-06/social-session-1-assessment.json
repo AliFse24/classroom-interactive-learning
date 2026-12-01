@@ -98,7 +98,8 @@
         "feedbackIncorrect": "سرزمین آغاز ظهور اسلام را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰"
       },
       {
         "id": "H1-Q02",
@@ -128,7 +129,8 @@
         "feedbackIncorrect": "مسیر هجرت پیامبر از مکه به مدینه را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۲، چاپی ۶۰"
       },
       {
         "id": "H1-Q03",
@@ -158,7 +160,8 @@
         "feedbackIncorrect": "پاراگراف شکوفایی علوم و فنون را بخوان.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱"
       },
       {
         "id": "H1-Q04",
@@ -188,7 +191,8 @@
         "feedbackIncorrect": "دوباره به دو زمینهٔ متن نگاه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۳، چاپی ۶۱"
       },
       {
         "id": "H1-Q05",
@@ -218,7 +222,8 @@
         "feedbackIncorrect": "نمونه‌های مهندسی و دستگاه‌های آبی را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲"
       },
       {
         "id": "H1-Q06",
@@ -248,7 +253,8 @@
         "feedbackIncorrect": "کاربرد چرخاب را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۴، چاپی ۶۲"
       },
       {
         "id": "H1-Q07",
@@ -278,7 +284,8 @@
         "feedbackIncorrect": "دستاوردهای پزشکی معرفی‌شده را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳"
       },
       {
         "id": "H1-Q08",
@@ -308,7 +315,8 @@
         "feedbackIncorrect": "دانشمند مرتبط با شیمی را به یاد بیاور.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "مطالعات اجتماعی ششم، PDF صفحهٔ ۵، چاپی ۶۳"
       }
     ],
     "rules": {
