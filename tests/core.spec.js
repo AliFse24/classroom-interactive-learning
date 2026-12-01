@@ -213,11 +213,11 @@ test.describe("Phase 6 standalone products", () => {
     await page.getByRole("button", { name: "آزمایش مجازی | از نیرو تا موج" }).click();
     const prediction = page.locator('[data-block-id="sci-simulation-prediction"]');
     await prediction.locator('input[value="1"]').check();
-    await prediction.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await prediction.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(prediction.locator(".activity-feedback")).toContainText("دوباره فکر کن");
     await expect(prediction.locator('input[value="0"]')).toBeEnabled();
     await prediction.locator('input[value="0"]').check();
-    await prediction.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await prediction.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(prediction.locator(".activity-feedback")).toContainText("پیش‌بینی درست است");
 
     await page.getByRole("button", { name: "پیامدهای زمین‌لرزه" }).click();
@@ -231,12 +231,12 @@ test.describe("Phase 6 standalone products", () => {
       await classify.getByRole("button", { name: new RegExp(item) }).click();
       await classify.getByRole("button", { name: category, exact: true }).click();
     }
-    await classify.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await classify.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(classify.locator(".activity-item.is-correct")).toHaveCount(6);
 
     await page.getByRole("button", { name: "شکستگی مواد و امواج لرزه‌ای" }).click();
     const sequence = page.locator('[data-block-id="sci-waves-order-activity"]');
-    await sequence.getByRole("button", { name: "تحقق من پاسخ" }).click();
+    await sequence.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(sequence.locator(".activity-sequence-row.is-incorrect")).toHaveCount(4);
     await context.close();
   });
