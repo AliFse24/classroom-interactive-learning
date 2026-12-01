@@ -149,7 +149,7 @@ test.describe("Phase 6 standalone products", () => {
     await context.close();
   });
 
-  test("social studies timeline is interactive and source-labelled offline", async ({ browser }) => {
+  test("social studies timeline is interactive without editorial source labels offline", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6SocialFile);
@@ -158,7 +158,8 @@ test.describe("Phase 6 standalone products", () => {
     await expect(page.locator(".timeline-row")).toHaveCount(7);
     await page.getByRole("button", { name: /زندگی خیام/ }).click();
     await expect(page.locator(".timeline-detail")).toContainText("۴۲۹ تا ۴۵۰");
-    await expect(page.locator(".timeline-detail")).toContainText("چاپی ۶۵");
+    await expect(page.locator(".timeline-detail")).toContainText("مبدأ تاریخ مسلمانان");
+    await expect(page.locator(".timeline-source")).toHaveCount(0);
     const finalRail = await page.locator(".timeline-row").last().locator(".timeline-rail").boundingBox();
     const finalBar = await page.locator(".timeline-row").last().locator(".timeline-bar").boundingBox();
     expect(finalBar.x + finalBar.width).toBeLessThanOrEqual(finalRail.x + finalRail.width + 1);
@@ -200,6 +201,7 @@ test.describe("Phase 6 standalone products", () => {
       await page.getByRole("button", { name: "ثبت پاسخ‌ها و صدور کارنامه" }).click();
       await expect(page.locator("#report-panel")).toBeVisible();
       await expect(page.locator("#report-content")).toContainText("دانش‌آموز آزمون فنی");
+      await expect(page.locator("#report-content")).not.toContainText("منبع:");
     }
     await context.close();
   });
@@ -250,7 +252,7 @@ test.describe("Phase 6 standalone products", () => {
     await context.close();
   });
 
-  test("social studies century activity contains seven source-grounded dates", async ({ browser }) => {
+  test("social studies century activity contains seven historical dates", async ({ browser }) => {
     const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     await page.goto(phase6SocialFile);
