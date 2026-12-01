@@ -65,7 +65,7 @@ function renderTimeline(b){
  const box=el("section","timeline-block"),items=b.items||[],min=Math.min(...items.map(x=>Number(x.startYear))),max=Math.max(...items.map(x=>Number(x.endYear)));
  const intro=el("p","muted","برای دیدن توضیح هر رویداد یا بازه، آن را انتخاب کن.");box.append(intro);
  const rows=el("div","timeline-rows");let selected=0;const detail=el("div","timeline-detail");const buttons=[];
- function choose(i){selected=i;buttons.forEach((btn,j)=>{btn.setAttribute("aria-pressed",String(i===j))});const item=items[i];detail.replaceChildren(el("h3","",item.label),el("p","",item.detail),el("p","timeline-source",item.sourceLabel))}
+ function choose(i){selected=i;buttons.forEach((btn,j)=>{btn.setAttribute("aria-pressed",String(i===j))});const item=items[i];detail.replaceChildren(el("h3","",item.label),el("p","",item.detail),)}
  items.forEach((item,i)=>{const row=el("button","timeline-row");row.type="button";row.setAttribute("aria-pressed","false");const time=el("span","timeline-time",item.timeLabel);const rail=el("span","timeline-rail");const bar=el("span","timeline-bar");const rawStart=(Number(item.startYear)-min)/(max-min||1)*100;const start=Math.min(98.5,Math.max(0,rawStart));const width=Math.min(100-start,Math.max(1.5,(Number(item.endYear)-Number(item.startYear))/(max-min||1)*100));bar.style.left=start+"%";bar.style.width=width+"%";rail.append(bar);row.append(time,rail,el("span","timeline-label",item.label));row.addEventListener("click",()=>choose(i));rows.append(row);buttons.push(row)});
  box.append(rows,detail);choose(0);return box
 }
@@ -206,7 +206,6 @@ function renderAssessment(data){
    if(!item.correct){const expected=el("div","answer-key");expected.append(el("strong","","پاسخ صحیح: "),document.createTextNode(item.expectedAnswer||"در متن پاسخ معیار جداگانه ثبت نشده است."));card.append(expected)}
    card.append(el("p",item.correct?"feedback feedback-good":"feedback feedback-bad",item.feedback|| (item.correct?"پاسخ درست است.":"پاسخ نیازمند بازبینی است.")));
    if(!item.correct&&item.misconception)card.append(el("p","misconception-note","نکته برای اصلاح: "+item.misconception));
-   if(item.sourceRef)card.append(el("p","question-source","منبع: "+item.sourceRef));
    report.append(card);
   });
   report.append(el("p","report-disclaimer","این کارنامه بازخوردی از همین ارزشیابی است و به‌تنهایی معیار قطعی توانایی دانش‌آموز نیست."));
