@@ -4,18 +4,38 @@ const svgNS="http://www.w3.org/2000/svg";
 function svgEl(name,attrs={}){const n=document.createElementNS(svgNS,name);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));return n}
 function svgLabel(svg,x,y,value,cls="diagram-label"){const t=svgEl("text",{x,y,"text-anchor":"middle",class:cls});t.textContent=value;svg.append(t);return t}
 function renderDiagram(b){
- const fig=el("figure","diagram diagram-"+b.variant),svg=svgEl("svg",{viewBox:"0 0 800 250",role:"img","aria-label":b.alt||b.caption||"نمودار آموزشی"});
+ const fig=el("figure","diagram diagram-"+b.variant);
+ const viewBox=b.variant==="earth-layers"?"0 0 800 360":b.variant==="fault-cross-section"?"0 0 800 360":"0 0 800 280";
+ const svg=svgEl("svg",{viewBox,role:"img","aria-label":b.alt||b.caption||"تصویر آموزشی"});
  if(b.variant==="earthquake-sequence"){
-  const labels=[["وارد شدن نیرو","به بخش شکننده"],["شکستن","سنگ‌ها"],["ایجاد و انتقال","امواج لرزه‌ای"],["تغییرات","سطح زمین"]];
-  labels.forEach((lines,i)=>{const x=8+i*200;svg.append(svgEl("rect",{x,y:68,width:176,height:112,rx:18,class:"diagram-node"}));svgLabel(svg,x+88,116,lines[0]);svgLabel(svg,x+88,148,lines[1]);if(i<3)svg.append(svgEl("path",{d:"M"+(x+180)+" 124 h14 m-6 -6 l6 6 -6 6",class:"diagram-arrow"}))});
- }else if(b.variant==="egg-model"){
-  svg.append(svgEl("ellipse",{cx:185,cy:124,rx:142,ry:88,class:"egg-shell"}));
-  svg.append(svgEl("ellipse",{cx:185,cy:124,rx:112,ry:67,class:"egg-white"}));
-  svg.append(svgEl("circle",{cx:185,cy:124,r:42,class:"egg-yolk"}));
-  svgLabel(svg,505,78,"پوستهٔ تخم‌مرغ","diagram-label");
-  svgLabel(svg,505,116,"سفیده","diagram-label");
-  svgLabel(svg,505,154,"زرده","diagram-label");
-  svgLabel(svg,505,205,"مدل ساده برای مشاهدهٔ لایه‌ها","diagram-note");
+  const labels=[["نیرو","به سنگ‌کره"],["شکست","سنگ‌ها"],["انتشار","امواج لرزه‌ای"],["تغییر","سطح زمین"]];
+  const fills=["#E8F0F5","#FCE8D5","#DDF1EF","#F7E7E5"];
+  labels.forEach((lines,i)=>{const x=8+i*200;svg.append(svgEl("rect",{x,y:62,width:176,height:132,rx:22,fill:fills[i],stroke:["#54758B","#B76B32","#287C78","#B44A43"][i],"stroke-width":3}));svgLabel(svg,x+88,116,lines[0]);svgLabel(svg,x+88,150,lines[1]);if(i<3)svg.append(svgEl("path",{d:"M"+(x+180)+" 128 h14 m-6 -7 l7 7 -7 7",class:"diagram-arrow"}))});
+  svgLabel(svg,400,246,"زنجیرهٔ علت و معلولی در متن درس","diagram-note");
+ }else if(b.variant==="earth-layers"){
+  svg.append(svgEl("circle",{cx:245,cy:180,r:145,fill:"#5F7685",stroke:"#304B5A","stroke-width":4}));
+  svg.append(svgEl("circle",{cx:245,cy:180,r:132,fill:"#D9A15E"}));
+  svg.append(svgEl("circle",{cx:245,cy:180,r:103,fill:"#E7C17C"}));
+  svg.append(svgEl("circle",{cx:245,cy:180,r:73,fill:"#D97848"}));
+  svg.append(svgEl("circle",{cx:245,cy:180,r:42,fill:"#F5D46C",stroke:"#9C632A","stroke-width":2}));
+  const labels=[["سنگ‌کره","بخش سخت بیرونی"],["خمیرکره","حالت خمیری"],["گوشتهٔ زیرین","لایهٔ زیر خمیرکره"],["هستهٔ خارجی","بخش بیرونی هسته"],["هستهٔ داخلی","بخش مرکزی"]];
+  labels.forEach((v,i)=>{const y=65+i*58;svg.append(svgEl("circle",{cx:470,cy:y-7,r:7,fill:["#5F7685","#D9A15E","#E7C17C","#D97848","#F5D46C"][i]}));svgLabel(svg,625,y,v[0]);svgLabel(svg,625,y+22,v[1],"diagram-note")});
+  svgLabel(svg,245,350,"مقطع شماتیک؛ برای یادآوری نام لایه‌ها","diagram-note");
+ }else if(b.variant==="fault-cross-section"){
+  svg.append(svgEl("rect",{x:12,y:92,width:776,height:250,rx:16,fill:"#E8D6B6",stroke:"#9A805D","stroke-width":2}));
+  [145,198,252,304].forEach((y,i)=>svg.append(svgEl("path",{d:"M20 "+y+" Q190 "+(y-14)+" 360 "+y+" L420 "+(y+18)+" Q600 "+(y+32)+" 780 "+(y+18),fill:"none",stroke:["#B38B5A","#D3A76A","#9E8669","#C29B6B"][i], "stroke-width":16,opacity:.85})));
+  svg.append(svgEl("path",{d:"M382 90 L430 180 L396 245 L438 342",fill:"none",stroke:"#7E4639","stroke-width":8,"stroke-linecap":"round"}));
+  svg.append(svgEl("circle",{cx:410,cy:235,r:10,fill:"#B42318",stroke:"#fff","stroke-width":3}));
+  [34,64,96].forEach((r,i)=>svg.append(svgEl("circle",{cx:410,cy:235,r,fill:"none",stroke:"#167C91","stroke-width":4,opacity:1-i*.22})));
+  svg.append(svgEl("path",{d:"M185 70 h150 m-12 -12 l12 12 -12 12 M615 70 H465 m12 -12 l-12 12 12 12",fill:"none",stroke:"#B76B32","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"}));
+  svgLabel(svg,245,42,"نیرو","diagram-note");svgLabel(svg,560,42,"نیرو","diagram-note");
+  svgLabel(svg,410,330,"محل شکستگی و آغاز انتشار موج","diagram-note");
+ }else if(b.variant==="impact-categories"){
+  const cards=[{x:12,c:"#DCEEF2",s:"#26768A",title:"بهداشتی",a:"آلودگی آب‌ها",b:"بیماری‌های واگیر",icon:"+"},{x:278,c:"#F7E8D9",s:"#B56B35",title:"ساختمانی",a:"ریزش آوار",b:"شکستن سد",icon:"⌂"},{x:544,c:"#E9E5F4",s:"#68558F",title:"اجتماعی",a:"از دست دادن عزیزان",b:"بیکاری",icon:"○"}];
+  cards.forEach(c=>{svg.append(svgEl("rect",{x:c.x,y:28,width:244,height:220,rx:22,fill:c.c,stroke:c.s,"stroke-width":3}));svg.append(svgEl("circle",{cx:c.x+122,cy:88,r:34,fill:c.s}));svgLabel(svg,c.x+122,101,c.icon,"diagram-icon");svgLabel(svg,c.x+122,157,c.title);svgLabel(svg,c.x+122,195,c.a,"diagram-note");svgLabel(svg,c.x+122,222,c.b,"diagram-note")});
+ }else if(b.variant==="safety-stages"){
+  const cards=[{x:12,c:"#E3EEF5",s:"#426E8C",title:"پیش از وقوع",a:"مقاوم‌سازی",b:"مانور"},{x:278,c:"#FFF0D7",s:"#B77728",title:"هنگام وقوع",a:"حفظ خونسردی",b:"پناه‌گیری"},{x:544,c:"#E2F0E8",s:"#397653",title:"پس از وقوع",a:"کمک به مصدومان",b:"پیگیری هشدارها"}];
+  cards.forEach((c,i)=>{svg.append(svgEl("rect",{x:c.x,y:26,width:244,height:224,rx:22,fill:c.c,stroke:c.s,"stroke-width":3}));svg.append(svgEl("circle",{cx:c.x+122,cy:88,r:34,fill:c.s,opacity:.15,stroke:c.s,"stroke-width":3}));svgLabel(svg,c.x+122,98,i===0?"⌂":i===1?"↓":"＋","diagram-icon");svgLabel(svg,c.x+122,158,c.title);svgLabel(svg,c.x+122,196,c.a,"diagram-note");svgLabel(svg,c.x+122,224,c.b,"diagram-note")});
  }else throw Error("گونهٔ نمودار پشتیبانی‌نشده: "+b.variant);
  fig.append(svg);if(b.caption)fig.append(el("figcaption","diagram-caption",b.caption));return fig
 }
@@ -27,8 +47,40 @@ function renderTimeline(b){
  items.forEach((item,i)=>{const row=el("button","timeline-row");row.type="button";row.setAttribute("aria-pressed","false");const time=el("span","timeline-time",item.timeLabel);const rail=el("span","timeline-rail");const bar=el("span","timeline-bar");const rawStart=(Number(item.startYear)-min)/(max-min||1)*100;const start=Math.min(98.5,Math.max(0,rawStart));const width=Math.min(100-start,Math.max(1.5,(Number(item.endYear)-Number(item.startYear))/(max-min||1)*100));bar.style.left=start+"%";bar.style.width=width+"%";rail.append(bar);row.append(time,rail,el("span","timeline-label",item.label));row.addEventListener("click",()=>choose(i));rows.append(row);buttons.push(row)});
  box.append(rows,detail);choose(0);return box
 }
+function renderSimulation(b){
+ const box=el("section","simulation simulation-fault");
+ const intro=el("p","simulation-intro",b.intro||"در این مدل، نیرو را به‌آرامی افزایش بده و سپس رهاسازی ناگهانی را اجرا کن.");
+ const svg=svgEl("svg",{viewBox:"0 0 760 330",role:"img","aria-label":b.alt||"مدل مفهومی شکستگی و انتشار امواج لرزه‌ای"});
+ svg.append(svgEl("rect",{x:8,y:105,width:744,height:215,rx:16,fill:"#E9D7B7",stroke:"#9C805D","stroke-width":2}));
+ [150,205,260].forEach((y,i)=>svg.append(svgEl("path",{d:"M14 "+y+" Q160 "+(y-12)+" 330 "+y+" L410 "+(y+16)+" Q570 "+(y+26)+" 746 "+(y+12),fill:"none",stroke:["#B48B5B","#D2A66B","#A98A68"][i],"stroke-width":19,opacity:.8})));
+ const left=svgEl("path",{d:"M12 108 L365 108 L382 180 L350 318 L12 318 Z",fill:"#B9A17F",stroke:"#80684C","stroke-width":3});
+ const right=svgEl("path",{d:"M395 180 L378 108 L748 108 L748 318 L425 318 Z",fill:"#D2B58B",stroke:"#80684C","stroke-width":3});
+ const fault=svgEl("path",{d:"M365 108 L395 180 L350 318",fill:"none",stroke:"#8E473A","stroke-width":7});
+ const waveGroup=svgEl("g",{class:"simulation-waves"});
+ const focus=svgEl("circle",{cx:380,cy:222,r:9,fill:"#B42318",stroke:"#fff","stroke-width":3});
+ svg.append(left,right,fault,waveGroup,focus);
+ svg.append(svgEl("path",{d:"M130 75 H300 m-14 -12 l14 12 -14 12 M630 75 H460 m14 -12 l-14 12 14 12",fill:"none",stroke:"#B76B32","stroke-width":5,"stroke-linecap":"round","stroke-linejoin":"round"}));
+ svgLabel(svg,215,48,"نیرو","diagram-note");svgLabel(svg,545,48,"نیرو","diagram-note");
+ const figure=el("figure","simulation-figure");figure.append(svg);
+ const controls=el("div","simulation-controls");
+ const label=el("label","simulation-label","میزان نیروی واردشده در مدل");
+ const slider=document.createElement("input");slider.type="range";slider.min="0";slider.max="100";slider.step="10";slider.value="0";slider.className="simulation-slider";slider.setAttribute("aria-label","میزان نیروی واردشده در مدل");
+ const meter=el("div","simulation-meter");const meterFill=el("span","simulation-meter-fill");meter.append(meterFill);
+ const meterText=el("div","simulation-meter-text","کم");
+ const actions=el("div","simulation-actions");const increase=el("button","button primary","افزایش نیرو");increase.type="button";const release=el("button","button","رهاسازی ناگهانی");release.type="button";release.disabled=true;const reset=el("button","button","شروع دوباره");reset.type="button";
+ const status=el("p","simulation-status","مدل آماده است. با افزایش نیرو، تغییر شکل مدل را مشاهده کن.");status.setAttribute("aria-live","polite");
+ label.append(slider);controls.append(label,meter,meterText,actions,status);actions.append(increase,release,reset);
+ let force=0,released=false;
+ function update(){slider.value=String(force);meterFill.style.width=force+"%";meterText.textContent=force<40?"نیرو کم است":force<70?"نیرو در حال افزایش است":"نیرو به آستانهٔ فرضی مدل نزدیک شده است";release.disabled=force<70||released;increase.disabled=force>=100||released;left.setAttribute("transform","translate("+(force*.07)+",0)");right.setAttribute("transform","translate("+(-force*.07)+",0)");status.textContent=released?"در مدل، شکست و لغزش رخ داده است؛ حلقه‌ها انتشار موج را به‌صورت شماتیک نشان می‌دهند.":force>=70?"در این مدل آموزشی به آستانهٔ فرضی رسیده‌ای؛ رهاسازی ناگهانی را اجرا کن.":"نیرو را بیشتر کن و به تغییر شکل دو بخش توجه کن."}
+ increase.addEventListener("click",()=>{force=Math.min(100,force+10);update()});
+ slider.addEventListener("input",()=>{if(!released){force=Number(slider.value);update()}});
+ release.addEventListener("click",()=>{if(force<70||released)return;released=true;left.setAttribute("transform","translate(12,-15)");right.setAttribute("transform","translate(-12,15)");[34,64,96].forEach((r,i)=>waveGroup.append(svgEl("circle",{cx:380,cy:222,r,fill:"none",stroke:"#167C91","stroke-width":4,class:"wave-pulse","style":"animation-delay:"+(i*.22)+"s"})));update()});
+ reset.addEventListener("click",()=>{force=0;released=false;waveGroup.replaceChildren();update()});
+ box.append(intro,figure,controls,el("p","simulation-note",b.caveat||"این مدل فقط برای فهم رابطهٔ نیرو، شکستگی و انتشار موج ساخته شده است؛ عددها، آستانه و حرکت‌ها مقیاس واقعی زمین نیستند."));
+ update();return box
+}
 function renderBlock(b){const w=el("section","block");w.dataset.blockId=b.id||"";
-if(b.type==="diagram")w.append(renderDiagram(b));else if(b.type==="timeline")w.append(renderTimeline(b));else if(b.type==="paragraph")w.append(el("p","",b.text||""));
+if(b.type==="simulation")w.append(renderSimulation(b));else if(b.type==="diagram")w.append(renderDiagram(b));else if(b.type==="timeline")w.append(renderTimeline(b));else if(b.type==="paragraph")w.append(el("p","",b.text||""));
 else if(b.type==="heading"){const h=el("h"+Math.min(3,Math.max(2,Number(b.level)||2)),"",b.text||"");w.append(h)}
 else if(b.type==="callout"){const n=el("div","callout",b.text||"");n.dataset.tone=b.tone||"info";w.append(n)}
 else if(b.type==="list"||b.type==="steps"){const l=el(b.type==="steps"?"ol":"ul","step-list");(b.items||[]).forEach(x=>l.append(el("li","",x)));w.append(l)}
@@ -41,10 +93,66 @@ function toAsciiDigits(v){return String(v??"").replace(/[۰-۹٠-٩]/g,ch=>{cons
 function normalize(v){return toAsciiDigits(v).replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").trim().replace(/\s+/g," ").toLocaleLowerCase("fa")}
 function grade(a,answers){const rules=a.rules||{},minEvidence=Number(rules.minEvidence??2),masteryRatio=Number(rules.masteryRatio??.8),developingRatio=Number(rules.developingRatio??.4);const evidence=a.questions.map(q=>{const raw=answers[q.id],answered=raw!==undefined&&String(raw).trim()!=="";let correct=false;if(q.type==="singleChoice"||q.type==="trueFalse")correct=answered&&String(raw)===String(q.answer);else if(q.type==="numeric"){const n=Number(toAsciiDigits(String(raw)).replace(/[،٫,]/g,"."));correct=answered&&Number.isFinite(n)&&Math.abs(n-Number(q.answer))<=Number(q.tolerance||0)}else if(q.type==="shortText")correct=answered&&(q.acceptedAnswers||[]).some(x=>normalize(x)===normalize(raw));const optionText=(q.options||[]).find(o=>String(o.value)===String(raw))?.text;const expected=q.type==="singleChoice"||q.type==="trueFalse"?(q.options||[]).find(o=>String(o.value)===String(q.answer))?.text:q.type==="numeric"?new Intl.NumberFormat("fa-IR").format(Number(q.answer)):(q.acceptedAnswers||[])[0]||"";return{questionId:q.id,prompt:q.prompt,skillId:q.skillId,objectiveIds:q.objectiveIds||[],difficulty:q.difficulty||"unspecified",sourceRef:q.sourceRef||null,evidenceWeight:Number(q.evidenceWeight??1),answered,studentAnswer:optionText||String(raw??""),expectedAnswer:expected,correct,feedback:correct?q.feedbackCorrect:q.feedbackIncorrect,misconception:q.misconception||"",pointsEarned:correct?Number(q.points??1):0,pointsPossible:Number(q.points??1)}});
 const skills=a.skills.map(s=>{const rows=evidence.filter(e=>e.skillId===s.id&&e.answered),correct=rows.filter(e=>e.correct).length,totalWeight=rows.reduce((n,e)=>n+e.evidenceWeight,0),correctWeight=rows.filter(e=>e.correct).reduce((n,e)=>n+e.evidenceWeight,0);let status="شواهد کافی نیست";if(rows.length>=minEvidence&&totalWeight>0){const ratio=correctWeight/totalWeight;status=ratio>=masteryRatio?"مسلط در این آزمون":ratio>=developingRatio?"در حال پیشرفت":"نیازمند تمرین"}return{...s,status,answered:rows.length,correct}});return{evidence,skills,earned:evidence.reduce((n,e)=>n+e.pointsEarned,0),possible:evidence.reduce((n,e)=>n+e.pointsPossible,0)}}
-function renderAssessment(data){const a=data.assessment,form=$("#assessment-form"),questions=$("#assessment-questions");questions.replaceChildren();a.questions.forEach((q,i)=>{const field=document.createElement("fieldset");field.className="question";const legend=el("legend","",(i+1)+". "+q.prompt);field.append(legend);if(q.type==="singleChoice"||q.type==="trueFalse"){(q.options||[{text:"درست",value:"true"},{text:"نادرست",value:"false"}]).forEach(o=>{const lab=el("label","option"),input=document.createElement("input");input.type="radio";input.name=q.id;input.value=String(o.value);lab.append(input,document.createTextNode(o.text));field.append(lab)})}else{const input=el("input","answer-input");input.name=q.id;input.type="text";if(q.type==="numeric")input.inputMode="decimal";input.setAttribute("aria-label",q.prompt);field.append(input)}questions.append(field)});
-$("#assessment-start").addEventListener("click",()=>{if(!$("#student-name").value.trim()){$("#student-error").textContent="نام دانش‌آموز را وارد کن." ;$("#student-name").focus();return}$("#student-step").hidden=true;form.hidden=false;form.querySelector("input")?.focus()});
-form.addEventListener("submit",e=>{e.preventDefault();const answers={};a.questions.forEach(q=>{const selected=form.querySelector('input[type="radio"][name="'+CSS.escape(q.id)+'"]:checked'),input=form.querySelector('input:not([type="radio"])[name="'+CSS.escape(q.id)+'"]');answers[q.id]=selected?selected.value:input?.value??""});const missing=a.questions.filter(q=>answers[q.id]==="");if(missing.length){const format=new Intl.NumberFormat("fa-IR");const labels=missing.map(q=>format.format(a.questions.indexOf(q)+1)).join("، ");missing.forEach(q=>{const input=form.querySelector('[name="'+CSS.escape(q.id)+'"]');input?.setAttribute("aria-invalid","true");input?.closest("fieldset")?.classList.add("missing-answer")});$("#assessment-message").textContent="به "+format.format(missing.length)+" سؤال پاسخ نداده‌ای (شمارهٔ سؤال: "+labels+")؛ پاسخ‌ها را کامل کن.";form.querySelector('[name="'+CSS.escape(missing[0].id)+'"]')?.focus();return}const result=grade(a,answers),target=$("#report-content");target.replaceChildren();const report=el("div","report");report.append(el("h2","","گزارش یادگیری"),el("p","","دانش‌آموز: "+$("#student-name").value.trim()+" | درس: "+a.subject+" | موضوع: "+a.title),el("p","muted","تاریخ: "+new Intl.DateTimeFormat("fa-IR").format(new Date())+" | شناسه: "+a.id+" | نسخه: "+a.version), el("p","","امتیاز: "+result.earned+" از "+result.possible+" | پاسخ درست: "+result.evidence.filter(x=>x.correct).length+" از "+result.evidence.length),el("h3","","وضعیت مهارت‌ها"));result.skills.forEach(s=>{const row=el("div","skill-row");row.append(el("span","",s.title+" ("+s.correct+"/"+s.answered+")"),el("span","status",s.status));report.append(row)});const strengths=result.skills.filter(s=>s.status==="مسلط در این آزمون"),practice=result.skills.filter(s=>s.status==="در حال پیشرفت"||s.status==="نیازمند تمرین"),insufficient=result.skills.filter(s=>s.status==="شواهد کافی نیست");report.append(el("h3","","نقاط قوت مشاهده‌شده"));const strengthList=el("ul","step-list");(strengths.length?strengths:[{title:"در این آزمون هنوز شواهد کافی برای ثبت نقطهٔ قوت به دست نیامده است."}]).forEach(x=>strengthList.append(el("li","",x.title)));report.append(strengthList);report.append(el("h3","","مهارت‌های نیازمند پیگیری"));const practiceList=el("ul","step-list");practice.forEach(x=>{const li=el("li","",x.title+"؛ "+(x.nextStep||"مرور توضیح و حل یک تمرین مشابه."));practiceList.append(li)});insufficient.forEach(x=>practiceList.append(el("li","",x.title+"؛ شواهد کافی برای قضاوت وجود ندارد.")));if(!practice.length&&!insufficient.length)practiceList.append(el("li","","در این آزمون مهارتی با وضعیت نیازمند پیگیری ثبت نشد."));report.append(practiceList);report.append(el("h3","","بازخورد پاسخ‌ها"));result.evidence.forEach((item,i)=>{const row=el("section","question-feedback");row.append(el("strong","","سؤال "+(i+1)+": "+item.prompt),el("p","muted","پاسخ ثبت‌شده: "+(item.studentAnswer||"—")));if(!item.correct&&item.expectedAnswer)row.append(el("p","muted","پاسخ معیار: "+item.expectedAnswer));row.append(el("p",item.correct?"feedback":"muted",item.feedback|| (item.correct?"پاسخ درست است.":"پاسخ نیاز به بازبینی دارد.")));if(!item.correct&&item.misconception)row.append(el("p","muted","نکته برای بازبینی: "+item.misconception));report.append(row)});report.append(el("p","muted","این گزارش فقط شواهد همین ارزشیابی را نشان می‌دهد و تشخیص قطعی توانایی دانش‌آموز نیست."));target.append(report);form.hidden=true;$("#report-panel").hidden=false;$("#report-actions").hidden=false;$("#report-panel").focus({preventScroll:true})});
-$("#print-report").addEventListener("click",()=>window.print());$("#restart-assessment").addEventListener("click",()=>location.reload())}
+function renderAssessment(data){
+ const a=data.assessment,form=$("#assessment-form"),questions=$("#assessment-questions");
+ questions.replaceChildren();
+ a.questions.forEach((q,i)=>{
+  const field=document.createElement("fieldset");field.className="question";field.dataset.questionId=q.id;
+  const legend=el("legend","","سؤال "+new Intl.NumberFormat("fa-IR").format(i+1)+" | "+q.prompt);field.append(legend);
+  if(q.type==="singleChoice"||q.type==="trueFalse"){
+   (q.options||[]).forEach(o=>{const lab=el("label","option"),input=document.createElement("input");input.type="radio";input.name=q.id;input.value=String(o.value);lab.append(input,document.createTextNode(o.text));field.append(lab)});
+  }else{const input=el("input","answer-input");input.name=q.id;input.type="text";if(q.type==="numeric")input.inputMode="decimal";input.setAttribute("aria-label",q.prompt);field.append(input)}
+  const source=el("p","question-source",q.sourceRef||"");field.append(source);questions.append(field)
+ });
+ $("#assessment-start").addEventListener("click",()=>{if(!$("#student-name").value.trim()){$("#student-error").textContent="نام و نام خانوادگی را وارد کن.";$("#student-name").focus();return}$("#student-step").hidden=true;form.hidden=false;form.querySelector("input")?.focus()});
+ form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const answers={};
+  a.questions.forEach(q=>{const selected=form.querySelector('input[type="radio"][name="'+CSS.escape(q.id)+'"]:checked'),input=form.querySelector('input:not([type="radio"])[name="'+CSS.escape(q.id)+'"]');answers[q.id]=selected?selected.value:input?.value??""});
+  const missing=a.questions.filter(q=>answers[q.id]==="");
+  form.querySelectorAll(".question").forEach(field=>{field.classList.remove("missing-answer");field.querySelectorAll("[aria-invalid=true]").forEach(x=>x.removeAttribute("aria-invalid"))});
+  if(missing.length){
+   const format=new Intl.NumberFormat("fa-IR"),labels=missing.map(q=>format.format(a.questions.indexOf(q)+1)).join("، ");
+   missing.forEach(q=>{const field=form.querySelector('[data-question-id="'+CSS.escape(q.id)+'"]');field?.classList.add("missing-answer");field?.querySelector("input")?.setAttribute("aria-invalid","true")});
+   $("#assessment-message").textContent="به "+format.format(missing.length)+" سؤال پاسخ نداده‌ای (شمارهٔ سؤال: "+labels+")؛ پاسخ‌ها را کامل کن.";
+   form.querySelector('[name="'+CSS.escape(missing[0].id)+'"]')?.focus();return;
+  }
+  const result=grade(a,answers),target=$("#report-content");target.replaceChildren();
+  const report=el("div","report");
+  const heading=el("header","report-heading");
+  heading.append(el("div","report-kicker","کارنامهٔ ارزشیابی یادگیری"),el("h2","",a.title),el("p","", "دانش‌آموز: "+$("#student-name").value.trim()),el("p","report-meta", "درس: "+a.subject+" | پایه: "+data.grade+" | تاریخ: "+new Intl.DateTimeFormat("fa-IR").format(new Date())));
+  report.append(heading);
+  const correctCount=result.evidence.filter(x=>x.correct).length,wrongCount=result.evidence.length-correctCount,percent=result.possible?Math.round(result.earned/result.possible*100):0;
+  const summary=el("section","report-summary");
+  const metrics=el("div","report-metrics");
+  [[ "امتیاز کسب‌شده",result.earned+" از "+result.possible],["پاسخ درست",correctCount+" از "+result.evidence.length],["پاسخ نیازمند اصلاح",wrongCount+" سؤال"]].forEach(v=>{const card=el("div","report-metric");card.append(el("span","",v[0]),el("strong","",v[1]));metrics.append(card)});
+  summary.append(metrics,el("p","report-percent","درصد پاسخ‌های درست: "+new Intl.NumberFormat("fa-IR").format(percent)+"٪"));
+  report.append(summary);
+  const skillTitle=el("h3","report-section-title","وضعیت مهارت‌ها");
+  const tableWrap=el("div","table-wrap report-table-wrap"),table=document.createElement("table");table.className="skill-table";
+  const thead=document.createElement("thead"),headRow=document.createElement("tr");
+  ["مهارت","پاسخ درست","وضعیت","گام بعدی"].forEach(t=>headRow.append(el("th","",t)));thead.append(headRow);table.append(thead);
+  const tbody=document.createElement("tbody");
+  result.skills.forEach(skill=>{const tr=document.createElement("tr");const cls=skill.status==="مسلط در این آزمون"?"skill-good":skill.status==="در حال پیشرفت"?"skill-progress":skill.status==="نیازمند تمرین"?"skill-needs":"skill-unknown";tr.className=cls;tr.append(el("td","",skill.title),el("td","",skill.correct+" از "+skill.answered),el("td","",skill.status),el("td","",skill.nextStep||"—"));tbody.append(tr)});
+  table.append(tbody);tableWrap.append(table);report.append(skillTitle,tableWrap);
+  report.append(el("h3","report-section-title","بررسی تک‌تک پاسخ‌ها"));
+  result.evidence.forEach((item,i)=>{
+   const card=el("section","question-feedback "+(item.correct?"is-correct":"is-incorrect"));
+   const top=el("div","question-feedback-top");top.append(el("strong","","سؤال "+new Intl.NumberFormat("fa-IR").format(i+1)),el("span",item.correct?"result-pill result-correct":"result-pill result-incorrect",item.correct?"درست":"نادرست"));
+   card.append(top,el("p","question-feedback-prompt",item.prompt));
+   const student=el("div",item.correct?"answer-correct":"answer-wrong");student.append(el("strong","","پاسخ ثبت‌شده: "),document.createTextNode(item.studentAnswer||"—"));card.append(student);
+   if(!item.correct){const expected=el("div","answer-key");expected.append(el("strong","","پاسخ صحیح: "),document.createTextNode(item.expectedAnswer||"در متن پاسخ معیار جداگانه ثبت نشده است."));card.append(expected)}
+   card.append(el("p",item.correct?"feedback feedback-good":"feedback feedback-bad",item.feedback|| (item.correct?"پاسخ درست است.":"پاسخ نیازمند بازبینی است.")));
+   if(!item.correct&&item.misconception)card.append(el("p","misconception-note","نکته برای اصلاح: "+item.misconception));
+   if(item.sourceRef)card.append(el("p","question-source","منبع: "+item.sourceRef));
+   report.append(card);
+  });
+  report.append(el("p","report-disclaimer","این کارنامه بازخوردی از همین ارزشیابی است و به‌تنهایی معیار قطعی توانایی دانش‌آموز نیست."));
+  target.append(report);form.hidden=true;$("#report-panel").hidden=false;$("#report-actions").hidden=false;$("#report-panel").focus({preventScroll:true});
+ });
+ $("#print-report").addEventListener("click",()=>window.print());
+ $("#restart-assessment").addEventListener("click",()=>location.reload());
+}
 function start(){const data=JSON.parse($("#lesson-data").textContent),app=$("#app");document.title=data.title+" | کلاس‌یار";app.dataset.theme=data.theme?.appearance||"light";document.documentElement.dataset.theme=app.dataset.theme;app.dataset.palette=data.theme?.palette||"neutral";$("#theme-toggle").setAttribute("aria-pressed",String(app.dataset.theme==="dark"));$("#brand-name").textContent="کلاس‌یار | یادگیری تعاملی";$("#subject-label").textContent=data.subject;$("#product-title").textContent=data.title;$("#product-intro").textContent=data.description||"";if(data.productType==="assessment"){ $("#learning-layout").hidden=true;$("#assessment-layout").hidden=false;renderAssessment(data)}else renderLearning(data);$("#theme-toggle").textContent=app.dataset.theme==="dark"?"حالت روشن":"حالت تیره";$("#theme-toggle").addEventListener("click",()=>{const dark=app.dataset.theme!=="dark";app.dataset.theme=dark?"dark":"light";document.documentElement.dataset.theme=app.dataset.theme;$("#theme-toggle").setAttribute("aria-pressed",String(dark));$("#theme-toggle").textContent=dark?"حالت روشن":"حالت تیره"})}
 document.addEventListener("DOMContentLoaded",()=>{try{start()}catch(e){const box=$("#fatal-error");box.hidden=false;box.textContent="بارگذاری محتوا با مشکل روبه‌رو شد: "+e.message;console.error(e)}});
 })();
