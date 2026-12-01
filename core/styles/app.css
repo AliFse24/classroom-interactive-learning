@@ -144,3 +144,40 @@ input[aria-invalid=true]{border:2px solid #C43D3D!important}
 [data-theme=dark] .callout[data-tone=warning]{background:#3C2A1D;color:#F4D6B2}
 [data-theme=dark] .callout[data-tone=info]{background:#203A42;color:#D8E9EF}
 [data-theme=dark] .callout[data-tone=success]{background:#1E3B2A;color:#D5ECDD}
+
+
+/* Learning activities v0.3: retryable, touch-friendly, formative interactions */
+.activity{margin:22px 0;padding:clamp(16px,2.5vw,24px);border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:0 10px 28px rgba(23,43,42,.06)}
+.activity-title{font-size:clamp(18px,2.4vw,22px);margin:0 0 8px;color:var(--primary)}
+.activity-prompt{font-weight:750;font-size:18px;line-height:1.9;margin:6px 0 12px}
+.activity-intro,.activity-instruction{font-size:14px;color:var(--muted);margin:8px 0 14px}
+.activity-options{display:grid;gap:10px;margin:14px 0}
+.activity-option{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;transition:border-color .15s,background .15s}
+.activity-option:has(input:checked){border-color:var(--primary);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--primary)}
+.activity-option input{margin-top:8px;accent-color:var(--primary);width:18px;height:18px;flex:0 0 auto}
+.activity-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:14px 0}
+.activity-item{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:right;min-height:88px;padding:13px;border:1px solid var(--border);border-radius:13px;background:var(--surface);color:var(--text)}
+.activity-item[aria-pressed=true]{border:2px solid var(--primary);background:var(--surface-2)}
+.activity-item.is-correct{border:2px solid var(--success);background:color-mix(in srgb,var(--success) 9%,var(--surface))}
+.activity-item.is-incorrect{border:2px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--surface))}
+.activity-item-text{font-weight:700}
+.activity-assignment{font-size:13px;color:var(--muted)}
+.activity-categories{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.activity-category{border:1px solid var(--primary);border-radius:999px;background:var(--surface);color:var(--primary);padding:9px 15px;min-height:44px;font-weight:700}
+.activity-category:hover,.activity-category:focus-visible{background:var(--surface-2)}
+.activity-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.activity-feedback{margin:14px 0 0;padding:12px 15px;border-radius:11px;background:var(--surface-2);border-inline-start:4px solid var(--primary);font-weight:650}
+.activity-feedback.feedback-good{border-color:var(--success);background:color-mix(in srgb,var(--success) 10%,var(--surface))}
+.activity-feedback.feedback-bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface))}
+.activity-sequence{display:grid;gap:9px;padding:0;list-style:none;counter-reset:sequence;margin:16px 0}
+.activity-sequence-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);counter-increment:sequence}
+.activity-sequence-row:before{content:counter(sequence);display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;background:var(--surface-2);color:var(--primary);font-weight:800}
+.activity-sequence-row.is-correct{border:2px solid var(--success)}
+.activity-sequence-row.is-incorrect{border:2px solid var(--danger)}
+.activity-sequence-text{flex:1;font-weight:650}
+.activity-move-controls{display:flex;gap:5px}
+.activity-move{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);min-width:52px;min-height:40px;padding:5px 8px}
+.activity-move:disabled{opacity:.35;cursor:not-allowed}
+[data-theme=dark] .activity{background:linear-gradient(145deg,var(--surface),var(--surface-2));box-shadow:none}
+@media(max-width:520px){.activity-sequence-row{align-items:flex-start}.activity-move-controls{flex-direction:column}.activity-move{min-width:46px}.activity-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.activity-category{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){.activity-option{transition:none}}

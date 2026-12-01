@@ -53,7 +53,7 @@ if (data.productType === "learning") {
     requireValue(Array.isArray(page.blocks), "فهرست بلوک‌های صفحه معتبر نیست: " + page.id);
     (Array.isArray(page.blocks) ? page.blocks : []).forEach((block) => {
       unique(block.id, "شناسهٔ بلوک");
-      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck", "diagram", "timeline", "simulation"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
+      requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck", "diagram", "timeline", "simulation", "activity"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
       if (["paragraph", "heading", "callout"].includes(block.type)) requireValue(typeof block.text === "string", "متن بلوک خالی/نامعتبر است: " + block.id);
       if (["list", "steps"].includes(block.type)) requireValue(Array.isArray(block.items) && block.items.length > 0, "فهرست آیتم‌ها خالی/نامعتبر است: " + block.id);
       if (block.type === "reveal") requireValue(typeof block.content === "string" && block.content.length > 0, "محتوای بخش نمایان‌شونده خالی است: " + block.id);
@@ -78,6 +78,33 @@ if (data.productType === "learning") {
           requireValue(typeof item.sourceLabel === "string" && item.sourceLabel.trim().length > 0, "منبع رویداد ثبت نشده است: " + block.id);
           requireValue(Number.isFinite(Number(item.startYear)) && Number.isFinite(Number(item.endYear)) && Number(item.endYear) >= Number(item.startYear), "بازهٔ زمانی نامعتبر است: " + block.id);
         });
+      }
+
+      if (block.type === "activity") {
+        requireValue(["predict", "classify", "sequence"].includes(block.mode), "گونهٔ فعالیت پشتیبانی نمی‌شود: " + block.id);
+        if (block.mode === "predict") {
+          requireValue(Array.isArray(block.options) && block.options.length >= 2, "گزینه‌های پیش‌بینی ناقص است: " + block.id);
+          requireValue(Number.isInteger(block.answerIndex) && block.answerIndex >= 0 && block.answerIndex < (block.options || []).length, "پاسخ پیش‌بینی نامعتبر است: " + block.id);
+        }
+        if (block.mode === "classify") {
+          requireValue(Array.isArray(block.categories) && block.categories.length >= 2, "دسته‌های فعالیت ناقص است: " + block.id);
+          requireValue(Array.isArray(block.items) && block.items.length >= 2, "کارت‌های فعالیت ناقص است: " + block.id);
+          const categoryIds = new Set((block.categories || []).map(x => x.id));
+          const itemIds = new Set();
+          (block.items || []).forEach(item => {
+            requireValue(typeof item.id === "string" && item.id.trim().length > 0 && !itemIds.has(item.id), "شناسهٔ کارت نامعتبر/تکراری است: " + block.id);
+            itemIds.add(item.id);
+            requireValue(typeof item.text === "string" && item.text.trim().length > 0, "متن کارت خالی است: " + block.id);
+            requireValue(categoryIds.has(item.categoryId), "کارت به دستهٔ تعریف‌نشده ارجاع می‌دهد: " + block.id);
+          });
+          (block.categories || []).forEach(c => requireValue(typeof c.title === "string" && c.title.trim().length > 0, "عنوان دسته خالی است: " + block.id));
+        }
+        if (block.mode === "sequence") {
+          requireValue(Array.isArray(block.items) && block.items.length >= 2, "مراحل فعالیت ناقص است: " + block.id);
+          requireValue(Array.isArray(block.correctOrder) && block.correctOrder.length === (block.items || []).length, "ترتیب معیار ناقص است: " + block.id);
+          const itemIds = (block.items || []).map(x => x.id);
+          requireValue(new Set(itemIds).size === itemIds.length && block.correctOrder.every(id => itemIds.includes(id)) && new Set(block.correctOrder).size === itemIds.length, "ترتیب معیار باید همهٔ مراحل را دقیقاً یک‌بار داشته باشد: " + block.id);
+        }
       }
       if (block.type === "quickCheck") {
         requireValue(Array.isArray(block.options) && block.options.length >= 2, "گزینه‌های پرسش کوتاه ناقص است: " + block.id);

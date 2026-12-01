@@ -494,6 +494,81 @@
           ]
         },
         {
+          "id": "soc-century-classify-activity",
+          "type": "activity",
+          "mode": "classify",
+          "title": "کارگاه قرن و نیم‌قرن",
+          "prompt": "هر سال را به نیمهٔ درست قرن وصل کن. به بازهٔ سال‌های هر قرن دقت کن.",
+          "categories": [
+            {
+              "id": "c2first",
+              "title": "نیمهٔ اول قرن دوم"
+            },
+            {
+              "id": "c3second",
+              "title": "نیمهٔ دوم قرن سوم"
+            },
+            {
+              "id": "c4first",
+              "title": "نیمهٔ اول قرن چهارم"
+            },
+            {
+              "id": "c4second",
+              "title": "نیمهٔ دوم قرن چهارم"
+            },
+            {
+              "id": "c5first",
+              "title": "نیمهٔ اول قرن پنجم"
+            },
+            {
+              "id": "c6first",
+              "title": "نیمهٔ اول قرن ششم"
+            },
+            {
+              "id": "c7first",
+              "title": "نیمهٔ اول قرن هفتم"
+            }
+          ],
+          "items": [
+            {
+              "id": "year-132",
+              "text": "سال ۱۳۲ هجری",
+              "categoryId": "c2first"
+            },
+            {
+              "id": "year-251",
+              "text": "سال ۲۵۱ هجری",
+              "categoryId": "c3second"
+            },
+            {
+              "id": "year-313",
+              "text": "سال ۳۱۳ هجری",
+              "categoryId": "c4first"
+            },
+            {
+              "id": "year-362",
+              "text": "سال ۳۶۲ هجری",
+              "categoryId": "c4second"
+            },
+            {
+              "id": "year-428",
+              "text": "سال ۴۲۸ هجری",
+              "categoryId": "c5first"
+            },
+            {
+              "id": "year-517",
+              "text": "سال ۵۱۷ هجری",
+              "categoryId": "c6first"
+            },
+            {
+              "id": "year-616",
+              "text": "سال ۶۱۶ هجری",
+              "categoryId": "c7first"
+            }
+          ],
+          "feedbackCorrect": "همهٔ سال‌ها را درست به قرن و نیمهٔ قرن مربوط وصل کردی."
+        },
+        {
           "id": "soc-timeline-q",
           "type": "quickCheck",
           "prompt": "سال ۳۱۳ هجری در کدام نیمهٔ قرن قرار می‌گیرد؟",

@@ -259,6 +259,38 @@
           ]
         },
         {
+          "id": "sci-waves-order-activity",
+          "type": "activity",
+          "mode": "sequence",
+          "title": "چالش ترتیب رخدادها",
+          "prompt": "از وارد شدن نیرو تا تغییر سطح زمین، مراحل را به ترتیب درست بچین.",
+          "items": [
+            {
+              "id": "wave-3",
+              "text": "ایجاد و انتقال امواج لرزه‌ای"
+            },
+            {
+              "id": "wave-1",
+              "text": "وارد شدن نیرو به بخش شکننده"
+            },
+            {
+              "id": "wave-4",
+              "text": "رسیدن امواج به سطح و ایجاد تغییرات"
+            },
+            {
+              "id": "wave-2",
+              "text": "شکستن سنگ‌ها یا بخش‌هایی از سنگ‌کره"
+            }
+          ],
+          "correctOrder": [
+            "wave-1",
+            "wave-2",
+            "wave-3",
+            "wave-4"
+          ],
+          "feedbackCorrect": "آفرین؛ زنجیرهٔ علت و معلولی را درست مرتب کردی."
+        },
+        {
           "id": "sci-waves-check",
           "type": "quickCheck",
           "prompt": "پس از شکستن سنگ‌کره، انرژی طبق متن کتاب چگونه به سطح زمین می‌رسد؟",
@@ -299,6 +331,27 @@
           "id": "sci-simulation-p",
           "type": "paragraph",
           "text": "در این آزمایش مجازی، دو بخش از سنگ‌کره را در یک مدل ساده می‌بینی. نیرو را کم‌کم افزایش بده و تغییر شکل مدل را مشاهده کن. وقتی نشانگر به محدودهٔ تعیین‌شده رسید، رهاسازی ناگهانی را اجرا کن و به محل آغاز موج‌ها توجه کن."
+        },
+        {
+          "id": "sci-simulation-prediction",
+          "type": "activity",
+          "mode": "predict",
+          "title": "اول پیش‌بینی کن",
+          "prompt": "اگر نیرو افزایش یابد و سپس رهاسازی ناگهانی رخ دهد، انتظار داری چه چیزی را در مدل ببینی؟",
+          "options": [
+            {
+              "text": "موج‌ها از محل شکستگی به اطراف گسترش پیدا کنند."
+            },
+            {
+              "text": "موج‌ها پیش از شکستگی ظاهر شوند."
+            },
+            {
+              "text": "هیچ تغییری در مدل رخ ندهد."
+            }
+          ],
+          "answerIndex": 0,
+          "feedbackCorrect": "پیش‌بینی درست است. حالا مدل را اجرا کن و پیش‌بینی‌ات را با مشاهده مقایسه کن.",
+          "feedbackIncorrect": "به رابطهٔ شکستگی و انتشار امواج در صفحهٔ قبل فکر کن."
         },
         {
           "id": "sci-fault-lab",
@@ -410,6 +463,60 @@
           "variant": "impact-categories",
           "alt": "نمایش سه دسته پیامد زمین‌لرزه: بهداشتی، ساختمانی و اجتماعی",
           "caption": "نمونه‌های هر دسته مطابق جدول صفحهٔ ۲۴ کتاب."
+        },
+        {
+          "id": "sci-effects-classify-activity",
+          "type": "activity",
+          "mode": "classify",
+          "title": "کارگاه دسته‌بندی پیامدها",
+          "prompt": "هر پیامد را در دستهٔ بهداشتی، ساختمانی یا اجتماعی قرار بده.",
+          "categories": [
+            {
+              "id": "health",
+              "title": "بهداشتی"
+            },
+            {
+              "id": "building",
+              "title": "ساختمانی"
+            },
+            {
+              "id": "social",
+              "title": "اجتماعی"
+            }
+          ],
+          "items": [
+            {
+              "id": "effect-water",
+              "text": "آلودگی آب‌ها",
+              "categoryId": "health"
+            },
+            {
+              "id": "effect-illness",
+              "text": "شیوع بیماری‌های واگیر",
+              "categoryId": "health"
+            },
+            {
+              "id": "effect-rubble",
+              "text": "ریزش آوار",
+              "categoryId": "building"
+            },
+            {
+              "id": "effect-dam",
+              "text": "شکستن سد",
+              "categoryId": "building"
+            },
+            {
+              "id": "effect-loss",
+              "text": "از دست دادن عزیزان",
+              "categoryId": "social"
+            },
+            {
+              "id": "effect-work",
+              "text": "بیکاری",
+              "categoryId": "social"
+            }
+          ],
+          "feedbackCorrect": "همهٔ پیامدها را درست دسته‌بندی کردی."
         },
         {
           "id": "sci-effects-check",
@@ -549,6 +656,60 @@
           "variant": "safety-stages",
           "alt": "سه مرحلهٔ اقدامات پیش از وقوع، هنگام وقوع و پس از وقوع زمین‌لرزه",
           "caption": "نمونه‌های جدول کتاب در سه بازهٔ زمانی."
+        },
+        {
+          "id": "sci-safety-classify-activity",
+          "type": "activity",
+          "mode": "classify",
+          "title": "تصمیم‌گیری در موقعیت‌های ایمنی",
+          "prompt": "هر اقدام را به زمان مناسب خودش وصل کن.",
+          "categories": [
+            {
+              "id": "before",
+              "title": "پیش از وقوع"
+            },
+            {
+              "id": "during",
+              "title": "هنگام وقوع"
+            },
+            {
+              "id": "after",
+              "title": "پس از وقوع"
+            }
+          ],
+          "items": [
+            {
+              "id": "safe-strengthen",
+              "text": "مقاوم‌سازی ساختمان‌ها",
+              "categoryId": "before"
+            },
+            {
+              "id": "safe-drill",
+              "text": "برگزاری مانور زمین‌لرزه",
+              "categoryId": "before"
+            },
+            {
+              "id": "safe-calm",
+              "text": "حفظ خونسردی",
+              "categoryId": "during"
+            },
+            {
+              "id": "safe-shelter",
+              "text": "پناه‌گیری مناسب",
+              "categoryId": "during"
+            },
+            {
+              "id": "safe-help",
+              "text": "کمک به مصدومان",
+              "categoryId": "after"
+            },
+            {
+              "id": "safe-warning",
+              "text": "توجه به هشدار و پیام‌های مسئولین",
+              "categoryId": "after"
+            }
+          ],
+          "feedbackCorrect": "هر اقدام را در بازهٔ زمانی مناسب قرار دادی."
         },
         {
           "id": "sci-safety-check",
