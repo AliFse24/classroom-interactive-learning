@@ -69,12 +69,13 @@ test.describe("Standalone assessment HTML", () => {
     await page.locator('input[name="q1"][value="10"]').check();
     await page.locator('input[name="q2"][value="2"]').check();
     await page.locator('input[name="q3"]').fill("۲۰");
-    await page.locator('input[name="q4"]').fill("۱۴");
+    await page.locator('input[name="q4"]').fill("١٥");
     await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
 
     await expect(page.locator("#report-panel")).toBeVisible();
+    await expect(page.locator("#report-panel")).toBeFocused();
     await expect(page.locator("#report-content")).toContainText("دانش‌آموز نمونه");
-    await expect(page.locator("#report-content")).toContainText("پاسخ درست: 2 از 4");
+    await expect(page.locator("#report-content")).toContainText("پاسخ درست: 3 از 4");
     await expect(page.locator("#report-content")).toContainText("بازخورد پاسخ‌ها");
     await expect(page.locator("#report-content")).toContainText("ممکن است");
     await expect(page.locator("#report-content")).toContainText("پاسخ ثبت‌شده:");
