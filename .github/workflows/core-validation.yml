@@ -14,7 +14,12 @@ jobs:
         with:
           node-version: 20
       - name: Check JavaScript syntax
-        run: node --check core/runtime.js && node --check scripts/build-html.mjs && node --check scripts/validate-content.mjs && node --check scripts/audit-output.mjs
+        run: |
+          node --check core/runtime.js
+          node --check scripts/build-html.mjs
+          node --check scripts/validate-content.mjs
+          node --check scripts/audit-output.mjs
+          node --check tests/core.spec.js
       - name: Validate demo content
         run: |
           node scripts/validate-content.mjs lessons/demo/learning.json
@@ -27,3 +32,9 @@ jobs:
         run: |
           node scripts/audit-output.mjs dist/demo-learning.html
           node scripts/audit-output.mjs dist/demo-assessment.html
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Run offline browser regression tests
+        run: npm run test:e2e
