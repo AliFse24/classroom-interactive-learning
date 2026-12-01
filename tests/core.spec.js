@@ -1,5 +1,6 @@
 const { test, expect } = require("@playwright/test");
 const path = require("node:path");
+const fs = require("node:fs");
 const { pathToFileURL } = require("node:url");
 
 const learningFile = pathToFileURL(path.resolve("dist/demo-learning.html")).href;
@@ -111,6 +112,74 @@ test.describe("Standalone assessment HTML", () => {
     await expect(page.locator("#assessment-message")).toContainText("۱، ۲، ۳، ۴، ۵، ۶");
     await expect(page.locator("#assessment-questions fieldset").first()).toHaveClass(/missing-answer/);
     await expect(page.locator("#report-panel")).toBeHidden();
+    await context.close();
+  });
+});
+
+const phase6ScienceFile = pathToFileURL(path.resolve("dist/phase-06/science-earth-pulse.html")).href;
+const phase6SocialFile = pathToFileURL(path.resolve("dist/phase-06/social-islamic-science.html")).href;
+const phase6AssessmentFiles = [
+  "lessons/phase-06/science-session-1-assessment.json",
+  "lessons/phase-06/science-session-2-assessment.json",
+  "lessons/phase-06/social-session-1-assessment.json",
+  "lessons/phase-06/social-session-2-assessment.json"
+].map(file => ({
+  url: pathToFileURL(path.resolve("dist/phase-06/" + path.basename(file).replace(".json", ".html"))).href,
+  data: JSON.parse(fs.readFileSync(path.resolve(file), "utf8"))
+}));
+
+test.describe("Phase 6 standalone products", () => {
+  test("science lesson renders both diagrams offline", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(phase6ScienceFile);
+    await expect(page.locator("#product-title")).toHaveText("زمین پویا | زمین‌لرزه، امواج و آمادگی");
+    await expect(page.locator(".diagram svg")).toHaveCount(2);
+    await page.getByRole("button", { name: "شکستگی مواد و امواج لرزه‌ای" }).click();
+    await expect(page.locator(".diagram svg").last()).toBeVisible();
+    await context.close();
+  });
+
+  test("social studies timeline is interactive and source-labelled offline", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(phase6SocialFile);
+    await expect(page.locator("#product-title")).toHaveText("پیشرفت علوم و فنون در دورهٔ اسلامی");
+    await page.getByRole("button", { name: "خط زمان | رویدادها و زندگی دانشمندان" }).click();
+    await expect(page.locator(".timeline-row")).toHaveCount(7);
+    await page.getByRole("button", { name: /زندگی خیام/ }).click();
+    await expect(page.locator(".timeline-detail")).toContainText("۴۲۹ تا ۴۵۰");
+    await expect(page.locator(".timeline-detail")).toContainText("چاپی ۶۵");
+    await context.close();
+  });
+
+  test("all four session assessments create local reports offline", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    for (const file of phase6AssessmentFiles) {
+      await page.goto(file.url);
+      await page.locator("#student-name").fill("دانش‌آموز آزمون فنی");
+      await page.locator("#assessment-start").click();
+      for (const question of file.data.assessment.questions) {
+        await page.locator('input[type="radio"][name="' + question.id + '"][value="' + question.answer + '"]').check();
+      }
+      await page.getByRole("button", { name: "ثبت پاسخ‌ها و ساخت کارنامه" }).click();
+      await expect(page.locator("#report-panel")).toBeVisible();
+      await expect(page.locator("#report-content")).toContainText("دانش‌آموز آزمون فنی");
+    }
+    await context.close();
+  });
+
+  test("social timeline fits a narrow mobile viewport", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 360, height: 800 } });
+    const page = await context.newPage();
+    await page.goto(phase6SocialFile);
+    await page.getByRole("button", { name: "خط زمان | رویدادها و زندگی دانشمندان" }).click();
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
     await context.close();
   });
 });
