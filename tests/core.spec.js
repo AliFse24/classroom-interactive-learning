@@ -26,8 +26,10 @@ test.describe("Standalone learning HTML", () => {
 
     await page.getByRole("button", { name: "حالت تیره" }).click();
     await expect(page.locator("#app")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.getByRole("button", { name: "حالت روشن" }).click();
     await expect(page.locator("#app")).toHaveAttribute("data-theme", "light");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await context.close();
   });
 
