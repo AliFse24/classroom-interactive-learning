@@ -89,11 +89,10 @@ test.describe("Standalone assessment HTML", () => {
     await expect(page.locator("#report-panel")).toBeVisible();
     await expect(page.locator("#report-panel")).toBeFocused();
     await expect(page.locator("#report-content")).toContainText("دانش‌آموز نمونه");
-    await expect(page.locator("#report-content")).toContainText("پاسخ درست: 5 از 6");
-    await expect(page.locator("#report-content")).toContainText("بازخورد پاسخ‌ها");
-    await expect(page.locator("#report-content")).toContainText("نقاط قوت مشاهده‌شده");
-    await expect(page.locator("#report-content")).toContainText("مهارت‌های نیازمند پیگیری");
-    await expect(page.locator("#report-content")).toContainText("ممکن است");
+    await expect(page.locator("#report-content")).toContainText("5 از 6");
+    await expect(page.locator("#report-content")).toContainText("بررسی تک‌تک پاسخ‌ها");
+    await expect(page.locator("#report-content")).toContainText("وضعیت مهارت‌ها");
+    await expect(page.locator("#report-content")).toContainText("گام بعدی");
     await expect(page.locator("#report-content")).toContainText("پاسخ ثبت‌شده:");
     await page.emulateMedia({ media: "print" });
     await expect(page.locator("#report-content")).toBeVisible();
