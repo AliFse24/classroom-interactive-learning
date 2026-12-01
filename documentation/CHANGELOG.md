@@ -5,19 +5,14 @@
 - ثبت ADR-001: مرجع فقط برای تحلیل است؛ هسته مستقل ساخته می‌شود.
 - گزارش: [PHASE-01-REFERENCE-AUDIT.md](reports/PHASE-01-REFERENCE-AUDIT.md)
 
-## ۱۴۰۵/۰۹/۱۰ — مرحلهٔ ۲، پیش‌نویس ۰.۱
-- تدوین اصل «هستهٔ ثابت + پوستهٔ موضوعی».
-- ایجاد پنج سند استاندارد طراحی، فنی، آموزشی، ارزشیابی و QA.
-- ثبت ADR-002 برای مرز هسته و پوسته.
-- ایجاد گزارش مرحلهٔ دوم و به‌روزرسانی README، راهنمای مستندات و نقشهٔ راه.
-- اسناد هنوز در انتظار تأیید مالک‌اند.
+## ۱۴۰۵/۰۹/۱۰ — مرحلهٔ ۲، نسخهٔ ۱.۰
+- استانداردهای طراحی، فنی، آموزشی، ارزشیابی و کیفیت با تصمیم‌های مالک نهایی شدند.
+- فونت‌ها: Vazirmatn، B Nazanin و STIX Two Math (گزینهٔ ریاضی نیازمند آزمون فایل واقعی).
+- هر دو حالت روشن و تیره و ترکیب هدفمند آن‌ها مجاز شد.
+- خروجی نهایی هر درس به یک فایل HTML مستقل محدود شد.
+- ADR-002 پذیرفته شد و نقشهٔ راه/README/راهنمای مستندات به‌روزرسانی شدند.
 
-### فایل‌های مرحلهٔ دوم
-- documentation/standards/DESIGN-SYSTEM.md
-- documentation/standards/TECHNICAL-STANDARDS.md
-- documentation/standards/PEDAGOGICAL-STANDARDS.md
-- documentation/standards/ASSESSMENT-AND-REPORT-STANDARDS.md
-- documentation/standards/QUALITY-ACCESSIBILITY-AND-RELEASE.md
-- documentation/reports/PHASE-02-STANDARDS-DRAFT.md
-- documentation/decisions/ADR-002-DESIGN-SYSTEM-BOUNDARIES.md
-- README.md، documentation/README.md، documentation/PROJECT-ROADMAP.md و documentation/CHANGELOG.md
+## ۱۴۰۵/۰۹/۱۰ — مرحلهٔ ۳، معماری هسته
+- معماری کلان، قرارداد داده، ساختار مخزن و Build تک‌فایل HTML، موتور ارزشیابی و راهبرد آزمون مستند شدند.
+- ADR-003 برای الزام تحویل تک‌فایل HTML ثبت شد.
+- گزارش مرحلهٔ سوم وضعیت معماری و موارد نیازمند آزمون در پیاده‌سازی را ثبت می‌کند.
