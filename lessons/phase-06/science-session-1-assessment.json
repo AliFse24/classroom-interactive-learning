@@ -87,7 +87,8 @@
         "feedbackIncorrect": "تعریف زمین‌لرزه و نوع این پدیده را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، متن اصلی"
       },
       {
         "id": "S1-Q02",
@@ -117,7 +118,8 @@
         "feedbackIncorrect": "ارتباط زمین‌لرزه و انرژی درونی زمین را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۲، چاپی ۲۲، متن اصلی"
       },
       {
         "id": "S1-Q03",
@@ -143,7 +145,8 @@
         "feedbackIncorrect": "به شکل لایه‌های زمین و توضیح سنگ‌کره و خمیرکره در درس قبل برگرد.",
         "difficulty": "easy",
         "evidenceWeight": 1,
-        "misconception": "ممکن است جای سنگ‌کره و خمیرکره را با هم جابه‌جا کرده باشی."
+        "misconception": "ممکن است جای سنگ‌کره و خمیرکره را با هم جابه‌جا کرده باشی.",
+        "sourceRef": "علوم ششم، درس چهارم «سفر به اعماق زمین»، نسخهٔ رسمی بررسی‌شده، چاپ ۱۳۹۱"
       },
       {
         "id": "S1-Q04",
@@ -173,7 +176,8 @@
         "feedbackIncorrect": "به یادآوری درس «سفر به اعماق زمین» برگرد و نقش امواج لرزه‌ای را مرور کن.",
         "misconception": "ممکن است نقش امواج لرزه‌ای در شناخت درون زمین را با کاربرد ابزارهای هواشناسی اشتباه گرفته باشی.",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، درس چهارم «سفر به اعماق زمین»، نسخهٔ رسمی بررسی‌شده، چاپ ۱۳۹۱"
       },
       {
         "id": "S1-Q05",
@@ -203,7 +207,8 @@
         "feedbackIncorrect": "به جملهٔ مربوط به وارد شدن نیرو توجه کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، متن اصلی"
       },
       {
         "id": "S1-Q06",
@@ -233,7 +238,8 @@
         "feedbackIncorrect": "مراحل ایجاد شکستگی و انتشار امواج لرزه‌ای را مرور کن.",
         "misconception": "",
         "difficulty": "easy",
-        "evidenceWeight": 1
+        "evidenceWeight": 1,
+        "sourceRef": "علوم ششم، PDF صفحهٔ ۴، چاپی ۲۴، متن اصلی"
       }
     ],
     "rules": {
