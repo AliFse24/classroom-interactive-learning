@@ -27,6 +27,11 @@ test.describe("Standalone learning HTML", () => {
     await page.locator('input[name="quick-q1"][value="1"]').check();
     await page.getByRole("button", { name: "بررسی پاسخ" }).click();
     await expect(page.locator(".feedback")).toContainText("درست است");
+    await expect(page.locator(".diagram svg")).toBeVisible();
+    await expect(page.locator(".timeline-row")).toHaveCount(2);
+    await page.getByRole("button", { name: /رویداد دوم/ }).click();
+    await expect(page.locator(".timeline-detail")).toContainText("توضیح نمونهٔ رویداد دوم");
+
 
     await page.getByRole("button", { name: "حالت تیره" }).click();
     await expect(page.locator("#app")).toHaveAttribute("data-theme", "dark");
