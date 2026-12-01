@@ -14,6 +14,11 @@ try {
   process.exit(1);
 }
 
+if (!data || typeof data !== "object" || Array.isArray(data)) {
+  console.error("ریشهٔ داده باید یک شیء JSON باشد.");
+  process.exit(1);
+}
+
 const errors = [];
 const requireValue = (condition, message) => { if (!condition) errors.push(message); };
 const ids = new Set();
@@ -25,7 +30,7 @@ const unique = (id, label = "شناسه") => {
   }
 };
 
-requireValue(data && typeof data === "object" && !Array.isArray(data), "ریشهٔ داده باید یک شیء باشد.");
+
 requireValue(data.schemaVersion === "1.0", "schemaVersion باید 1.0 باشد.");
 requireValue(Boolean(data.id && data.title && data.subject), "شناسه، عنوان و درس الزامی است.");
 requireValue(["learning", "assessment"].includes(data.productType), "productType نامعتبر است.");
@@ -33,7 +38,8 @@ requireValue(data.language === "fa" && data.direction === "rtl", "زبان/جه�
 requireValue(["light", "dark"].includes(data.theme?.appearance || "light"), "حالت ظاهری باید light یا dark باشد.");
 
 const objectiveIds = new Set();
-(data.objectives || []).forEach((objective) => {
+requireValue(Array.isArray(data.objectives), "فهرست اهداف باید آرایه باشد.");
+(Array.isArray(data.objectives) ? data.objectives : []).forEach((objective) => {
   unique(objective.id, "شناسهٔ هدف");
   objectiveIds.add(objective.id);
   requireValue(Boolean(objective.statement), "شرح هدف یادگیری خالی است: " + objective.id);
@@ -41,11 +47,11 @@ const objectiveIds = new Set();
 
 if (data.productType === "learning") {
   requireValue(Array.isArray(data.pages) && data.pages.length > 0, "صفحه‌ای تعریف نشده است.");
-  (data.pages || []).forEach((page) => {
+  (Array.isArray(data.pages) ? data.pages : []).forEach((page) => {
     unique(page.id, "شناسهٔ صفحه");
     requireValue(Boolean(page.title), "عنوان صفحه خالی است: " + page.id);
     requireValue(Array.isArray(page.blocks), "فهرست بلوک‌های صفحه معتبر نیست: " + page.id);
-    (page.blocks || []).forEach((block) => {
+    (Array.isArray(page.blocks) ? page.blocks : []).forEach((block) => {
       unique(block.id, "شناسهٔ بلوک");
       requireValue(["paragraph", "heading", "callout", "list", "steps", "reveal", "quickCheck"].includes(block.type), "نوع بلوک نامعتبر: " + block.type);
       if (["paragraph", "heading", "callout"].includes(block.type)) requireValue(typeof block.text === "string", "متن بلوک خالی/نامعتبر است: " + block.id);
@@ -65,12 +71,12 @@ if (data.productType === "assessment") {
   requireValue(Boolean(assessment && Array.isArray(assessment.questions) && assessment.questions.length > 0), "سؤال ارزشیابی تعریف نشده است.");
   requireValue(Boolean(assessment && Array.isArray(assessment.skills) && assessment.skills.length > 0), "مهارت ارزشیابی تعریف نشده است.");
   const skillIds = new Set();
-  (assessment?.skills || []).forEach((skill) => {
+  (Array.isArray(assessment?.skills) ? assessment.skills : []).forEach((skill) => {
     unique(skill.id, "شناسهٔ مهارت");
     skillIds.add(skill.id);
     requireValue(Boolean(skill.title), "عنوان مهارت خالی است: " + skill.id);
   });
-  (assessment?.questions || []).forEach((question) => {
+  (Array.isArray(assessment?.questions) ? assessment.questions : []).forEach((question) => {
     unique(question.id, "شناسهٔ سؤال");
     requireValue(Boolean(question.prompt && question.skillId), "متن یا مهارت سؤال خالی است: " + question.id);
     requireValue(skillIds.has(question.skillId), "سؤال به مهارت تعریف‌نشده ارجاع می‌دهد: " + question.id);
@@ -88,7 +94,8 @@ if (data.productType === "assessment") {
       requireValue(question.tolerance === undefined || (Number.isFinite(Number(question.tolerance)) && Number(question.tolerance) >= 0), "دامنهٔ پذیرش عددی نامعتبر است: " + question.id);
     }
     if (question.type === "shortText") requireValue(Array.isArray(question.acceptedAnswers) && question.acceptedAnswers.length > 0, "پاسخ‌های پذیرفته‌شدهٔ سؤال تشریحی کوتاه تعریف نشده‌اند: " + question.id);
-    (question.objectiveIds || []).forEach((id) => requireValue(objectiveIds.has(id), "سؤال به هدف تعریف‌نشده ارجاع می‌دهد: " + question.id + " → " + id));
+    if (question.objectiveIds !== undefined) requireValue(Array.isArray(question.objectiveIds), "فهرست اهداف سؤال باید آرایه باشد: " + question.id);
+    (Array.isArray(question.objectiveIds) ? question.objectiveIds : []).forEach((id) => requireValue(objectiveIds.has(id), "سؤال به هدف تعریف‌نشده ارجاع می‌دهد: " + question.id + " → " + id));
   });
 }
 
