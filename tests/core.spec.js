@@ -356,10 +356,16 @@ test.describe("Virtual session 02 products", () => {
     const page = await context.newPage();
     await page.goto(session02Math);
     await expect(page.locator("body")).toContainText("۳/۵ × ۱/۳");
+    await page.getByRole("button", { name: /معکوس و مقایسه/ }).click();
+    await expect(page.locator(".page.active")).toContainText("۱ ÷ ۱/۵ = ۵");
     await page.getByRole("button", { name: /ضرب و تقسیم/ }).click();
     await expect(page.locator(".page.active")).toContainText("۲/۳ ÷ ۴/۵");
+    await page.getByRole("button", { name: /مسئله و هندسه/ }).click();
+    await expect(page.locator(".page.active")).toContainText("امید ۱/۵ عیدی");
+    await expect(page.locator(".page.active")).toContainText("مجموع کسرهای هر سطر");
     await page.getByRole("button", { name: /تمرین پایانی/ }).click();
     await expect(page.locator(".page.active")).toContainText("مخزن ۱۷۱ لیتری");
+    await expect(page.locator(".page.active")).toContainText("۲۰ کیلومتر");
     await context.close();
   });
 
