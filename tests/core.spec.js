@@ -373,8 +373,15 @@ test.describe("Virtual session 02 products", () => {
       const page = await context.newPage();
       await page.goto(pathToFileURL(path.resolve("products/virtual-session-02/" + file)).href);
       await page.locator("#student").fill("دانش‌آموز آزمون");
-      const radios = await page.locator('input[type="radio"]').all();
-      for (let i = 0; i < radios.length; i += 3) await radios[i].check();
+      const answers = {
+        social: [1, 1, 0, 0, 0, 0, 0, 0],
+        persian: [1, 0, 0, 0, 0, 0, 0, 0],
+        math: [1, 0, 0, 0, 0, 0, 0, 0]
+      }[subject];
+      const prefix = subject === "social" ? "s" : subject === "persian" ? "p" : "m";
+      for (let i = 0; i < answers.length; i++) {
+        await page.locator('input[name="' + prefix + (i + 1) + '"][value="' + answers[i] + '"]').check();
+      }
       await page.locator("#form button[type='submit']").click();
       await expect(page.locator("#report")).toBeVisible();
       await expect(page.locator("#studentName")).toContainText("دانش‌آموز آزمون");
