@@ -59,3 +59,7 @@ npm run test:e2e
 - [استانداردها](documentation/standards/)
 - [معماری و قراردادهای داده](documentation/architecture/)
 - [تاریخچهٔ تغییرات](documentation/CHANGELOG.md)
+
+
+## جلسات مجازی
+فهرست جلسات و پیوندهای تعاملی در [آرشیو کلاس‌های مجازی](products/virtual-classes/index.html) قرار دارد. جلسهٔ اول در مسیر قبلی فاز ششم حفظ شده است؛ جلسهٔ دوم با درس‌های مطالعات اجتماعی، فارسی و ریاضی در مسیر مستقل خود قرار دارد. مستندات بررسی منبع، راهبرد تدریس، برنامهٔ Canva و طرح درس در documentation/virtual-classes/session-02/ نگهداری می‌شوند.

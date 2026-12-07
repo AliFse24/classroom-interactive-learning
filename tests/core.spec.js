@@ -292,3 +292,95 @@ test.describe("Phase 6 standalone products", () => {
     await context.close();
   });
 });
+
+
+const sessionArchive = pathToFileURL(path.resolve("products/virtual-classes/index.html")).href;
+const session02Index = pathToFileURL(path.resolve("products/virtual-session-02/index.html")).href;
+const session02Social = pathToFileURL(path.resolve("products/virtual-session-02/social-studies.html")).href;
+const session02Persian = pathToFileURL(path.resolve("products/virtual-session-02/persian.html")).href;
+const session02Math = pathToFileURL(path.resolve("products/virtual-session-02/mathematics.html")).href;
+
+test.describe("Virtual session 02 products", () => {
+  test("archive keeps the first session and links the second session", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true, viewport: { width: 1280, height: 900 } });
+    const page = await context.newPage();
+    await page.goto(sessionArchive);
+    await expect(page.getByRole("heading", { name: "دروس تعاملی کلاس‌های مجازی" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "دروس تعاملی جلسهٔ اول مجازی" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "دروس تعاملی جلسهٔ دوم مجازی (امروز)" })).toBeVisible();
+    await expect(page.locator('a[href="../phase-06/social-islamic-science.html"]')).toHaveCount(1);
+    await expect(page.locator('a[href="../virtual-session-02/social-studies.html"]')).toHaveCount(1);
+    await context.close();
+  });
+
+  test("session 02 index links all three lessons and assessments", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true });
+    const page = await context.newPage();
+    await page.goto(session02Index);
+    await expect(page.locator("a[href$='social-studies.html']")).toHaveCount(1);
+    await expect(page.locator("a[href$='persian.html']")).toHaveCount(1);
+    await expect(page.locator("a[href$='mathematics.html']")).toHaveCount(1);
+    await expect(page.locator("a[href$='social-assessment.html']")).toHaveCount(1);
+    await expect(page.locator("a[href$='persian-assessment.html']")).toHaveCount(1);
+    await expect(page.locator("a[href$='mathematics-assessment.html']")).toHaveCount(1);
+    await context.close();
+  });
+
+  test("social lesson uses the previous lesson as a bridge and teaches the six textbook factors", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true });
+    const page = await context.newPage();
+    await page.goto(session02Social);
+    await expect(page.locator("h1")).toContainText("چه عواملی موجب گسترش علوم و فنون");
+    await expect(page.locator("body")).toContainText("جزری");
+    await page.getByRole("button", { name: /نیازهای جوامع/ }).click();
+    await expect(page.locator(".page.active")).toContainText("اسطرلاب");
+    await page.getByRole("button", { name: /ترجمه/ }).click();
+    await expect(page.locator(".page.active")).toContainText("زبان عربی");
+    await page.getByRole("button", { name: /تجارت و کاغذسازی/ }).click();
+    await expect(page.locator(".page.active")).toContainText("چینی‌ها");
+    await context.close();
+  });
+
+  test("Persian lesson preserves the textbook verse", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true });
+    const page = await context.newPage();
+    await page.goto(session02Persian);
+    await expect(page.locator("body")).toContainText("چو کسب علم کردی، در عمل کوش");
+    await expect(page.locator("body")).toContainText("که علم بی‌عمل، زهری است بی‌نوش");
+    await expect(page.locator("body")).toContainText("هفت رسید");
+    await context.close();
+  });
+
+  test("mathematics lesson includes the core fraction models and page 42 review", async ({ browser }) => {
+    const context = await browser.newContext({ offline: true });
+    const page = await context.newPage();
+    await page.goto(session02Math);
+    await expect(page.locator("body")).toContainText("۳/۵ × ۱/۳");
+    await page.getByRole("button", { name: /ضرب و تقسیم/ }).click();
+    await expect(page.locator(".page.active")).toContainText("۲/۳ ÷ ۴/۵");
+    await page.getByRole("button", { name: /تمرین پایانی/ }).click();
+    await expect(page.locator(".page.active")).toContainText("مخزن ۱۷۱ لیتری");
+    await context.close();
+  });
+
+  for (const [subject, file, firstQuestion] of [
+    ["social", "social-assessment.html", "s1"],
+    ["persian", "persian-assessment.html", "p1"],
+    ["math", "mathematics-assessment.html", "m1"]
+  ]) {
+    test(subject + " assessment produces a local report and marks wrong answers red", async ({ browser }) => {
+      const context = await browser.newContext({ offline: true });
+      const page = await context.newPage();
+      await page.goto(pathToFileURL(path.resolve("products/virtual-session-02/" + file)).href);
+      await page.locator("#student").fill("دانش‌آموز آزمون");
+      const radios = await page.locator('input[type="radio"]').all();
+      for (let i = 0; i < radios.length; i += 3) await radios[i].check();
+      await page.locator("#form button[type='submit']").click();
+      await expect(page.locator("#report")).toBeVisible();
+      await expect(page.locator("#studentName")).toContainText("دانش‌آموز آزمون");
+      await expect(page.locator(".q.wrong").first()).toBeVisible();
+      await expect(page.locator(".q.right").first()).toBeVisible();
+      await context.close();
+    });
+  }
+});
