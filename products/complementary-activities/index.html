@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse;margin:15px 0}th,td{padding:11px 12px;
 <button class="btn primary" id="startBtn">شروع آزمون</button><p class="muted">در پایان، پاسخ‌های درست و نادرست همراه با توضیح آموزشی نمایش داده می‌شوند.</p></section>
 <section class="panel hidden" id="test"><div class="topline"><span class="pill" id="sectionCounter">بخش ۱ از ۷</span><span class="muted" id="questionCounter"></span></div><div class="progress"><span id="progressBar"></span></div><h2 class="section-title" id="sectionTitle"></h2><div class="guidebox" id="sectionHintBox"><strong>راهنمای این بخش</strong><span id="sectionHint"></span></div><div id="questionList"></div><div class="navrow"><button class="btn" id="backBtn">بخش قبلی</button><button class="btn primary" id="nextBtn">بخش بعدی</button></div></section>
 <section class="panel hidden" id="report"><div class="topline"><h2 class="section-title">کارنامهٔ فعالیت‌های تکمیلی ریاضی</h2><span class="pill">صادرشده</span></div><p id="reportName"></p><p class="muted" id="reportDate"></p><table><thead><tr><th>بخش</th><th>عنوان</th><th>پاسخ درست</th></tr></thead><tbody id="reportRows"></tbody><tfoot><tr><th colspan="2">مجموع پاسخ‌های درست</th><th class="total" id="totalScore"></th></tr></tfoot></table><div class="notice" id="reportMessage"></div><h3 class="review-title">بررسی پاسخ‌ها و بازخورد آموزشی</h3><div id="answerReview"></div><div class="navrow no-print"><button class="btn primary" id="printBtn">چاپ / ذخیرهٔ کارنامه</button><a class="btn" href="../index.html">بازگشت به بخش‌ها</a></div></section>
-<section class="panel hidden" id="locked"><h2 class="section-title">این آزمون قبلاً تکمیل شده است</h2><p>برای این مرورگر، کارنامهٔ آزمون قبلاً صادر شده است. امکان شروع دوباره وجود ندارد.</p><button class="btn primary" id="viewReportBtn">مشاهدهٔ کارنامهٔ صادرشده</button></section>
+<section class="panel hidden" id="locked"><h2 class="section-title">این آزمون قبلاً تکمیل شده است</h2><p>کارنامهٔ این آزمون قبلاً صادر شده است و امکان شروع دوباره وجود ندارد.</p><button class="btn primary" id="viewReportBtn">مشاهدهٔ کارنامهٔ صادرشده</button></section>
 <footer class="footer">کلاس‌یار | فعالیت‌های تکمیلی ریاضی | پایهٔ ششم</footer></div>
 <script>
 (()=>{
@@ -65,7 +65,25 @@ function renderQuestionCounter(){$('questionCounter').textContent='پاسخ‌د
 function completeSection(){return sections[current].questions.every((q,i)=>Number.isInteger(state.answers[current+'-'+i]))}
 function move(delta){if(delta>0&&!completeSection()){alert('پیش از رفتن به بخش بعدی، به همهٔ پرسش‌های این بخش پاسخ دهید.');return}current=Math.max(0,Math.min(6,current+delta));state.section=current;save();renderTest()}
 function issue(){if(!completeSection()){alert('برای صدور کارنامه، ابتدا به همهٔ پرسش‌های این بخش پاسخ دهید.');return}const left=sections.reduce((n,s,si)=>n+s.questions.filter((q,qi)=>!Number.isInteger(state.answers[si+'-'+qi])).length,0);if(left){alert('هنوز به '+left.toLocaleString('fa-IR')+' پرسش پاسخ نداده‌اید.');return}state.status='completed';state.completedAt=new Date().toISOString();state.section=6;if(!save())return;renderReport()}
-function renderReport(){show('report');$('reportName').textContent='نام دانش‌آموز: '+state.name;$('reportDate').textContent='تاریخ صدور: '+new Date(state.completedAt).toLocaleString('fa-IR');let total=0,rows='';sections.forEach((s,si)=>{const correct=s.questions.reduce((n,q,qi)=>n+(state.answers[si+'-'+qi]===q.a?1:0),0),score=Math.round(correct/s.questions.length*10);total+=score;rows+='<tr><td>'+(si+1).toLocaleString('fa-IR')+'</td><td>'+s.title.replace(/^بخش [^|]+\| /,'')+'</td><td class="score">'+score.toLocaleString('fa-IR')+' از ۱۰</td></tr>'});$('reportRows').innerHTML=rows;$('totalScore').textContent=total.toLocaleString('fa-IR')+' از ۷۰';$('reportMessage').textContent='کارنامه برای '+state.name+' صادر شد. نتیجه در حافظهٔ همین مرورگر ذخیره شده و آزمون در این مرورگر دوباره قابل اجرا نیست.'}
+function renderReport(){
+show('report');
+$('reportName').textContent='نام دانش‌آموز: '+state.name;
+$('reportDate').textContent='تاریخ صدور: '+new Date(state.completedAt).toLocaleString('fa-IR');
+let total=0,rows='',review='';
+sections.forEach((s,si)=>{
+ const correct=s.questions.reduce((n,q,qi)=>n+(state.answers[si+'-'+qi]===q.a?1:0),0);
+ total+=correct;
+ rows+='<tr><td>'+(si+1).toLocaleString('fa-IR')+'</td><td>'+s.title.replace(/^بخش [^|]+\\| /,'')+'</td><td class="score">'+correct.toLocaleString('fa-IR')+' از '+s.questions.length.toLocaleString('fa-IR')+'</td></tr>';
+ s.questions.forEach((q,qi)=>{
+  const chosen=state.answers[si+'-'+qi],ok=chosen===q.a;
+  review+='<article class="review-card '+(ok?'':'wrong')+'"><div class="review-status">'+(ok?'✓ پاسخ درست':'✕ پاسخ نادرست')+' · '+s.title+'</div><p class="qtext">'+(qi+1).toLocaleString('fa-IR')+'. '+q.q+'</p><p class="review-line">پاسخ شما: <span class="'+(ok?'answer-correct':'answer-wrong')+'">'+q.o[chosen]+'</span></p>'+(ok?'':'<p class="review-line">پاسخ صحیح: <span class="answer-correct">'+q.o[q.a]+'</span></p><div class="feedback"><strong>روش حل:</strong> '+q.f+'</div>')+'</article>';
+ });
+});
+$('reportRows').innerHTML=rows;
+$('totalScore').textContent=total.toLocaleString('fa-IR')+' از ۱۸';
+$('answerReview').innerHTML=review;
+$('reportMessage').textContent='کارنامهٔ '+state.name+' صادر شد. برای هر بخش، تعداد پاسخ‌های درست از مجموع سؤال‌های همان بخش درج شده است. پاسخ‌های نادرست همراه با پاسخ صحیح و روش حل نمایش داده می‌شوند.';
+}
 $('startBtn').addEventListener('click',start);$('backBtn').addEventListener('click',()=>move(-1));$('nextBtn').addEventListener('click',()=>current===6?issue():move(1));$('printBtn').addEventListener('click',()=>window.print());$('viewReportBtn').addEventListener('click',renderReport);
 const prior=read();if(prior&&prior.status==='completed'){state=prior;show('locked')}else if(prior&&prior.status==='in-progress'){state=prior;current=Number(state.section)||0;renderTest()}else show('welcome');
 })();
